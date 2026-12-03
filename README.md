@@ -43,4 +43,5 @@
 npm install
 npm run dev
 ```
-`http://정태영.localhost:3000` 또는 `http://localhost:3000/정태영`으로 확인합니다.
+`http://localhost:3000/?u=정태영` 또는 `http://정태영.localhost:3000`으로 확인합니다.
+개발 서버에서 `localhost:3000/정태영`처럼 한글 경로로 열면 페이지가 계속 새로고침될 수 있습니다(Next.js 개발 모드 문제). 배포된 사이트에서는 괜찮습니다.
