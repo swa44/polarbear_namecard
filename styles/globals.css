@@ -53,7 +53,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
   position: relative;
   padding: 8px 2px 4px;
 }
-.heroTop { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.heroTop { position: relative; display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
 .heroLogo { width: 36px; height: 36px; object-fit: contain; mix-blend-mode: multiply; }
 .heroCo { display: inline-flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 600; letter-spacing: .02em; color: var(--ink); }
 
@@ -104,6 +104,7 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
   margin: 24px 0 0;
   padding: 0;
   border-top: 1px solid rgba(60, 50, 30, .12);
+  border-bottom: 1px solid rgba(60, 50, 30, .12);
 }
 .info li + li { border-top: 1px solid rgba(60, 50, 30, .08); }
 .info a, .info div {

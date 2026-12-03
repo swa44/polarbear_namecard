@@ -106,7 +106,6 @@ function CardTab({ card, url, qrSvg }) {
     <article className="sheet">
       <header className="hero">
         <div className="heroTop">
-          <img className="heroLogo" src="/polarbear-logo.png" alt="폴라베어" />
           <button type="button" className="shareBtn" onClick={share}>
             <Share2 size={15} strokeWidth={1.75} />
             <span>{copied ? "링크 복사됨" : "공유하기"}</span>
