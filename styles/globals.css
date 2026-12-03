@@ -57,8 +57,9 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .heroLogo { width: 36px; height: 36px; object-fit: contain; mix-blend-mode: multiply; }
 .heroCo { display: inline-flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 600; letter-spacing: .02em; color: var(--ink); }
 
-.who { position: relative; margin-top: 20px; padding: 22px 0 0 12px; border-top: 1px solid rgba(60, 50, 30, .12); }
-.who .heroCo { margin-bottom: 14px; }
+.who { position: relative; margin-top: 20px; }
+.who .heroCo { margin: 0 0 14px 12px; }
+.who h1 { padding: 18px 0 0 12px; border-top: 1px solid rgba(60, 50, 30, .12); }
 .whoText { min-width: 0; }
 h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 12px; font-size: 46px; font-weight: 700; letter-spacing: -0.04em; color: var(--ink); line-height: 1.1; }
 .titleTag { font-size: 17px; font-weight: 500; letter-spacing: 0; color: var(--ink); }
@@ -101,13 +102,13 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 .info {
   position: relative;
   list-style: none;
-  margin: 10px 0 0;
-  padding: 0;
+  margin: 12px 0 0;
+  padding: 0 0 10px;
   border-bottom: 1px solid rgba(60, 50, 30, .12);
 }
 .info a, .info div {
   display: flex; align-items: center; gap: 14px;
-  padding: 10px 0 10px 14px;
+  padding: 5px 0 5px 14px;
   font-size: 15px;
 }
 .info svg { flex: none; color: var(--ink); }
