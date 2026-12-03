@@ -48,6 +48,11 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .brand img { width: 30px; height: 30px; object-fit: contain; mix-blend-mode: multiply; }
 .brand span { font-size: 13px; font-weight: 800; letter-spacing: .2em; color: var(--ink); }
 
+/* 상단 사진 */
+.cover { margin: 0 0 22px; border-radius: 6px; overflow: hidden; background: var(--ice); aspect-ratio: 4 / 3; }
+.cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.coverEmpty { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: var(--muted); }
+
 /* 상단 */
 .hero {
   position: relative;
@@ -213,34 +218,3 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
   transition: background .15s ease, color .15s ease;
 }
 .tabbar button.on { background: var(--ice); color: var(--ink); font-weight: 700; }
-
-/* 제품보기·공식 사이트 바로가기 (이미지는 data/promos.json 의 image) */
-.promos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
-.promo {
-  position: relative;
-  display: flex; flex-direction: column; align-items: flex-start; text-align: left;
-  min-height: 150px;
-  padding: 18px 16px 16px;
-  border: 0; border-radius: 16px;
-  background-size: cover; background-position: center;
-  overflow: hidden;
-  cursor: pointer;
-  box-shadow: var(--shadow);
-}
-.promo::before { content: ""; position: absolute; inset: 0; pointer-events: none; }
-.promo > * { position: relative; }
-.promo.dark { background-color: #3b3b3b; background-image: linear-gradient(150deg, #5a5a5a, #262626); color: #fff; }
-.promo.dark::before { background: linear-gradient(90deg, rgba(0,0,0,.55), rgba(0,0,0,.15)); }
-.promo.light { background-color: #eef3f8; background-image: linear-gradient(150deg, #ffffff, #e3ebf3); color: var(--ink); }
-.promo.light::before { background: linear-gradient(90deg, rgba(255,255,255,.85), rgba(255,255,255,.2)); }
-.promo strong { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
-.pdesc2 { margin-top: 8px; padding-right: 30px; font-size: 12.5px; line-height: 1.5; white-space: pre-line; opacity: .85; }
-.pgo {
-  position: absolute !important; right: 12px; bottom: 12px;
-  width: 34px; height: 34px;
-  display: flex; align-items: center; justify-content: center;
-  border-radius: 50%;
-  background: #fff; color: var(--ink);
-  box-shadow: 0 2px 8px rgba(0,0,0,.12);
-}
-.promo:active { transform: scale(.98); }

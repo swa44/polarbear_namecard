@@ -1,8 +1,7 @@
 import Head from "next/head";
 import { useState } from "react";
-import promos from "../data/promos.json";
 import {
-  ArrowRight, Check, ChevronRight, CirclePlay, Globe, Link2, IdCard, Mail, MapPin, Package,
+  Check, ChevronRight, CirclePlay, Globe, Link2, IdCard, ImageIcon, Mail, MapPin, Package,
   Phone, QrCode, Share2, ShoppingBag, Smartphone, Store, UserPlus,
 } from "lucide-react";
 
@@ -44,7 +43,7 @@ function NotFound() {
   );
 }
 
-function CardTab({ card, url, qrSvg, onTab }) {
+function CardTab({ card, url, qrSvg }) {
   const [shareOpen, setShareOpen] = useState(false);
   const [showQr, setShowQr] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -117,6 +116,14 @@ function CardTab({ card, url, qrSvg, onTab }) {
 
   return (
     <article className="sheet">
+      {/* 상단 사진: data/cards.json 의 photo (예: "/photos/정태영.jpg") */}
+      <div className="cover">
+        {card.photo ? (
+          <img src={card.photo} alt={card.name} />
+        ) : (
+          <div className="coverEmpty"><ImageIcon size={28} strokeWidth={1.25} /></div>
+        )}
+      </div>
       <header className="hero">
         <div className="who">
           <div className="whoText">
@@ -192,17 +199,6 @@ function CardTab({ card, url, qrSvg, onTab }) {
         )}
       </div>
 
-      <nav className="promos" aria-label="바로가기">
-        {promos.map((p) => (
-          <button key={p.tab} type="button" className={"promo " + (p.tone || "light")}
-            style={p.image ? { backgroundImage: "url(" + p.image + ")" } : undefined}
-            onClick={() => onTab(p.tab)}>
-            <strong>{p.title}</strong>
-            <span className="pdesc2">{p.desc}</span>
-            <span className="pgo"><ArrowRight size={18} strokeWidth={2} /></span>
-          </button>
-        ))}
-      </nav>
     </article>
   );
 }
@@ -291,7 +287,7 @@ export default function CardPage(props) {
       </Head>
 
       <main className="wrap">
-        {tab === "card" && <CardTab {...props} onTab={(t) => { setTab(t); window.scrollTo(0, 0); }} />}
+        {tab === "card" && <CardTab {...props} />}
         {tab === "products" && <ProductsTab products={props.products || []} />}
         {tab === "sites" && <SitesTab sites={props.sites || []} />}
       </main>
