@@ -43,7 +43,7 @@ function NotFound() {
   );
 }
 
-function CardTab({ card, url, display, qrSvg }) {
+function CardTab({ card, url, qrSvg }) {
   const [showQr, setShowQr] = useState(false);
   const [copied, setCopied] = useState(false);
   const tel = card.phone ? card.phone.replace(/[^0-9+]/g, "") : "";
@@ -51,17 +51,23 @@ function CardTab({ card, url, display, qrSvg }) {
   async function share() {
     try {
       if (navigator.share) {
-        await navigator.share({
-          title: card.name + " " + (card.title || "") + " 명함",
-          text: [card.company, card.title].filter(Boolean).join(" · "),
-          url,
-        });
+        await navigator.share({ url }); // 링크만 공유 (미리보기는 og 태그로)
         return;
       }
       await navigator.clipboard.writeText(url);
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch (e) { /* 공유 취소 */ }
+  }
+
+  const vcardPath = "/api/vcard?u=" + encodeURIComponent(card.slug);
+
+  // 카카오톡 인앱 브라우저는 .vcf 를 못 열어서 기본 브라우저(사파리·크롬)로 넘김
+  function saveContact(e) {
+    if (/KAKAOTALK/i.test(navigator.userAgent)) {
+      e.preventDefault();
+      location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(location.origin + vcardPath);
+    }
   }
 
   const rows = [
@@ -94,11 +100,11 @@ function CardTab({ card, url, display, qrSvg }) {
             </div>
           )}
           <div className="whoText">
-            <h1>{card.name}</h1>
-            <div className="tags">
+            <h1>
+              {card.name}
               {card.title && <span className="titleTag">{card.title}</span>}
-              {card.company && <span className="coTag">{card.company}</span>}
-            </div>
+            </h1>
+            {card.company && <div className="coTag">{card.company}</div>}
           </div>
         </div>
         {card.intro && <p className="intro">{card.intro}</p>}
@@ -111,13 +117,13 @@ function CardTab({ card, url, display, qrSvg }) {
             <span>전화걸기</span>
           </a>
         )}
-        <a href={"/api/vcard?u=" + encodeURIComponent(card.slug)} className="act">
+        <a href={vcardPath} className="act" onClick={saveContact}>
           <Download size={20} strokeWidth={STROKE} />
           <span>연락처 저장</span>
         </a>
         <button type="button" className="act" onClick={share}>
           <Share2 size={20} strokeWidth={STROKE} />
-          <span>{copied ? "주소 복사됨" : "명함 공유"}</span>
+          <span>{copied ? "링크 복사됨" : "명함 공유"}</span>
         </button>
       </nav>
 
@@ -152,7 +158,6 @@ function CardTab({ card, url, display, qrSvg }) {
         {showQr && (
           <div className="qr">
             <div className="qrbox" dangerouslySetInnerHTML={{ __html: qrSvg }} />
-            <div className="addr">{display}</div>
           </div>
         )}
       </div>
@@ -242,6 +247,9 @@ export default function CardPage(props) {
         <meta property="og:title" content={card.name + " " + (card.title || "") + " 명함"} />
         <meta property="og:description" content={desc} />
         <meta property="og:url" content={url} />
+        <meta property="og:type" content="profile" />
+        <meta property="og:image" content={url + "polarbear-logo.png"} />
+        <meta name="twitter:card" content="summary" />
       </Head>
 
       <main className="wrap">
