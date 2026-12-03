@@ -53,9 +53,9 @@ button, input, textarea, select { font: inherit; color: inherit; }
   position: relative;
   padding: 8px 2px 4px;
 }
-.heroTop { position: relative; display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
-.heroCo { display: inline-flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 700; letter-spacing: .02em; color: var(--ink); }
-.heroCo img { width: 26px; height: 26px; object-fit: contain; mix-blend-mode: multiply; }
+.heroTop { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.heroLogo { width: 36px; height: 36px; object-fit: contain; mix-blend-mode: multiply; }
+.heroCo { display: inline-flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 600; letter-spacing: .02em; color: var(--ink); }
 
 .who { position: relative; margin-top: 28px; padding-left: 12px; }
 .who .heroCo { margin-bottom: 14px; }
