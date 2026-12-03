@@ -87,9 +87,11 @@ function CardTab({ card, url, qrSvg }) {
           <path d="M0 175 C 130 120, 250 215, 400 140" />
           <path d="M120 0 C 200 60, 300 40, 400 70" />
         </svg>
-        <div className="heroTop">
-          <Brand />
-        </div>
+        {card.company && (
+          <div className="heroTop">
+            <span className="heroCo">{card.company}</span>
+          </div>
+        )}
 
         <div className="who">
           {card.photo ? (
@@ -104,7 +106,6 @@ function CardTab({ card, url, qrSvg }) {
               {card.name}
               {card.title && <span className="titleTag">{card.title}</span>}
             </h1>
-            {card.company && <div className="coTag">{card.company}</div>}
           </div>
         </div>
         {card.intro && <p className="intro">{card.intro}</p>}
