@@ -57,7 +57,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .heroCo { display: inline-flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 600; letter-spacing: .02em; color: var(--ink); }
 
 .who { position: relative; margin-top: 0; }
-.who .heroCo { margin: 0 0 8px 12px; }
+.who .heroCo { margin: 0 0 8px 18px; }
 .who h1 { padding: 0 0 0 12px; }
 .whoText { min-width: 0; }
 h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 12px; font-size: 48px; font-weight: 700; letter-spacing: -0.04em; color: var(--ink); line-height: 1.1; }
