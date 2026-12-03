@@ -121,7 +121,7 @@ function CardTab({ card, url, qrSvg }) {
         <div className="shareWrap">
           <button type="button" className="shareBtn" aria-expanded={shareOpen}
             onClick={() => { setShareOpen(!shareOpen); setShowQr(false); }}>
-            <Share2 size={15} strokeWidth={1.75} />
+            <Share2 size={13} strokeWidth={1.75} />
             <span>공유하기</span>
           </button>
           {shareOpen && (
