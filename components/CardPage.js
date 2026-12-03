@@ -250,7 +250,7 @@ export default function CardPage(props) {
       <Head>
         <title>{card.name + " " + (card.title || "") + " | " + (card.company || "명함")}</title>
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-        <meta name="theme-color" content="#f3f6f9" />
+        <meta name="theme-color" content="#fcfbf7" />
         <meta name="robots" content="noindex, nofollow" />
         <meta property="og:title" content={card.name + " " + (card.title || "") + " 명함"} />
         <meta property="og:description" content={desc} />
