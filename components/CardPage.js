@@ -1,7 +1,7 @@
 import Head from "next/head";
 import { useRef, useState } from "react";
 import {
-  Calculator, Check, ChevronRight, CirclePlay, Globe, Link2, IdCard, ImageIcon, Mail, Package,
+  Calculator, Check, ChevronRight, CirclePlay, Globe, Link2, IdCard, Mail, Package,
   Phone, Printer, QrCode, Share2, ShoppingBag, Smartphone, Store, UserPlus,
 } from "lucide-react";
 
@@ -169,13 +169,12 @@ function CardTab({ card, url, qrSvg }) {
         </div>
       </div>
       {/* 상단 사진: data/cards.json 의 photo (예: "/photos/정태영.jpg") */}
-      <div className="cover">
-        {card.photo ? (
+      {/* 사진이 없으면 칸 자체를 숨김 */}
+      {card.photo && (
+        <div className="cover">
           <img src={card.photo} alt={card.name} />
-        ) : (
-          <div className="coverEmpty"><ImageIcon size={28} strokeWidth={1.25} /></div>
-        )}
-      </div>
+        </div>
+      )}
       <header className="hero">
         <div className="who">
           <div className="whoText">

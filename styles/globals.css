@@ -4,7 +4,7 @@
   --sheet: #ffffff;
   --ink: #1a1a1a;
   --ink2: #4a4743;
-  --muted: #8e8a82;
+  --muted: #6f6b64;
   --line: #ebe7de;
   --navy: #1e3a5c;
   --navy2: #2c5583;
@@ -53,6 +53,8 @@ button, input, textarea, select { font: inherit; color: inherit; }
 /* 휴대폰: 화면 가로 끝까지 꽉 차게 (PC 처럼 넓은 화면은 명함 폭 + 양옆 여백까지만) */
 .cover { width: 100vw; margin: 0 0 22px calc(50% - 50vw); overflow: hidden; background: var(--ice); aspect-ratio: 2 / 1; }
 @media (min-width: 600px) { .cover { width: auto; margin: 0 -16px 22px; } }
+/* 사진이 없을 때 로고와 이름 사이 여백 */
+.topbar + .hero { margin-top: 24px; }
 .cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .coverEmpty { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: var(--muted); }
 
@@ -103,6 +105,9 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
   font-size: 12.5px; font-weight: 600;
   cursor: pointer;
 }
+.shareBtn { position: relative; }
+/* 보이는 크기(32px)는 그대로, 누르는 영역만 44px */
+.shareBtn::after { content: ""; position: absolute; inset: -6px -4px; }
 .shareBtn:active { transform: scale(.97); }
 .shareBackdrop { position: fixed; inset: 0; z-index: 20; }
 .shareMenu {
@@ -138,7 +143,7 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 /* 이름·전화번호·이메일 사이 구분선 (각 줄이 선 사이 가운데) */
 .info.personal { margin-top: 12px; border-top: 1px solid rgba(60, 50, 30, .08); border-bottom: 1px solid rgba(60, 50, 30, .08); }
 .info.personal li + li { border-top: 1px solid rgba(60, 50, 30, .08); }
-.info.personal .infoBtn { padding-top: 8px; padding-bottom: 8px; }
+.info.personal .infoBtn { padding-top: 11px; padding-bottom: 11px; }
 .copyHint { margin: 6px 2px 0; text-align: right; font-size: 12px; color: var(--muted); }
 .coInfo { margin-top: 44px; }
 /* 회사명 왼쪽 + 주소 오른쪽 같은 줄 */
@@ -166,7 +171,7 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 /* QR */
 .qrbox {
   padding: 14px;
-  background: #fff; border: 1px solid var(--line); border-radius: 18px;
+  background: #fff; border: 1px solid var(--line); border-radius: 12px;
 }
 .qrbox svg { display: block; width: 100%; height: auto; }
 
@@ -179,7 +184,7 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 .soon {
   display: flex; flex-direction: column; align-items: center; gap: 10px;
   padding: 44px 16px;
-  border-radius: 18px; background: #fff; border: 1px solid var(--line);
+  border-radius: 12px; background: #fff; border: 1px solid var(--line);
   color: var(--muted);
 }
 .soon p { margin: 0; font-size: 14px; }
@@ -187,7 +192,7 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 .products { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .products li > a, .products li > div {
   display: block; height: 100%;
-  border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: #fff;
+  border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff;
 }
 .products img, .products .noimg { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
 .products .noimg { display: flex; align-items: center; justify-content: center; background: var(--ice); color: var(--muted); }
@@ -200,14 +205,14 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 .sites a {
   display: flex; align-items: center; gap: 14px;
   padding: 16px;
-  border: 1px solid var(--line); border-radius: 18px; background: #fff;
+  border: 1px solid var(--line); border-radius: 12px; background: #fff;
   transition: transform .12s ease;
 }
 .sites a:active { transform: scale(.98); }
 .sicon {
   flex: none; width: 46px; height: 46px;
   display: flex; align-items: center; justify-content: center;
-  border-radius: 14px; background: var(--ice); color: var(--ink);
+  border-radius: 10px; background: var(--ice); color: var(--ink);
 }
 .stext { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .sname { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; }
