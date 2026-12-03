@@ -135,7 +135,7 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
   font-size: 15px;
 }
 .info svg { flex: none; color: var(--ink); }
-.coInfo { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(60, 50, 30, .12); }
+.coInfo { margin-top: 12px; padding-top: 18px; border-top: 1px solid rgba(60, 50, 30, .12); }
 .coName { padding: 0 0 2px 14px; font-size: 15px; font-weight: 700; color: var(--ink); }
 .coInfo .info { margin-top: 2px; }
 .infoBtn { width: 100%; border: 0; background: none; text-align: left; cursor: pointer; }
