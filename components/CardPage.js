@@ -110,11 +110,13 @@ function CardTab({ card, url, qrSvg }) {
           <path d="M0 175 C 130 120, 250 215, 400 140" />
           <path d="M120 0 C 200 60, 300 40, 400 70" />
         </svg>
-        {card.company && (
-          <div className="heroTop">
-            <span className="heroCo">{card.company}</span>
-          </div>
-        )}
+        <div className="heroTop">
+          <span className="heroCo">{card.company}</span>
+          <button type="button" className="shareBtn" onClick={share}>
+            <Share2 size={15} strokeWidth={1.75} />
+            <span>{copied ? "링크 복사됨" : "공유하기"}</span>
+          </button>
+        </div>
 
         <div className="who">
           {card.photo ? (
@@ -145,10 +147,6 @@ function CardTab({ card, url, qrSvg }) {
           <UserPlus size={20} strokeWidth={STROKE} />
           <span>연락처 저장</span>
         </a>
-        <button type="button" className="act" onClick={share}>
-          <Share2 size={20} strokeWidth={STROKE} />
-          <span>{copied ? "링크 복사됨" : "명함 공유"}</span>
-        </button>
       </nav>
 
       {rows.length > 0 && (
