@@ -1,7 +1,7 @@
 import Head from "next/head";
 import { useRef, useState } from "react";
 import {
-  Check, ChevronRight, CirclePlay, Globe, Link2, IdCard, ImageIcon, Mail, MapPin, Package,
+  Check, ChevronRight, CirclePlay, Globe, Link2, IdCard, ImageIcon, Mail, Package,
   Phone, Printer, QrCode, Share2, ShoppingBag, Smartphone, Store, UserPlus,
 } from "lucide-react";
 
@@ -126,13 +126,13 @@ function CardTab({ card, url, qrSvg }) {
   ].filter(Boolean);
   // 구분선 아래 회사 정보 (팩스는 data/cards.json 의 fax 를 채우면 나옴)
   const coRows = [
-    card.address && { Icon: MapPin, label: "주소", text: card.address, onClick: () => copyAndToast(card.address) },
-    card.fax && { Icon: Printer, label: "팩스", text: card.fax, onClick: () => copyAndToast(card.fax) },
+    card.address && { label: "주소", cls: "noIcon", text: card.address, onClick: () => copyAndToast(card.address) },
+    card.fax && { Icon: Printer, label: "팩스", cls: "tightIcon", text: card.fax, onClick: () => copyAndToast(card.fax) },
   ].filter(Boolean);
-  const renderRows = (list) => list.map(({ Icon, label, text, onClick }) => (
+  const renderRows = (list) => list.map(({ Icon, label, text, onClick, cls }) => (
     <li key={label}>
-      <button type="button" className="infoBtn" onClick={onClick}>
-        <Icon size={18} strokeWidth={STROKE} />
+      <button type="button" className={"infoBtn" + (cls ? " " + cls : "")} onClick={onClick}>
+        {Icon && <Icon size={18} strokeWidth={STROKE} />}
         <span className="val">{text}</span>
       </button>
     </li>
