@@ -19,6 +19,7 @@ export function buildVcard(card) {
     card.company && "ORG:" + esc(card.company),
     card.title && "TITLE:" + esc(card.title),
     card.phone && "TEL;TYPE=CELL,VOICE:" + card.phone.replace(/[^0-9+]/g, ""),
+    card.fax && "TEL;TYPE=WORK,FAX:" + card.fax.replace(/[^0-9+]/g, ""),
     card.email && "EMAIL;TYPE=INTERNET,WORK:" + card.email,
     card.address && "ADR;TYPE=WORK:;;" + esc(card.address) + ";;;;KR",
     "URL:" + cardUrl(card.slug),

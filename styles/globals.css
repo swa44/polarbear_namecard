@@ -125,8 +125,7 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
   position: relative;
   list-style: none;
   margin: 6px 0 0;
-  padding: 0 0 10px;
-  border-bottom: 1px solid rgba(60, 50, 30, .12);
+  padding: 0;
 }
 .info a, .info div, .infoBtn {
   display: flex; align-items: center; gap: 14px;
@@ -134,6 +133,9 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
   font-size: 15px;
 }
 .info svg { flex: none; color: var(--ink); }
+.coInfo { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(60, 50, 30, .12); }
+.coName { padding: 0 0 2px 14px; font-size: 15px; font-weight: 700; color: var(--ink); }
+.coInfo .info { margin-top: 2px; }
 .infoBtn { width: 100%; border: 0; background: none; text-align: left; cursor: pointer; }
 .toast {
   position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%);

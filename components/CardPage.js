@@ -2,7 +2,7 @@ import Head from "next/head";
 import { useRef, useState } from "react";
 import {
   Check, ChevronRight, CirclePlay, Globe, Link2, IdCard, ImageIcon, Mail, MapPin, Package,
-  Phone, QrCode, Share2, ShoppingBag, Smartphone, Store, UserPlus,
+  Phone, Printer, QrCode, Share2, ShoppingBag, Smartphone, Store, UserPlus,
 } from "lucide-react";
 
 const STROKE = 1.5;
@@ -123,11 +123,20 @@ function CardTab({ card, url, qrSvg }) {
   const rows = [
     card.phone && { Icon: Smartphone, label: "휴대폰", text: card.phone, onClick: () => copyAndToast(card.phone) },
     card.email && { Icon: Mail, label: "이메일", text: card.email, onClick: () => copyAndToast(card.email) },
-    card.address && {
-      Icon: MapPin, label: "주소", text: card.address,
-      href: "https://map.naver.com/p/search/" + encodeURIComponent(card.address),
-    },
   ].filter(Boolean);
+  // 구분선 아래 회사 정보 (팩스는 data/cards.json 의 fax 를 채우면 나옴)
+  const coRows = [
+    card.address && { Icon: MapPin, label: "주소", text: card.address, onClick: () => copyAndToast(card.address) },
+    card.fax && { Icon: Printer, label: "팩스", text: card.fax, onClick: () => copyAndToast(card.fax) },
+  ].filter(Boolean);
+  const renderRows = (list) => list.map(({ Icon, label, text, onClick }) => (
+    <li key={label}>
+      <button type="button" className="infoBtn" onClick={onClick}>
+        <Icon size={18} strokeWidth={STROKE} />
+        <span className="val">{text}</span>
+      </button>
+    </li>
+  ));
 
   return (
     <article className="sheet">
@@ -177,28 +186,12 @@ function CardTab({ card, url, qrSvg }) {
           </div>
         </div>
         {card.intro && <p className="intro">{card.intro}</p>}
-        {rows.length > 0 && (
-          <ul className="info">
-            {rows.map(({ Icon, label, text, href, onClick }) => {
-              const inner = (
-                <>
-                  <Icon size={18} strokeWidth={STROKE} />
-                  <span className="val">{text}</span>
-                </>
-              );
-              return (
-                <li key={label}>
-                  {onClick ? (
-                    <button type="button" className="infoBtn" onClick={onClick}>{inner}</button>
-                  ) : href ? (
-                    <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">{inner}</a>
-                  ) : (
-                    <div>{inner}</div>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
+        {rows.length > 0 && <ul className="info">{renderRows(rows)}</ul>}
+        {(card.company || coRows.length > 0) && (
+          <div className="coInfo">
+            {card.company && <div className="coName">{card.company}</div>}
+            {coRows.length > 0 && <ul className="info">{renderRows(coRows)}</ul>}
+          </div>
         )}
       </header>
 
