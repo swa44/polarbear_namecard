@@ -60,7 +60,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .who .heroCo { margin: 0 0 14px 12px; }
 .who h1 { padding: 18px 0 0 12px; border-top: 1px solid rgba(60, 50, 30, .12); }
 .whoText { min-width: 0; }
-h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 12px; font-size: 46px; font-weight: 700; letter-spacing: -0.04em; color: var(--ink); line-height: 1.1; }
+h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 12px; font-size: 48px; font-weight: 700; letter-spacing: -0.04em; color: var(--ink); line-height: 1.1; }
 .titleTag { font-size: 17px; font-weight: 500; letter-spacing: 0; color: var(--ink); }
 .intro { position: relative; margin: 18px 0 0; font-size: 14px; line-height: 1.6; color: var(--ink2); }
 
