@@ -53,14 +53,15 @@ button, input, textarea, select { font: inherit; color: inherit; }
   position: relative;
   padding: 8px 2px 4px;
 }
-.heroTop { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.heroTop { position: relative; display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
 .heroCo { display: inline-flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 700; letter-spacing: .02em; color: var(--ink); }
 .heroCo img { width: 26px; height: 26px; object-fit: contain; mix-blend-mode: multiply; }
 
-.who { position: relative; margin-top: 36px; padding-left: 12px; }
+.who { position: relative; margin-top: 28px; padding-left: 12px; }
+.who .heroCo { margin-bottom: 14px; }
 .whoText { min-width: 0; }
-h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 12px; font-family: "SUIT", "Pretendard Variable", Pretendard, sans-serif; font-size: 42px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); line-height: 1.1; }
-.titleTag { font-family: "Pretendard Variable", Pretendard, sans-serif; font-size: 17px; font-weight: 500; letter-spacing: 0; color: var(--ink); }
+h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 12px; font-size: 46px; font-weight: 700; letter-spacing: -0.04em; color: var(--ink); line-height: 1.1; }
+.titleTag { font-size: 17px; font-weight: 500; letter-spacing: 0; color: var(--ink); }
 .intro { position: relative; margin: 18px 0 0; font-size: 14px; line-height: 1.6; color: var(--ink2); }
 
 /* 버튼 3개 */

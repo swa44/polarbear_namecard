@@ -106,10 +106,6 @@ function CardTab({ card, url, qrSvg }) {
     <article className="sheet">
       <header className="hero">
         <div className="heroTop">
-          <span className="heroCo">
-            <img src="/polarbear-logo.png" alt="" />
-            {card.company}
-          </span>
           <button type="button" className="shareBtn" onClick={share}>
             <Share2 size={15} strokeWidth={1.75} />
             <span>{copied ? "링크 복사됨" : "공유하기"}</span>
@@ -118,6 +114,12 @@ function CardTab({ card, url, qrSvg }) {
 
         <div className="who">
           <div className="whoText">
+            {card.company && (
+              <div className="heroCo">
+                <img src="/polarbear-logo.png" alt="" />
+                {card.company}
+              </div>
+            )}
             <h1>
               {card.name}
               {card.title && <span className="titleTag">{card.title}</span>}
