@@ -1,8 +1,8 @@
 import Head from "next/head";
 import { useState } from "react";
 import {
-  ArrowUpRight, Download, Globe, IdCard, Mail, MapPin, Package,
-  Phone, QrCode, Share2, ShoppingBag, Smartphone, Store,
+  ArrowUpRight, Globe, IdCard, Mail, MapPin, Package,
+  Phone, QrCode, Share2, ShoppingBag, Smartphone, Store, UserPlus,
 } from "lucide-react";
 
 const STROKE = 1.5;
@@ -62,9 +62,32 @@ function CardTab({ card, url, qrSvg }) {
 
   const vcardPath = "/api/vcard?u=" + encodeURIComponent(card.slug);
 
-  // 카카오톡 인앱 브라우저는 .vcf 를 못 열어서 기본 브라우저(사파리·크롬)로 넘김
+  // 안드로이드(갤럭시): 파일 다운로드 없이 연락처 앱의 "새 연락처" 화면을 정보가 채워진 채로 바로 엶
+  //   (ContactsContract.Intents.Insert. 크롬·삼성인터넷·카톡 인앱 모두 intent: 주소 지원)
+  //   연락처 앱을 못 열면 browser_fallback_url 로 .vcf 를 받음
+  function androidContactIntent() {
+    const extras = [
+      ["name", card.name],
+      ["phone", tel],
+      ["company", card.company],
+      ["job_title", card.title],
+      ["email", card.email],
+      ["postal", card.address],
+    ].filter(([, v]) => v).map(([k, v]) => "S." + k + "=" + encodeURIComponent(v));
+    extras.push("i.phone_type=2"); // 휴대폰
+    extras.push("S.browser_fallback_url=" + encodeURIComponent(location.origin + vcardPath));
+    return "intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/raw_contact;" +
+      extras.join(";") + ";end";
+  }
+
+  // 아이폰: .vcf 를 inline 으로 열면 "새로운 연락처" 화면이 바로 뜸 (다운로드 아님)
+  //   카톡 인앱 브라우저는 .vcf 를 못 열어서 사파리로 넘김
   function saveContact(e) {
-    if (/KAKAOTALK/i.test(navigator.userAgent)) {
+    const ua = navigator.userAgent;
+    if (/Android/i.test(ua)) {
+      e.preventDefault();
+      location.href = androidContactIntent();
+    } else if (/KAKAOTALK/i.test(ua)) {
       e.preventDefault();
       location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(location.origin + vcardPath);
     }
@@ -119,7 +142,7 @@ function CardTab({ card, url, qrSvg }) {
           </a>
         )}
         <a href={vcardPath} className="act" onClick={saveContact}>
-          <Download size={20} strokeWidth={STROKE} />
+          <UserPlus size={20} strokeWidth={STROKE} />
           <span>연락처 저장</span>
         </a>
         <button type="button" className="act" onClick={share}>
