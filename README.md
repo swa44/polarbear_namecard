@@ -15,6 +15,10 @@
   [{ "name": "상품명", "desc": "한 줄 설명", "price": "12,000원", "image": "/products/a.jpg", "url": "https://polarbearmarket.com/..." }]
   ```
 
+## 명함 아래 바로가기 카드
+- 제품보기, 공식 사이트 카드 두 개입니다. 누르면 해당 탭으로 이동합니다.
+- 문구와 이미지는 `data/promos.json`에서 바꿉니다. 이미지는 `public/promo/`에 넣고 `"image": "/promo/box.jpg"`처럼 적습니다. 비워두면 단색 그라데이션이 나옵니다.
+
 ## 주소
 | 주소 | 동작 |
 |---|---|

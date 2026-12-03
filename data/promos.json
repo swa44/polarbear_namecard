@@ -1,0 +1,16 @@
+[
+  {
+    "tab": "products",
+    "title": "제품보기",
+    "desc": "운영 중인 폐기물 박스\n규격과 서비스를 확인하세요.",
+    "image": "",
+    "tone": "dark"
+  },
+  {
+    "tab": "sites",
+    "title": "공식 사이트",
+    "desc": "폴라베어의 서비스와\n더 많은 정보를 만나보세요.",
+    "image": "",
+    "tone": "light"
+  }
+]

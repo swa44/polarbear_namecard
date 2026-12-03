@@ -1,7 +1,8 @@
 import Head from "next/head";
 import { useState } from "react";
+import promos from "../data/promos.json";
 import {
-  Check, ChevronRight, CirclePlay, Globe, Link2, IdCard, Mail, MapPin, Package,
+  ArrowRight, Check, ChevronRight, CirclePlay, Globe, Link2, IdCard, Mail, MapPin, Package,
   Phone, QrCode, Share2, ShoppingBag, Smartphone, Store, UserPlus,
 } from "lucide-react";
 
@@ -43,7 +44,7 @@ function NotFound() {
   );
 }
 
-function CardTab({ card, url, qrSvg }) {
+function CardTab({ card, url, qrSvg, onTab }) {
   const [shareOpen, setShareOpen] = useState(false);
   const [showQr, setShowQr] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -190,6 +191,18 @@ function CardTab({ card, url, qrSvg }) {
           </div>
         )}
       </div>
+
+      <nav className="promos" aria-label="바로가기">
+        {promos.map((p) => (
+          <button key={p.tab} type="button" className={"promo " + (p.tone || "light")}
+            style={p.image ? { backgroundImage: "url(" + p.image + ")" } : undefined}
+            onClick={() => onTab(p.tab)}>
+            <strong>{p.title}</strong>
+            <span className="pdesc2">{p.desc}</span>
+            <span className="pgo"><ArrowRight size={18} strokeWidth={2} /></span>
+          </button>
+        ))}
+      </nav>
     </article>
   );
 }
@@ -278,7 +291,7 @@ export default function CardPage(props) {
       </Head>
 
       <main className="wrap">
-        {tab === "card" && <CardTab {...props} />}
+        {tab === "card" && <CardTab {...props} onTab={(t) => { setTab(t); window.scrollTo(0, 0); }} />}
         {tab === "products" && <ProductsTab products={props.products || []} />}
         {tab === "sites" && <SitesTab sites={props.sites || []} />}
       </main>

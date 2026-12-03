@@ -86,17 +86,18 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 .act:active { transform: scale(.98); }
 
 .shareBtn {
-  display: inline-flex; align-items: center; gap: 5px;
-  height: 32px; padding: 0 12px;
-  border: 1px solid rgba(60, 50, 30, .14);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .75);
+  width: 100%;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  height: 52px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
   color: var(--ink);
-  font-size: 13px; font-weight: 600;
+  font-size: 15px; font-weight: 600;
   cursor: pointer;
 }
 .shareBtn:active { transform: scale(.97); }
-.shareOpts { display: flex; gap: 8px; margin-top: 12px; }
+.shareOpts { display: flex; gap: 8px; margin-top: 8px; }
 .shareOpts button {
   flex: 1 1 0; min-width: 0;
   display: flex; align-items: center; justify-content: center; gap: 6px;
@@ -126,8 +127,8 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 .val { min-width: 0; color: var(--ink); line-height: 1.45; overflow-wrap: anywhere; }
 
 /* QR */
-.qrwrap { padding: 18px 0 18px; text-align: center; }
-.qr { padding-top: 6px; }
+.qrwrap { padding: 8px 0 0; text-align: center; }
+.qr { padding-top: 12px; }
 .qrbox {
   width: 184px; margin: 0 auto; padding: 14px;
   background: #fff; border: 1px solid var(--line); border-radius: 18px;
@@ -211,3 +212,34 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
   transition: background .15s ease, color .15s ease;
 }
 .tabbar button.on { background: var(--ice); color: var(--ink); font-weight: 700; }
+
+/* 제품보기·공식 사이트 바로가기 (이미지는 data/promos.json 의 image) */
+.promos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+.promo {
+  position: relative;
+  display: flex; flex-direction: column; align-items: flex-start; text-align: left;
+  min-height: 150px;
+  padding: 18px 16px 16px;
+  border: 0; border-radius: 16px;
+  background-size: cover; background-position: center;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+.promo::before { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.promo > * { position: relative; }
+.promo.dark { background-color: #3b3b3b; background-image: linear-gradient(150deg, #5a5a5a, #262626); color: #fff; }
+.promo.dark::before { background: linear-gradient(90deg, rgba(0,0,0,.55), rgba(0,0,0,.15)); }
+.promo.light { background-color: #eef3f8; background-image: linear-gradient(150deg, #ffffff, #e3ebf3); color: var(--ink); }
+.promo.light::before { background: linear-gradient(90deg, rgba(255,255,255,.85), rgba(255,255,255,.2)); }
+.promo strong { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+.pdesc2 { margin-top: 8px; padding-right: 30px; font-size: 12.5px; line-height: 1.5; white-space: pre-line; opacity: .85; }
+.pgo {
+  position: absolute !important; right: 12px; bottom: 12px;
+  width: 34px; height: 34px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  background: #fff; color: var(--ink);
+  box-shadow: 0 2px 8px rgba(0,0,0,.12);
+}
+.promo:active { transform: scale(.98); }
