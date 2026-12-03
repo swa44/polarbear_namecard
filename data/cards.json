@@ -1,28 +1,22 @@
 {
-  "배정훈": {
-    "name": "배정훈",
-    "nameEn": "Bae Jeonghun",
-    "title": "대표",
-    "company": "폴라베어",
-    "phone": "010-0000-0000",
-    "email": "hello@example.com",
-    "address": "",
-    "website": "https://폴라베어.kr",
-    "kakao": "",
-    "intro": "샘플 정보입니다. data/cards.json 에서 수정하세요.",
-    "photo": ""
-  },
   "정태영": {
     "name": "정태영",
-    "nameEn": "Jeong Taeyoung",
-    "title": "팀장",
-    "company": "폴라베어",
+    "title": "부장",
+    "company": "주식회사 폴라베어",
     "phone": "010-0000-0000",
-    "email": "hello@example.com",
-    "address": "",
-    "website": "https://폴라베어.kr",
-    "kakao": "",
-    "intro": "샘플 정보입니다. data/cards.json 에서 수정하세요.",
+    "email": "",
+    "address": "대전 유성구 반석로 148 전면1층",
+    "intro": "",
+    "photo": ""
+  },
+  "배정훈": {
+    "name": "배정훈",
+    "title": "팀장",
+    "company": "주식회사 폴라베어",
+    "phone": "010-0000-0000",
+    "email": "",
+    "address": "대전 유성구 반석로 148 전면1층",
+    "intro": "",
     "photo": ""
   }
 }

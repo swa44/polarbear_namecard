@@ -42,7 +42,7 @@ button { font: inherit; color: inherit; }
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: 24px 16px calc(32px + env(safe-area-inset-bottom));
+  padding: 24px 16px calc(96px + env(safe-area-inset-bottom));
 }
 .card {
   width: 100%;
@@ -75,6 +75,7 @@ button { font: inherit; color: inherit; }
   font-size: 30px; font-weight: 700;
 }
 h1 { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -.01em; }
+h1 .title { font-size: 18px; font-weight: 600; opacity: .85; }
 .en { margin-top: 4px; font-size: 14px; opacity: .8; }
 .role { margin-top: 10px; font-size: 15px; font-weight: 600; }
 .intro { margin: 14px auto 0; max-width: 300px; font-size: 14px; line-height: 1.6; opacity: .9; }
@@ -88,6 +89,8 @@ h1 { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -.01em; }
   flex: 1; min-width: 0;
   display: flex; flex-direction: column; align-items: center; gap: 6px;
   padding: 12px 4px;
+  border: 0;
+  cursor: pointer;
   border-radius: 16px;
   background: var(--soft);
   color: var(--accent);
@@ -107,23 +110,15 @@ h1 { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -.01em; }
 }
 .rows svg { flex: none; color: var(--accent); }
 
-.foot {
-  display: flex; gap: 8px;
-  padding: 8px 16px 20px;
-}
-.foot button {
-  flex: 1;
-  display: flex; align-items: center; justify-content: center; gap: 6px;
-  height: 46px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: transparent;
-  font-size: 14px; font-weight: 700;
+.qrwrap { padding: 0 16px 20px; text-align: center; }
+.qrtoggle {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 14px;
+  border: 0; background: transparent;
+  color: var(--muted); font-size: 13px; font-weight: 600;
   cursor: pointer;
 }
-.foot svg { width: 18px; height: 18px; }
-
-.qr { padding: 0 16px 24px; text-align: center; }
+.qr { padding-top: 8px; }
 .qrbox {
   width: 200px; margin: 0 auto;
   padding: 14px;
@@ -133,3 +128,62 @@ h1 { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -.01em; }
 }
 .qrbox svg { display: block; width: 100%; height: auto; }
 .addr { margin-top: 10px; font-size: 14px; color: var(--muted); }
+
+.panel {
+  width: 100%;
+  max-width: 420px;
+}
+.panel h2 { margin: 8px 4px 16px; font-size: 22px; font-weight: 800; }
+.soon {
+  margin: 0; padding: 48px 20px;
+  text-align: center; color: var(--muted);
+  background: var(--card); border-radius: 20px;
+}
+
+.products { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.products li > a, .products li > div {
+  display: block; height: 100%;
+  background: var(--card); border-radius: 18px; overflow: hidden;
+  box-shadow: 0 10px 30px rgba(20, 40, 60, .08);
+}
+.products img, .products .noimg { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.products .noimg { display: flex; align-items: center; justify-content: center; background: var(--soft); color: var(--muted); }
+.pinfo { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px 14px; }
+.pinfo strong { font-size: 15px; }
+.pdesc { font-size: 13px; color: var(--muted); line-height: 1.45; }
+.price { font-size: 15px; font-weight: 800; color: var(--accent); }
+
+.sites { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.sites a {
+  display: flex; align-items: center; gap: 14px;
+  padding: 18px 16px;
+  background: var(--card); border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(20, 40, 60, .08);
+}
+.sicon {
+  flex: none; width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 14px; background: var(--soft); color: var(--accent);
+}
+.stext { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.stext strong { font-size: 16px; }
+.stext span { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.sites a > svg:last-child { flex: none; color: var(--muted); }
+
+.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  display: flex; justify-content: center;
+  padding: 6px 16px calc(6px + env(safe-area-inset-bottom));
+  background: var(--card);
+  border-top: 1px solid var(--line);
+  z-index: 10;
+}
+.tabbar button {
+  flex: 1; max-width: 140px;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  padding: 8px 0;
+  border: 0; background: transparent;
+  color: var(--muted); font-size: 12px; font-weight: 700;
+  cursor: pointer;
+}
+.tabbar button.on { color: var(--accent); }
