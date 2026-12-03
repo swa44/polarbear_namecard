@@ -111,7 +111,10 @@ function CardTab({ card, url, qrSvg }) {
           <path d="M120 0 C 200 60, 300 40, 400 70" />
         </svg>
         <div className="heroTop">
-          <span className="heroCo">{card.company}</span>
+          <span className="heroCo">
+            <img src="/polarbear-logo.png" alt="" />
+            {card.company}
+          </span>
           <button type="button" className="shareBtn" onClick={share}>
             <Share2 size={15} strokeWidth={1.75} />
             <span>{copied ? "링크 복사됨" : "공유하기"}</span>
@@ -119,13 +122,6 @@ function CardTab({ card, url, qrSvg }) {
         </div>
 
         <div className="who">
-          {card.photo ? (
-            <img className="avatar" src={card.photo} alt="" />
-          ) : (
-            <div className="avatar initial" aria-hidden="true">
-              <img src="/polarbear-logo.png" alt="" />
-            </div>
-          )}
           <div className="whoText">
             <h1>
               {card.name}
@@ -155,7 +151,6 @@ function CardTab({ card, url, qrSvg }) {
             const inner = (
               <>
                 <Icon size={18} strokeWidth={STROKE} />
-                <span className="lbl">{label}</span>
                 <span className="val">{text}</span>
               </>
             );
