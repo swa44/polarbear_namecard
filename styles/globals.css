@@ -136,10 +136,10 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 }
 .info svg { flex: none; color: var(--ink); }
 /* 이름·전화번호·이메일 사이 구분선 (각 줄이 선 사이 가운데) */
-.info.personal { margin-top: 12px; border-top: 1px solid rgba(60, 50, 30, .08); }
+.info.personal { margin-top: 12px; border-top: 1px solid rgba(60, 50, 30, .08); border-bottom: 1px solid rgba(60, 50, 30, .08); }
 .info.personal li + li { border-top: 1px solid rgba(60, 50, 30, .08); }
 .info.personal .infoBtn { padding-top: 8px; padding-bottom: 8px; }
-.coInfo { margin-top: 0; padding-top: 26px; border-top: 1px solid rgba(60, 50, 30, .12); }
+.coInfo { margin-top: 28px; padding: 0 2px; }
 .coName { padding: 0 0 2px 14px; font-size: 15px; font-weight: 700; color: var(--ink); }
 .coInfo .info { margin-top: 2px; }
 .coInfo .infoBtn { padding-top: 2px; padding-bottom: 2px; }
