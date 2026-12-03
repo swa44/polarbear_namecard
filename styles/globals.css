@@ -129,12 +129,21 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
   border-top: 1px solid rgba(60, 50, 30, .12);
   border-bottom: 1px solid rgba(60, 50, 30, .12);
 }
-.info a, .info div {
+.info a, .info div, .infoBtn {
   display: flex; align-items: center; gap: 14px;
   padding: 5px 0 5px 14px;
   font-size: 15px;
 }
 .info svg { flex: none; color: var(--ink); }
+.infoBtn { width: 100%; border: 0; background: none; text-align: left; cursor: pointer; }
+.toast {
+  position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+  padding: 10px 18px; border-radius: 999px;
+  background: rgba(26, 26, 26, .88); color: #fff;
+  font-size: 14px; font-weight: 600; white-space: nowrap;
+  z-index: 30; animation: toastIn .18s ease;
+}
+@keyframes toastIn { from { opacity: 0; transform: translate(-50%, 6px); } to { opacity: 1; transform: translate(-50%, 0); } }
 .val { min-width: 0; color: var(--ink); line-height: 1.45; overflow-wrap: anywhere; }
 
 /* QR */

@@ -1,5 +1,5 @@
 import Head from "next/head";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   Check, ChevronRight, CirclePlay, Globe, Link2, IdCard, ImageIcon, Mail, MapPin, Package,
   Phone, QrCode, Share2, ShoppingBag, Smartphone, Store, UserPlus,
@@ -47,17 +47,19 @@ function CardTab({ card, url, qrSvg }) {
   const [shareOpen, setShareOpen] = useState(false);
   const [showQr, setShowQr] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [toast, setToast] = useState("");
+  const toastTimer = useRef(null);
   const tel = card.phone ? card.phone.replace(/[^0-9+]/g, "") : "";
 
-  // 링크 주소 복사 (clipboard API 가 막힌 환경은 textarea 방식으로)
-  async function copyLink() {
+  // 클립보드 복사 (clipboard API 가 막힌 환경은 textarea 방식으로)
+  async function copyText(text) {
     let ok = false;
     try {
-      await navigator.clipboard.writeText(url);
+      await navigator.clipboard.writeText(text);
       ok = true;
     } catch (e) {
       const ta = document.createElement("textarea");
-      ta.value = url;
+      ta.value = text;
       ta.setAttribute("readonly", "");
       ta.style.position = "fixed";
       ta.style.opacity = "0";
@@ -66,9 +68,22 @@ function CardTab({ card, url, qrSvg }) {
       try { ok = document.execCommand("copy"); } catch (e2) { ok = false; }
       document.body.removeChild(ta);
     }
-    if (ok) {
+    return ok;
+  }
+
+  async function copyLink() {
+    if (await copyText(url)) {
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
+    }
+  }
+
+  // 이메일은 누르면 복사 + "복사되었습니다." 안내
+  async function copyEmail() {
+    if (await copyText(card.email)) {
+      setToast("복사되었습니다.");
+      clearTimeout(toastTimer.current);
+      toastTimer.current = setTimeout(() => setToast(""), 1800);
     }
   }
 
@@ -107,7 +122,7 @@ function CardTab({ card, url, qrSvg }) {
 
   const rows = [
     card.phone && { Icon: Smartphone, label: "휴대폰", text: card.phone, href: "tel:" + tel },
-    card.email && { Icon: Mail, label: "이메일", text: card.email, href: "mailto:" + card.email },
+    card.email && { Icon: Mail, label: "이메일", text: card.email, onClick: copyEmail },
     card.address && {
       Icon: MapPin, label: "주소", text: card.address,
       href: "https://map.naver.com/p/search/" + encodeURIComponent(card.address),
@@ -164,7 +179,7 @@ function CardTab({ card, url, qrSvg }) {
         {card.intro && <p className="intro">{card.intro}</p>}
         {rows.length > 0 && (
           <ul className="info">
-            {rows.map(({ Icon, label, text, href }) => {
+            {rows.map(({ Icon, label, text, href, onClick }) => {
               const inner = (
                 <>
                   <Icon size={18} strokeWidth={STROKE} />
@@ -173,7 +188,9 @@ function CardTab({ card, url, qrSvg }) {
               );
               return (
                 <li key={label}>
-                  {href ? (
+                  {onClick ? (
+                    <button type="button" className="infoBtn" onClick={onClick}>{inner}</button>
+                  ) : href ? (
                     <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">{inner}</a>
                   ) : (
                     <div>{inner}</div>
@@ -199,6 +216,7 @@ function CardTab({ card, url, qrSvg }) {
       </nav>
 
 
+      {toast && <div className="toast" role="status">{toast}</div>}
     </article>
   );
 }
