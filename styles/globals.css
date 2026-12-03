@@ -35,6 +35,8 @@ button, input, textarea, select { font: inherit; color: inherit; }
   justify-content: center;
   padding: 20px 16px calc(104px + env(safe-area-inset-bottom));
 }
+/* 명함 탭: 카드를 화면 세로 가운데에 (아래 탭바 자리는 빼고) */
+.wrap.center { min-height: 100dvh; align-items: center; }
 .sheet {
   width: 100%;
   max-width: 440px;
@@ -152,18 +154,6 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 .info.personal li + li { border-top: 1px solid rgba(60, 50, 30, .08); }
 .info.personal .infoBtn { padding-top: 11px; padding-bottom: 11px; }
 .copyHint { margin: 6px 2px 0; text-align: right; font-size: 12px; color: var(--muted); }
-.coInfo { margin-top: 44px; }
-/* 회사명 왼쪽 + 주소 오른쪽 같은 줄 */
-.coLine { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 10px; background: rgba(60, 50, 30, .045); }
-.coLine .coName { flex: none; padding: 0; }
-.coAddr { min-width: 0; padding: 0; border: 0; background: none; text-align: right; font-size: 14px; color: var(--ink2); line-height: 1.45; cursor: pointer; }
-.coName { padding: 0 0 2px 14px; font-size: 15px; font-weight: 700; color: var(--ink); }
-.coInfo .info { margin-top: 2px; }
-.coInfo .infoBtn { padding-top: 2px; padding-bottom: 2px; }
-/* 주소: 아이콘 없이 회사명과 같은 줄에서 시작 */
-.coInfo .infoBtn.noIcon { padding-left: 14px; }
-/* 팩스: 아이콘은 주소와 같은 줄에서 시작, 번호를 아이콘 쪽으로 붙임 */
-.coInfo .infoBtn.tightIcon { gap: 6px; padding-left: 14px; }
 .infoBtn { width: 100%; border: 0; background: none; text-align: left; cursor: pointer; }
 .toast {
   position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%);

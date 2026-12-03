@@ -1,7 +1,7 @@
 import Head from "next/head";
 import { useRef, useState } from "react";
 import {
-  Calculator, Check, ChevronRight, CirclePlay, Globe, Link2, IdCard, Mail, Package,
+  Calculator, Check, ChevronRight, CirclePlay, Globe, Link2, IdCard, Mail, MapPin, Package,
   Phone, Printer, QrCode, Share2, ShoppingBag, Smartphone, Store, UserPlus,
 } from "lucide-react";
 
@@ -123,11 +123,9 @@ function CardTab({ card, url, qrSvg }) {
   const rows = [
     card.phone && { Icon: Smartphone, label: "휴대폰", text: card.phone, onClick: () => copyAndToast(card.phone) },
     card.email && { Icon: Mail, label: "이메일", text: card.email, onClick: () => copyAndToast(card.email) },
-  ].filter(Boolean);
-  // 구분선 아래 회사 정보 (팩스는 data/cards.json 의 fax 를 채우면 나옴)
-  const coRows = [
-    card.address && { label: "주소", cls: "noIcon", text: card.address, onClick: () => copyAndToast(card.address) },
-    card.fax && { Icon: Printer, label: "팩스", cls: "tightIcon", text: card.fax, onClick: () => copyAndToast(card.fax) },
+    card.address && { Icon: MapPin, label: "주소", text: card.address, onClick: () => copyAndToast(card.address) },
+    // 팩스는 data/cards.json 의 fax 를 채우면 나옴
+    card.fax && { Icon: Printer, label: "팩스", text: card.fax, onClick: () => copyAndToast(card.fax) },
   ].filter(Boolean);
   const renderRows = (list) => list.map(({ Icon, label, text, onClick, cls }) => (
     <li key={label}>
@@ -187,7 +185,7 @@ function CardTab({ card, url, qrSvg }) {
           </div>
           {card.intro && <p className="intro">{card.intro}</p>}
           {rows.length > 0 && <ul className="info personal">{renderRows(rows)}</ul>}
-          {(rows.length > 0 || card.address) && <p className="copyHint">번호 · 이메일 · 주소를 누르면 복사돼요</p>}
+          {rows.length > 0 && <p className="copyHint">번호 · 이메일 · 주소를 누르면 복사돼요</p>}
         </header>
 
         <nav className="actions">
@@ -203,20 +201,6 @@ function CardTab({ card, url, qrSvg }) {
           </a>
         </nav>
       </div>
-
-      {(card.company || coRows.length > 0) && (
-        <div className="coInfo">
-          <div className="coLine">
-            {card.company && <div className="coName">{card.company}</div>}
-            {card.address && (
-              <button type="button" className="coAddr" onClick={() => copyAndToast(card.address)}>{card.address}</button>
-            )}
-          </div>
-          {coRows.filter((r) => r.label !== "주소").length > 0 && (
-            <ul className="info">{renderRows(coRows.filter((r) => r.label !== "주소"))}</ul>
-          )}
-        </div>
-      )}
 
       {toast && <div className="toast" role="status">{toast}</div>}
     </article>
@@ -306,7 +290,7 @@ export default function CardPage(props) {
         <meta name="twitter:card" content="summary" />
       </Head>
 
-      <main className="wrap">
+      <main className={"wrap" + (tab === "card" ? " center" : "")}>
         {tab === "card" && <CardTab {...props} />}
         {tab === "products" && <ProductsTab products={props.products || []} />}
         {tab === "sites" && <SitesTab sites={props.sites || []} />}
