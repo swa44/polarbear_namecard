@@ -139,11 +139,9 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 .info.personal { margin-top: 12px; border-top: 1px solid rgba(60, 50, 30, .08); border-bottom: 1px solid rgba(60, 50, 30, .08); }
 .info.personal li + li { border-top: 1px solid rgba(60, 50, 30, .08); }
 .info.personal .infoBtn { padding-top: 8px; padding-bottom: 8px; }
-.coInfo { margin-top: 48px; }
+.coInfo { margin-top: 44px; }
 /* 회사명 왼쪽 + 주소 오른쪽 같은 줄 */
-/* 상단 사진처럼 화면 가로 끝까지 꽉 차는 띠 (글자 위치는 위 내용과 맞춤) */
-.coLine { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; width: 100vw; margin-left: calc(50% - 50vw); padding: 16px calc(50vw - 50% + 16px); background: #f3f2ef; }
-@media (min-width: 600px) { .coLine { width: auto; margin: 0 -16px; padding: 16px 32px; } }
+.coLine { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 10px; background: rgba(60, 50, 30, .045); }
 .coLine .coName { flex: none; padding: 0; }
 .coAddr { min-width: 0; padding: 0; border: 0; background: none; text-align: right; font-size: 14px; color: var(--ink2); line-height: 1.45; cursor: pointer; }
 .coName { padding: 0 0 2px 14px; font-size: 15px; font-weight: 700; color: var(--ink); }
