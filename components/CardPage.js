@@ -186,7 +186,7 @@ function CardTab({ card, url, qrSvg }) {
           </div>
         </div>
         {card.intro && <p className="intro">{card.intro}</p>}
-        {rows.length > 0 && <ul className="info">{renderRows(rows)}</ul>}
+        {rows.length > 0 && <ul className="info personal">{renderRows(rows)}</ul>}
         {(card.company || coRows.length > 0) && (
           <div className="coInfo">
             {card.company && <div className="coName">{card.company}</div>}
