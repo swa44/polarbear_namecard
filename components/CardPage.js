@@ -105,11 +105,6 @@ function CardTab({ card, url, qrSvg }) {
   return (
     <article className="sheet">
       <header className="hero">
-        <svg className="waves" viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 150 C 110 90, 230 200, 400 110" />
-          <path d="M0 175 C 130 120, 250 215, 400 140" />
-          <path d="M120 0 C 200 60, 300 40, 400 70" />
-        </svg>
         <div className="heroTop">
           <span className="heroCo">
             <img src="/polarbear-logo.png" alt="" />
