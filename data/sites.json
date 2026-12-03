@@ -2,11 +2,13 @@
   {
     "name": "폴라베어 마켓",
     "desc": "자사몰",
-    "url": "https://polarbearmarket.com"
+    "url": "https://polarbearmarket.com",
+    "icon": "mall"
   },
   {
     "name": "네이버 스마트스토어",
     "desc": "스마트스토어",
-    "url": "https://smartstore.naver.com/ahnsshop"
+    "url": "https://smartstore.naver.com/ahnsshop",
+    "icon": "store"
   }
 ]
