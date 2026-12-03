@@ -1,7 +1,7 @@
 import Head from "next/head";
 import { useState } from "react";
 import {
-  ArrowUpRight, Globe, IdCard, Mail, MapPin, Package,
+  ChevronRight, CirclePlay, Globe, IdCard, Mail, MapPin, Package,
   Phone, QrCode, Share2, ShoppingBag, Smartphone, Store, UserPlus,
 } from "lucide-react";
 
@@ -13,7 +13,7 @@ const TABS = [
   { id: "sites", label: "사이트", Icon: Globe },
 ];
 
-const SITE_ICONS = { mall: ShoppingBag, store: Store };
+const SITE_ICONS = { mall: ShoppingBag, store: Store, youtube: CirclePlay };
 
 function Brand() {
   return (
@@ -239,13 +239,9 @@ function SitesTab({ sites }) {
               <a href={s.url} target="_blank" rel="noreferrer">
                 <span className="sicon"><Icon size={22} strokeWidth={STROKE} /></span>
                 <span className="stext">
-                  <span className="sname">
-                    {s.name}
-                    {s.desc && <em>{s.desc}</em>}
-                  </span>
-                  <span className="surl">{s.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span>
+                  <span className="sname">{s.name}</span>
                 </span>
-                <ArrowUpRight className="sgo" size={18} strokeWidth={STROKE} />
+                <span className="sgo"><ChevronRight size={16} strokeWidth={1.75} /></span>
               </a>
             </li>
           );
