@@ -130,6 +130,27 @@ function CardTab({ card, url, qrSvg }) {
           </div>
         </div>
         {card.intro && <p className="intro">{card.intro}</p>}
+        {rows.length > 0 && (
+          <ul className="info">
+            {rows.map(({ Icon, label, text, href }) => {
+              const inner = (
+                <>
+                  <Icon size={18} strokeWidth={STROKE} />
+                  <span className="val">{text}</span>
+                </>
+              );
+              return (
+                <li key={label}>
+                  {href ? (
+                    <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">{inner}</a>
+                  ) : (
+                    <div>{inner}</div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        )}
       </header>
 
       <nav className="actions">
@@ -145,27 +166,6 @@ function CardTab({ card, url, qrSvg }) {
         </a>
       </nav>
 
-      {rows.length > 0 && (
-        <ul className="info">
-          {rows.map(({ Icon, label, text, href }) => {
-            const inner = (
-              <>
-                <Icon size={18} strokeWidth={STROKE} />
-                <span className="val">{text}</span>
-              </>
-            );
-            return (
-              <li key={label}>
-                {href ? (
-                  <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">{inner}</a>
-                ) : (
-                  <div>{inner}</div>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      )}
 
       <div className="qrwrap">
         <button type="button" className="qrtoggle" onClick={() => setShowQr(!showQr)}>
