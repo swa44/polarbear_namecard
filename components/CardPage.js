@@ -78,9 +78,9 @@ function CardTab({ card, url, qrSvg }) {
     }
   }
 
-  // 이메일은 누르면 복사 + "복사되었습니다." 안내
-  async function copyEmail() {
-    if (await copyText(card.email)) {
+  // 전화번호·이메일은 누르면 복사 + "복사되었습니다." 안내
+  async function copyAndToast(text) {
+    if (await copyText(text)) {
       setToast("복사되었습니다.");
       clearTimeout(toastTimer.current);
       toastTimer.current = setTimeout(() => setToast(""), 1800);
@@ -121,8 +121,8 @@ function CardTab({ card, url, qrSvg }) {
   }
 
   const rows = [
-    card.phone && { Icon: Smartphone, label: "휴대폰", text: card.phone, href: "tel:" + tel },
-    card.email && { Icon: Mail, label: "이메일", text: card.email, onClick: copyEmail },
+    card.phone && { Icon: Smartphone, label: "휴대폰", text: card.phone, onClick: () => copyAndToast(card.phone) },
+    card.email && { Icon: Mail, label: "이메일", text: card.email, onClick: () => copyAndToast(card.email) },
     card.address && {
       Icon: MapPin, label: "주소", text: card.address,
       href: "https://map.naver.com/p/search/" + encodeURIComponent(card.address),

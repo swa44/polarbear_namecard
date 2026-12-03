@@ -124,9 +124,8 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 .info {
   position: relative;
   list-style: none;
-  margin: 16px 0 0;
-  padding: 10px 0;
-  border-top: 1px solid rgba(60, 50, 30, .12);
+  margin: 6px 0 0;
+  padding: 0 0 10px;
   border-bottom: 1px solid rgba(60, 50, 30, .12);
 }
 .info a, .info div, .infoBtn {
