@@ -116,6 +116,7 @@ function CardTab({ card, url, qrSvg }) {
 
   return (
     <article className="sheet">
+      <img className="topLogo" src="/polarbear-logofull.webp" alt="(주) 폴라베어" width="921" height="300" />
       {/* 상단 사진: data/cards.json 의 photo (예: "/photos/정태영.jpg") */}
       <div className="cover">
         {card.photo ? (
