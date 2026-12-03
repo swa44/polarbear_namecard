@@ -53,11 +53,10 @@ button, input, textarea, select { font: inherit; color: inherit; }
   position: relative;
   padding: 8px 2px 4px;
 }
-.heroTop { position: relative; display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
 .heroLogo { width: 36px; height: 36px; object-fit: contain; mix-blend-mode: multiply; }
 .heroCo { display: inline-flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 600; letter-spacing: .02em; color: var(--ink); }
 
-.who { position: relative; margin-top: 20px; }
+.who { position: relative; margin-top: 28px; }
 .who .heroCo { margin: 0 0 14px 12px; }
 .who h1 { padding: 18px 0 0 12px; border-top: 1px solid rgba(60, 50, 30, .12); }
 .whoText { min-width: 0; }
@@ -97,6 +96,18 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
   cursor: pointer;
 }
 .shareBtn:active { transform: scale(.97); }
+.shareOpts { display: flex; gap: 8px; margin-top: 12px; }
+.shareOpts button {
+  flex: 1 1 0; min-width: 0;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  height: 46px;
+  border: 1px solid var(--line); border-radius: 4px;
+  background: #fff;
+  font-size: 14px; font-weight: 600;
+  cursor: pointer;
+}
+.shareOpts button.on { border-color: var(--ink); }
+.shareOpts button:active { transform: scale(.98); }
 
 /* 정보 */
 .info {
@@ -115,14 +126,7 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 .val { min-width: 0; color: var(--ink); line-height: 1.45; overflow-wrap: anywhere; }
 
 /* QR */
-.qrwrap { padding: 10px 0 18px; text-align: center; }
-.qrtoggle {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 8px 12px;
-  border: 0; background: transparent;
-  color: var(--muted); font-size: 13px;
-  cursor: pointer;
-}
+.qrwrap { padding: 18px 0 18px; text-align: center; }
 .qr { padding-top: 6px; }
 .qrbox {
   width: 184px; margin: 0 auto; padding: 14px;

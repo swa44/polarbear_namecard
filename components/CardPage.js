@@ -1,7 +1,7 @@
 import Head from "next/head";
 import { useState } from "react";
 import {
-  ChevronRight, CirclePlay, Globe, IdCard, Mail, MapPin, Package,
+  Check, ChevronRight, CirclePlay, Globe, Link2, IdCard, Mail, MapPin, Package,
   Phone, QrCode, Share2, ShoppingBag, Smartphone, Store, UserPlus,
 } from "lucide-react";
 
@@ -44,20 +44,32 @@ function NotFound() {
 }
 
 function CardTab({ card, url, qrSvg }) {
+  const [shareOpen, setShareOpen] = useState(false);
   const [showQr, setShowQr] = useState(false);
   const [copied, setCopied] = useState(false);
   const tel = card.phone ? card.phone.replace(/[^0-9+]/g, "") : "";
 
-  async function share() {
+  // 링크 주소 복사 (clipboard API 가 막힌 환경은 textarea 방식으로)
+  async function copyLink() {
+    let ok = false;
     try {
-      if (navigator.share) {
-        await navigator.share({ url }); // 링크만 공유 (미리보기는 og 태그로)
-        return;
-      }
       await navigator.clipboard.writeText(url);
+      ok = true;
+    } catch (e) {
+      const ta = document.createElement("textarea");
+      ta.value = url;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { ok = document.execCommand("copy"); } catch (e2) { ok = false; }
+      document.body.removeChild(ta);
+    }
+    if (ok) {
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
-    } catch (e) { /* 공유 취소 */ }
+    }
   }
 
   const vcardPath = "/api/vcard?u=" + encodeURIComponent(card.slug);
@@ -105,13 +117,6 @@ function CardTab({ card, url, qrSvg }) {
   return (
     <article className="sheet">
       <header className="hero">
-        <div className="heroTop">
-          <button type="button" className="shareBtn" onClick={share}>
-            <Share2 size={15} strokeWidth={1.75} />
-            <span>{copied ? "링크 복사됨" : "공유하기"}</span>
-          </button>
-        </div>
-
         <div className="who">
           <div className="whoText">
             {card.company && (
@@ -162,11 +167,24 @@ function CardTab({ card, url, qrSvg }) {
 
 
       <div className="qrwrap">
-        <button type="button" className="qrtoggle" onClick={() => setShowQr(!showQr)}>
-          <QrCode size={15} strokeWidth={STROKE} />
-          {showQr ? "QR 닫기" : "QR 코드 보기"}
+        <button type="button" className="shareBtn" aria-expanded={shareOpen}
+          onClick={() => { setShareOpen(!shareOpen); if (shareOpen) setShowQr(false); }}>
+          <Share2 size={15} strokeWidth={1.75} />
+          <span>공유하기</span>
         </button>
-        {showQr && (
+        {shareOpen && (
+          <div className="shareOpts">
+            <button type="button" className={showQr ? "on" : ""} onClick={() => setShowQr(!showQr)}>
+              <QrCode size={17} strokeWidth={STROKE} />
+              <span>{showQr ? "QR 닫기" : "QR 보기"}</span>
+            </button>
+            <button type="button" onClick={copyLink}>
+              {copied ? <Check size={17} strokeWidth={STROKE} /> : <Link2 size={17} strokeWidth={STROKE} />}
+              <span>{copied ? "복사됐어요" : "링크 주소 복사하기"}</span>
+            </button>
+          </div>
+        )}
+        {shareOpen && showQr && (
           <div className="qr">
             <div className="qrbox" dangerouslySetInnerHTML={{ __html: qrSvg }} />
           </div>
