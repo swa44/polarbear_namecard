@@ -1,7 +1,7 @@
 import Head from "next/head";
 import { useRef, useState } from "react";
 import {
-  Check, ChevronRight, CirclePlay, Globe, Link2, IdCard, ImageIcon, Mail, Package,
+  Calculator, Check, ChevronRight, CirclePlay, Globe, Link2, IdCard, ImageIcon, Mail, Package,
   Phone, Printer, QrCode, Share2, ShoppingBag, Smartphone, Store, UserPlus,
 } from "lucide-react";
 
@@ -13,7 +13,7 @@ const TABS = [
   { id: "sites", label: "사이트", Icon: Globe },
 ];
 
-const SITE_ICONS = { mall: ShoppingBag, store: Store, youtube: CirclePlay };
+const SITE_ICONS = { mall: ShoppingBag, store: Store, youtube: CirclePlay, calc: Calculator };
 
 function Brand() {
   return (

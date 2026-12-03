@@ -214,6 +214,7 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 .sicon.mall { background: #e8f0fe; color: #1a5fd8; }
 .sicon.store { background: #e6f8ee; color: #03a94d; }
 .sicon.youtube { background: #fdeaea; color: #e62117; }
+.sicon.calc { background: #f1ebfd; color: #7a4fd6; }
 .sgo {
   flex: none; width: 30px; height: 30px;
   display: flex; align-items: center; justify-content: center;
