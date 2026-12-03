@@ -225,7 +225,7 @@ function SitesTab({ sites }) {
           return (
             <li key={s.url}>
               <a href={s.url} target="_blank" rel="noreferrer">
-                <span className="sicon"><Icon size={22} strokeWidth={STROKE} /></span>
+                <span className={"sicon " + (s.icon || "")}><Icon size={22} strokeWidth={STROKE} /></span>
                 <span className="stext">
                   <span className="sname">{s.name}</span>
                 </span>
