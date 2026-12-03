@@ -204,8 +204,15 @@ function CardTab({ card, url, qrSvg }) {
 
       {(card.company || coRows.length > 0) && (
         <div className="coInfo">
-          {card.company && <div className="coName">{card.company}</div>}
-          {coRows.length > 0 && <ul className="info">{renderRows(coRows)}</ul>}
+          <div className="coLine">
+            {card.company && <div className="coName">{card.company}</div>}
+            {card.address && (
+              <button type="button" className="coAddr" onClick={() => copyAndToast(card.address)}>{card.address}</button>
+            )}
+          </div>
+          {coRows.filter((r) => r.label !== "주소").length > 0 && (
+            <ul className="info">{renderRows(coRows.filter((r) => r.label !== "주소"))}</ul>
+          )}
         </div>
       )}
 
