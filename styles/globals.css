@@ -60,10 +60,8 @@ button, input, textarea, select { font: inherit; color: inherit; }
   padding: 4px 2px 4px;
 }
 .heroLogo { width: 36px; height: 36px; object-fit: contain; mix-blend-mode: multiply; }
-.heroCo { display: inline-flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 600; letter-spacing: .02em; color: var(--ink); }
 
 .who { position: relative; margin-top: 0; }
-.who .heroCo { margin: 0 0 8px 18px; }
 .who h1 { padding: 0 0 0 12px; }
 .whoText { min-width: 0; }
 h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 12px; font-size: 48px; font-weight: 700; letter-spacing: -0.04em; color: var(--ink); line-height: 1.1; }
@@ -91,30 +89,36 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 .act.primary svg { color: #fff; }
 .act:active { transform: scale(.98); }
 
+/* 오른쪽 위 공유하기 */
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 16px; }
+.topbar .topLogo { flex: none; margin: 0 0 0 2px; }
+.shareWrap { position: relative; }
 .shareBtn {
-  width: 100%;
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-  height: 52px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: #fff;
-  color: var(--ink);
-  font-size: 15px; font-weight: 600;
+  display: flex; align-items: center; gap: 6px;
+  height: 36px; padding: 0 14px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: #fff; color: var(--ink);
+  font-size: 13.5px; font-weight: 600;
   cursor: pointer;
 }
 .shareBtn:active { transform: scale(.97); }
-.shareOpts { display: flex; gap: 8px; margin-top: 8px; }
-.shareOpts button {
-  flex: 1 1 0; min-width: 0;
-  display: flex; align-items: center; justify-content: center; gap: 6px;
-  height: 46px;
-  border: 1px solid var(--line); border-radius: 10px;
-  background: #fff;
-  font-size: 14px; font-weight: 600;
+.shareBackdrop { position: fixed; inset: 0; z-index: 20; }
+.shareMenu {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 21;
+  width: 220px; padding: 6px;
+  display: flex; flex-direction: column; gap: 2px;
+  background: #fff; border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+.shareMenu button {
+  display: flex; align-items: center; gap: 10px;
+  height: 44px; padding: 0 12px;
+  border: 0; border-radius: 10px; background: transparent;
+  font-size: 14px; font-weight: 600; text-align: left;
   cursor: pointer;
 }
-.shareOpts button.on { border-color: var(--ink); }
-.shareOpts button:active { transform: scale(.98); }
+.shareMenu button.on, .shareMenu button:active { background: var(--ice); }
+.shareMenu .qrbox { width: 100%; margin: 6px 0 2px; border-radius: 10px; }
 
 /* 정보 */
 .info {
@@ -134,10 +138,8 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 .val { min-width: 0; color: var(--ink); line-height: 1.45; overflow-wrap: anywhere; }
 
 /* QR */
-.qrwrap { padding: 8px 0 0; text-align: center; }
-.qr { padding-top: 12px; }
 .qrbox {
-  width: 184px; margin: 0 auto; padding: 14px;
+  padding: 14px;
   background: #fff; border: 1px solid var(--line); border-radius: 18px;
 }
 .qrbox svg { display: block; width: 100%; height: auto; }
