@@ -186,8 +186,8 @@ function CardTab({ card, url, qrSvg }) {
           </div>
         </div>
         {card.intro && <p className="intro">{card.intro}</p>}
-        {rows.length > 0 && <ul className="info personal">{renderRows(rows)}</ul>}
         {(rows.length > 0 || card.address) && <p className="copyHint">번호·이메일·주소를 누르면 복사돼요</p>}
+        {rows.length > 0 && <ul className="info personal">{renderRows(rows)}</ul>}
       </header>
 
       <nav className="actions">
