@@ -51,12 +51,12 @@ button, input, textarea, select { font: inherit; color: inherit; }
 /* 상단 */
 .hero {
   position: relative;
-  padding: 8px 2px 4px;
+  padding: 4px 2px 4px;
 }
 .heroLogo { width: 36px; height: 36px; object-fit: contain; mix-blend-mode: multiply; }
 .heroCo { display: inline-flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 600; letter-spacing: .02em; color: var(--ink); }
 
-.who { position: relative; margin-top: 28px; }
+.who { position: relative; margin-top: 0; }
 .who .heroCo { margin: 0 0 14px 12px; }
 .who h1 { padding: 18px 0 0 12px; border-top: 1px solid rgba(60, 50, 30, .12); }
 .whoText { min-width: 0; }
