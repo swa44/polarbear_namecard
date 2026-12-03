@@ -140,67 +140,69 @@ function CardTab({ card, url, qrSvg }) {
 
   return (
     <article className="sheet">
-      <div className="topbar">
-        <img className="topLogo" src="/polarbear-logofull.webp" alt="(주) 폴라베어" width="921" height="300" />
-        <div className="shareWrap">
-          <button type="button" className="shareBtn" aria-expanded={shareOpen}
-            onClick={() => { setShareOpen(!shareOpen); setShowQr(false); }}>
-            <Share2 size={13} strokeWidth={1.75} />
-            <span>공유하기</span>
-          </button>
-          {shareOpen && (
-            <>
-              <div className="shareBackdrop" onClick={() => { setShareOpen(false); setShowQr(false); }} />
-              <div className="shareMenu">
-                <button type="button" className={showQr ? "on" : ""} onClick={() => setShowQr(!showQr)}>
-                  <QrCode size={17} strokeWidth={STROKE} />
-                  <span>{showQr ? "QR 닫기" : "QR 보기"}</span>
-                </button>
-                <button type="button" onClick={copyLink}>
-                  {copied ? <Check size={17} strokeWidth={STROKE} /> : <Link2 size={17} strokeWidth={STROKE} />}
-                  <span>{copied ? "복사됐어요" : "링크 주소 복사하기"}</span>
-                </button>
-                {showQr && (
-                  <div className="qrbox" dangerouslySetInnerHTML={{ __html: qrSvg }} />
-                )}
-              </div>
-            </>
-          )}
-        </div>
-      </div>
-      {/* 상단 사진: data/cards.json 의 photo (예: "/photos/정태영.jpg") */}
-      {/* 사진이 없으면 칸 자체를 숨김 */}
-      {card.photo && (
-        <div className="cover">
-          <img src={card.photo} alt={card.name} />
-        </div>
-      )}
-      <header className="hero">
-        <div className="who">
-          <div className="whoText">
-            <h1>
-              {card.name}
-              {card.title && <span className="titleTag">{card.title}</span>}
-            </h1>
+      <div className="bizCard">
+        <div className="topbar">
+          <img className="topLogo" src="/polarbear-logofull.webp" alt="(주) 폴라베어" width="921" height="300" />
+          <div className="shareWrap">
+            <button type="button" className="shareBtn" aria-expanded={shareOpen}
+              onClick={() => { setShareOpen(!shareOpen); setShowQr(false); }}>
+              <Share2 size={13} strokeWidth={1.75} />
+              <span>공유하기</span>
+            </button>
+            {shareOpen && (
+              <>
+                <div className="shareBackdrop" onClick={() => { setShareOpen(false); setShowQr(false); }} />
+                <div className="shareMenu">
+                  <button type="button" className={showQr ? "on" : ""} onClick={() => setShowQr(!showQr)}>
+                    <QrCode size={17} strokeWidth={STROKE} />
+                    <span>{showQr ? "QR 닫기" : "QR 보기"}</span>
+                  </button>
+                  <button type="button" onClick={copyLink}>
+                    {copied ? <Check size={17} strokeWidth={STROKE} /> : <Link2 size={17} strokeWidth={STROKE} />}
+                    <span>{copied ? "복사됐어요" : "링크 주소 복사하기"}</span>
+                  </button>
+                  {showQr && (
+                    <div className="qrbox" dangerouslySetInnerHTML={{ __html: qrSvg }} />
+                  )}
+                </div>
+              </>
+            )}
           </div>
         </div>
-        {card.intro && <p className="intro">{card.intro}</p>}
-        {rows.length > 0 && <ul className="info personal">{renderRows(rows)}</ul>}
-        {(rows.length > 0 || card.address) && <p className="copyHint">번호 · 이메일 · 주소를 누르면 복사돼요</p>}
-      </header>
-
-      <nav className="actions">
-        {tel && (
-          <a href={"tel:" + tel} className="act primary">
-            <Phone size={20} strokeWidth={STROKE} />
-            <span>전화걸기</span>
-          </a>
+        {/* 상단 사진: data/cards.json 의 photo (예: "/photos/정태영.jpg") */}
+        {/* 사진이 없으면 칸 자체를 숨김 */}
+        {card.photo && (
+          <div className="cover">
+            <img src={card.photo} alt={card.name} />
+          </div>
         )}
-        <a href={vcardPath} className="act" onClick={saveContact}>
-          <UserPlus size={20} strokeWidth={STROKE} />
-          <span>연락처 저장</span>
-        </a>
-      </nav>
+        <header className="hero">
+          <div className="who">
+            <div className="whoText">
+              <h1>
+                {card.name}
+                {card.title && <span className="titleTag">{card.title}</span>}
+              </h1>
+            </div>
+          </div>
+          {card.intro && <p className="intro">{card.intro}</p>}
+          {rows.length > 0 && <ul className="info personal">{renderRows(rows)}</ul>}
+          {(rows.length > 0 || card.address) && <p className="copyHint">번호 · 이메일 · 주소를 누르면 복사돼요</p>}
+        </header>
+
+        <nav className="actions">
+          {tel && (
+            <a href={"tel:" + tel} className="act primary">
+              <Phone size={20} strokeWidth={STROKE} />
+              <span>전화걸기</span>
+            </a>
+          )}
+          <a href={vcardPath} className="act" onClick={saveContact}>
+            <UserPlus size={20} strokeWidth={STROKE} />
+            <span>연락처 저장</span>
+          </a>
+        </nav>
+      </div>
 
       {(card.company || coRows.length > 0) && (
         <div className="coInfo">

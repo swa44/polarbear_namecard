@@ -50,9 +50,16 @@ button, input, textarea, select { font: inherit; color: inherit; }
 
 /* 상단 사진 */
 .topLogo { display: block; height: 44px; width: auto; margin: 0 0 16px 2px; mix-blend-mode: multiply; }
-/* 휴대폰: 화면 가로 끝까지 꽉 차게 (PC 처럼 넓은 화면은 명함 폭 + 양옆 여백까지만) */
-.cover { width: 100vw; margin: 0 0 22px calc(50% - 50vw); overflow: hidden; background: var(--ice); aspect-ratio: 2 / 1; }
-@media (min-width: 600px) { .cover { width: auto; margin: 0 -16px 22px; } }
+/* 명함 카드: 로고·사진·이름·연락처·버튼을 한 카드에 */
+.bizCard {
+  padding: 22px 20px 20px;
+  border: 1px solid rgba(60, 50, 30, .06);
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(60, 50, 30, .04), 0 18px 48px rgba(60, 50, 30, .08);
+}
+/* 사진은 카드 좌우 끝까지 */
+.cover { margin: 0 -20px 22px; overflow: hidden; background: var(--ice); aspect-ratio: 2 / 1; }
 /* 사진이 없을 때 로고와 이름 사이 여백 */
 .topbar + .hero { margin-top: 24px; }
 .cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
