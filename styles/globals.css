@@ -157,7 +157,7 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 /* 라벨형: PHONE / 값 두 줄 */
 .infoBtn.labeled { flex-direction: column; align-items: flex-start; gap: 4px; }
 .rowTag { font-size: 11px; font-weight: 800; letter-spacing: .14em; color: #aaa59c; line-height: 1; }
-.copyHint { margin: 10px 2px 0; text-align: right; font-size: 12px; color: var(--muted); }
+.copyHint { margin: 10px 2px 0; text-align: right; font-size: 12px; color: #aaa59c; }
 .infoBtn { width: 100%; border: 0; background: none; text-align: left; cursor: pointer; }
 .toast {
   position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%);
