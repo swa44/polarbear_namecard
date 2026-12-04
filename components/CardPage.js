@@ -366,40 +366,50 @@ function SitesTab({ sites }) {
   const n = sites.length;
   const loop = n > 1;
   const [active, setActive] = useState(0);
-  const [ready, setReady] = useState(false); // 화면에 뜬 뒤에 앞뒤 복제 슬라이드를 붙임
+  const [ready, setReady] = useState(false); // 화면에 뜬 뒤에 앞뒤 복제 묶음을 붙임
   const track = useRef(null);
   const paused = useRef(false);
+  const touching = useRef(false);
   const settle = useRef(null);
 
-  // 무한 넘김: [마지막 복제, 1, 2, 3, 4, 첫번째 복제] — 복제에 닿으면 진짜 슬라이드로 순간 이동
-  const slides = loop && ready ? [sites[n - 1], ...sites, sites[0]] : sites;
-  const offset = loop && ready ? 1 : 0;
+  // 무한 넘김: 같은 묶음을 3벌 [복제 | 진짜 | 복제] 이어 붙이고, 넘김이 멈추면 가운데 묶음의 같은 슬라이드로 순간 이동.
+  // 앞뒤로 4장씩 여유가 있어서 연달아 빠르게 넘겨도 끝(흰 화면)에 닿지 않음
+  const slides = loop && ready ? [...sites, ...sites, ...sites] : sites;
+  const offset = loop && ready ? n : 0;
 
   useEffect(() => { if (loop) setReady(true); }, [loop]);
   useLayoutEffect(() => {
     const el = track.current;
-    if (el && ready) el.scrollLeft = el.clientWidth; // 첫 슬라이드(진짜) 위치에서 시작
+    if (el && ready) el.scrollLeft = n * el.clientWidth; // 가운데 묶음 첫 슬라이드에서 시작
   }, [ready]);
 
+  const posOf = (el) => Math.round(el.scrollLeft / el.clientWidth);
   const scrollToPos = (pos) => {
     const el = track.current;
     if (el) el.scrollTo({ left: pos * el.clientWidth, behavior: "smooth" });
   };
-  const goTo = (i) => scrollToPos(i + offset);
+  const goTo = (i) => {
+    const el = track.current;
+    if (!el) return;
+    const p = posOf(el);
+    scrollToPos(p - (((p % n) + n) % n) + i); // 지금 있는 묶음 안에서 i번째로
+  };
+
+  // 가운데 묶음 밖이면 같은 슬라이드의 가운데 묶음 위치로 (손가락을 대고 있을 땐 안 함)
+  const recenter = () => {
+    const el = track.current;
+    if (!el || !offset || touching.current) return;
+    const p = posOf(el);
+    if (p < n || p >= 2 * n) el.scrollLeft = (n + (p % n)) * el.clientWidth;
+  };
 
   const onScroll = () => {
     const el = track.current;
     if (!el) return;
-    const pos = Math.round(el.scrollLeft / el.clientWidth);
-    setActive(((pos - offset) % n + n) % n);
+    setActive(((posOf(el) - offset) % n + n) % n);
     if (!offset) return;
-    // 넘김이 멈추면 복제 위치인지 확인
     clearTimeout(settle.current);
-    settle.current = setTimeout(() => {
-      const p = Math.round(el.scrollLeft / el.clientWidth);
-      if (p === 0) el.scrollLeft = n * el.clientWidth;
-      else if (p === n + 1) el.scrollLeft = el.clientWidth;
-    }, 120);
+    settle.current = setTimeout(recenter, 150);
   };
 
   // 배너 자동 넘김 (손대는 중이거나 '동작 줄이기' 설정이면 멈춤)
@@ -407,12 +417,17 @@ function SitesTab({ sites }) {
     if (!loop || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = setInterval(() => {
       if (paused.current || !track.current) return;
-      const el = track.current;
-      scrollToPos(Math.round(el.scrollLeft / el.clientWidth) + 1);
+      scrollToPos(posOf(track.current) + 1);
     }, 4500);
     return () => { clearInterval(t); clearTimeout(settle.current); };
   }, [loop]);
 
+  const touchStart = () => { touching.current = true; paused.current = true; };
+  const touchEnd = () => {
+    touching.current = false; paused.current = false;
+    clearTimeout(settle.current);
+    settle.current = setTimeout(recenter, 150);
+  };
   const pause = () => { paused.current = true; };
   const resume = () => { paused.current = false; };
 
@@ -422,10 +437,10 @@ function SitesTab({ sites }) {
     <section className={"sheet panel" + (imagesDone ? " revealed" : " waiting")}>
       <div className="banner">
         <div className="bannerTrack" ref={track} onScroll={onScroll}
-          onTouchStart={pause} onTouchEnd={resume} onMouseEnter={pause} onMouseLeave={resume}>
+          onTouchStart={touchStart} onTouchEnd={touchEnd} onTouchCancel={touchEnd} onMouseEnter={pause} onMouseLeave={resume}>
           {slides.map((s, i) => {
             const Icon = SITE_ICONS[s.icon] || Globe;
-            const clone = offset && (i === 0 || i === slides.length - 1);
+            const clone = offset && (i < n || i >= 2 * n);
             return (
               <a key={i + s.url} className={"slide " + (s.icon || "")} href={s.url} target="_blank" rel="noreferrer"
                 aria-hidden={clone ? "true" : undefined} tabIndex={clone ? -1 : undefined}>
