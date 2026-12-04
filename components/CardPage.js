@@ -344,7 +344,7 @@ function SlideImage({ src }) {
 // 사이트 탭 배경 이미지를 모두 불러올 때까지 기다림 (실패해도 넘어가고, 최대 6초)
 let sitesImagesReady = false; // 한 번 불러오면 탭을 다시 열 때는 바로 보여줌
 function useSiteImages(sites) {
-  const srcs = [...new Set(sites.map((s) => s.image).filter(Boolean))];
+  const srcs = [...new Set(sites.flatMap((s) => [s.image, s.cardImage]).filter(Boolean))];
   const [done, setDone] = useState(sitesImagesReady || srcs.length === 0);
   useEffect(() => {
     if (done) return;
@@ -477,18 +477,22 @@ function SitesTab({ sites }) {
       </div>
 
       <h2 className="sec svcTitle">전체 서비스</h2>
+      {/* 큰 카드(첫번째) + 왼쪽 세로 카드(두번째) + 오른쪽 가로 카드 2개 — 카드 배경은 통째 이미지 */}
       <ul className="svcGrid">
-        {sites.map((s) => {
+        {sites.map((s, i) => {
           const Icon = SITE_ICONS[s.icon] || Globe;
+          const pos = ["main", "tall", "wide", "wide"][i] || "wide";
           return (
-            <li key={s.url}>
-              <a className={"svc " + (s.icon || "")} href={s.url} target="_blank" rel="noreferrer">
-                <span className="svcTop">
-                  <span className="svcIcon"><Icon size={20} strokeWidth={1.7} /></span>
-                  <SiteBadge site={s} />
+            <li key={s.url} className={pos}>
+              <a className={"svc " + pos + " " + (s.icon || "")} href={s.url} target="_blank" rel="noreferrer"
+                style={s.cardImage ? { backgroundImage: "url(" + s.cardImage + ")" } : undefined}>
+                {pos === "main" && <SiteBadge site={s} />}
+                <span className="svcHead">
+                  <span className="svcIcon"><Icon size={pos === "main" ? 20 : 17} strokeWidth={1.7} /></span>
+                  <strong className="svcName">{s.name}</strong>
                 </span>
-                <strong className="svcName">{s.name}</strong>
-                <span className="svcGo"><span>{s.cta || "바로가기"}</span><ArrowRight size={15} strokeWidth={2} /></span>
+                {s.desc && <span className="svcDesc">{s.desc}</span>}
+                <span className="svcGo">{s.cta || "바로가기"} <ArrowRight size={14} strokeWidth={2.2} /></span>
               </a>
             </li>
           );

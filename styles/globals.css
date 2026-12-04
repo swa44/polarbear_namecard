@@ -329,38 +329,74 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 .sBadge.light { background: rgba(255, 255, 255, .18); color: #fff; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 
 .svcTitle { margin-bottom: 12px; font-size: 18px; }
-.svcGrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+/* 전체 서비스: 왼쪽 좁게(39) · 오른쪽 넓게(61) */
+.svcGrid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: minmax(0, 39fr) minmax(0, 61fr); gap: 10px;
+}
+.svcGrid li.main { grid-column: 1 / -1; }
+.svcGrid li.tall { grid-row: span 2; }
 .svc {
-  display: flex; flex-direction: column; height: 100%;
-  padding: 14px 12px 12px; border-radius: 18px;
-  background: #fff; border: 1px solid rgba(60, 50, 30, .06);
-  box-shadow: 0 1px 2px rgba(60, 50, 30, .04), 0 8px 22px rgba(60, 50, 30, .06);
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; align-items: flex-start;
+  padding: 14px; border-radius: 18px;
+  background: #f4f2fb center / cover no-repeat;
+  border: 1px solid rgba(255, 255, 255, .7);
+  box-shadow: 0 1px 2px rgba(60, 50, 30, .05), 0 8px 22px rgba(60, 50, 30, .08);
+  color: var(--ink);
   transition: transform .12s ease;
 }
-.svc:active { transform: scale(.98); }
-.svcTop { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+.svc:active { transform: scale(.985); }
+/* 카드 모양 = 이미지 비율 (글씨가 넘치면 카드가 늘어나고 이미지는 잘라서 채움) */
+.svc.main { aspect-ratio: 600 / 273; padding: 16px 18px; background-position: right center; }
+.svc.tall { height: 100%; background-position: center bottom; }
+.svc.wide { aspect-ratio: 16 / 9; background-position: right center; }
+.svc.main > * { max-width: 54%; }
+.svc.wide > * { max-width: 60%; }
+
+.svcHead { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.svc.main .svcHead { flex-direction: row; align-items: center; gap: 8px; margin-top: 6px; max-width: none; }
 .svcIcon {
   flex: none; display: flex; align-items: center; justify-content: center;
-  width: 38px; height: 38px; border-radius: 50%;
+  width: 32px; height: 32px; border-radius: 10px;
+  background: rgba(255, 255, 255, .85); box-shadow: 0 2px 6px rgba(60, 50, 90, .08);
 }
-.svcName { margin: 12px 0 14px; font-size: 15px; font-weight: 800; line-height: 1.3; letter-spacing: -0.03em; }
+.svc.main .svcIcon { width: 32px; height: 32px; }
+.svcName { font-size: 15px; font-weight: 800; line-height: 1.25; letter-spacing: -0.03em; word-break: keep-all; }
+.svc.main .svcName { font-size: 18px; }
+.svcDesc { margin-top: 5px; font-size: 12px; line-height: 1.4; color: var(--ink2); word-break: keep-all; }
+.svc.wide .svcDesc { display: none; } /* 오른쪽 가로 카드는 좁아서 설명 생략 */
 .svcGo {
   margin-top: auto;
-  display: flex; align-items: center; justify-content: space-between; gap: 4px;
-  height: 36px; padding: 0 10px 0 12px; border-radius: 10px;
-  background: var(--navy); color: #fff;
-  font-size: 12.5px; font-weight: 700;
+  display: inline-flex; align-items: center; gap: 4px;
+  height: 30px; padding: 0 11px; border-radius: 999px;
+  color: #fff; font-size: 12px; font-weight: 700; white-space: nowrap;
 }
-.svcGo span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-/* 사이트별 연한 색: 아이콘 동그라미 + 꼬리표 */
-.svc.mall .svcIcon, .svc.mall .sBadge { background: #e8eff8; color: var(--navy); }
-.svc.store .svcIcon, .svc.store .sBadge { background: #e4f4ea; color: #145a3a; }
-.svc.youtube .svcIcon, .svc.youtube .sBadge { background: #fbe9e7; color: #7d1f1f; }
-.svc.calc .svcIcon, .svc.calc .sBadge { background: #eeeafa; color: #45307d; }
-.svc.mall { background: linear-gradient(160deg, #fff 55%, #f1f5fb); }
-.svc.store { background: linear-gradient(160deg, #fff 55%, #eef8f2); }
-.svc.youtube { background: linear-gradient(160deg, #fff 55%, #fcf1ef); }
-.svc.calc { background: linear-gradient(160deg, #fff 55%, #f4f1fc); }
+.svc.main .svcGo { height: 32px; padding: 0 13px; font-size: 12.5px; margin-top: 10px; }
+.svc.main .svcDesc { margin-top: 4px; }
+.svc .svcGo { margin-top: auto; }
+.svc.tall .svcDesc { margin-bottom: 10px; }
+/* 휴대폰처럼 좁은 화면: 오른쪽 카드는 아이콘, 세로 카드는 설명을 빼서 그림이 보이게 */
+@media (max-width: 420px) {
+  .svc.wide .svcIcon { display: none; }
+  .svc.wide .svcName { font-size: 14px; }
+  .svc.wide { padding: 12px 13px; }
+  .svc.wide .svcGo { height: 28px; padding: 0 10px; font-size: 11.5px; }
+  .svc.tall .svcDesc { display: none; }
+  .svc.tall { padding: 12px; }
+  .svc.tall .svcGo { height: 28px; padding: 0 9px; font-size: 11.5px; gap: 2px; }
+  .svc.main .svcName { font-size: 16.5px; }
+}
+.svc.tall .svcGo { margin-top: 12px; }
+/* 사이트별 색 */
+.svc.mall .svcIcon, .svc.calc .svcIcon { color: #4a3f9a; }
+.svc.store .svcIcon { color: #1f7a4a; }
+.svc.youtube .svcIcon { color: #b23a3a; }
+.svc.mall .svcGo { background: #2c2f5e; }
+.svc.store .svcGo { background: #1f6e44; }
+.svc.youtube .svcGo { background: #9e3f42; }
+.svc.calc .svcGo { background: #3f3a7a; }
+.svc.main .sBadge { background: rgba(255, 255, 255, .8); color: #4a3f9a; }
 
 /* 하단 탭 */
 .tabbar {
