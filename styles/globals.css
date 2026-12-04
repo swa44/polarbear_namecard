@@ -228,7 +228,7 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 .slideShade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, .68) 0%, rgba(0, 0, 0, .38) 55%, rgba(0, 0, 0, .08) 100%); }
 /* 오른쪽 그림 자리: 유리처럼 비치는 기울어진 아이콘 타일 */
 .slideArt {
-  position: absolute; right: 20px; top: 54px;
+  position: absolute; right: 22px; top: 36px;
   display: flex; align-items: center; justify-content: center;
   width: 92px; height: 92px; border-radius: 26px;
   background: linear-gradient(145deg, rgba(255, 255, 255, .30), rgba(255, 255, 255, .08));
@@ -248,8 +248,8 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 .slide.store .slideGo { color: #145a3a; }
 .slide.youtube .slideGo { color: #7d1f1f; }
 .slide.calc .slideGo { color: #45307d; }
-/* 슬라이드 점: 배너 안 오른쪽 위 (뱃지와 같은 높이) */
-.dots { position: absolute; top: 32px; right: 22px; display: flex; gap: 6px; }
+/* 슬라이드 점: 배너 안 오른쪽 아래 */
+.dots { position: absolute; bottom: 18px; right: 22px; display: flex; gap: 6px; }
 .dots button {
   position: relative;
   width: 6px; height: 6px; padding: 0; border: 0; border-radius: 999px;

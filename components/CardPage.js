@@ -1,5 +1,5 @@
 import Head from "next/head";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   ArrowRight, Calculator, Check, CirclePlay, Crown, Globe, IdCard, Lightbulb, Link2, Mail, MapPin, Package,
   Phone, Printer, QrCode, Share2, ShoppingBag, Smartphone, Star, Store, ThumbsUp, UserPlus, Zap,
@@ -256,30 +256,55 @@ function SlideImage({ src }) {
 }
 
 function SitesTab({ sites }) {
+  const n = sites.length;
+  const loop = n > 1;
   const [active, setActive] = useState(0);
+  const [ready, setReady] = useState(false); // 화면에 뜬 뒤에 앞뒤 복제 슬라이드를 붙임
   const track = useRef(null);
   const paused = useRef(false);
+  const settle = useRef(null);
 
-  const goTo = (i) => {
+  // 무한 넘김: [마지막 복제, 1, 2, 3, 4, 첫번째 복제] — 복제에 닿으면 진짜 슬라이드로 순간 이동
+  const slides = loop && ready ? [sites[n - 1], ...sites, sites[0]] : sites;
+  const offset = loop && ready ? 1 : 0;
+
+  useEffect(() => { if (loop) setReady(true); }, [loop]);
+  useLayoutEffect(() => {
     const el = track.current;
-    if (el) el.scrollTo({ left: i * el.clientWidth, behavior: "smooth" });
+    if (el && ready) el.scrollLeft = el.clientWidth; // 첫 슬라이드(진짜) 위치에서 시작
+  }, [ready]);
+
+  const scrollToPos = (pos) => {
+    const el = track.current;
+    if (el) el.scrollTo({ left: pos * el.clientWidth, behavior: "smooth" });
   };
+  const goTo = (i) => scrollToPos(i + offset);
+
   const onScroll = () => {
     const el = track.current;
-    if (el) setActive(Math.round(el.scrollLeft / el.clientWidth));
+    if (!el) return;
+    const pos = Math.round(el.scrollLeft / el.clientWidth);
+    setActive(((pos - offset) % n + n) % n);
+    if (!offset) return;
+    // 넘김이 멈추면 복제 위치인지 확인
+    clearTimeout(settle.current);
+    settle.current = setTimeout(() => {
+      const p = Math.round(el.scrollLeft / el.clientWidth);
+      if (p === 0) el.scrollLeft = n * el.clientWidth;
+      else if (p === n + 1) el.scrollLeft = el.clientWidth;
+    }, 120);
   };
 
   // 배너 자동 넘김 (손대는 중이거나 '동작 줄이기' 설정이면 멈춤)
   useEffect(() => {
-    if (sites.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!loop || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = setInterval(() => {
       if (paused.current || !track.current) return;
       const el = track.current;
-      const cur = Math.round(el.scrollLeft / el.clientWidth);
-      goTo((cur + 1) % sites.length);
+      scrollToPos(Math.round(el.scrollLeft / el.clientWidth) + 1);
     }, 4500);
-    return () => clearInterval(t);
-  }, [sites.length]);
+    return () => { clearInterval(t); clearTimeout(settle.current); };
+  }, [loop]);
 
   const pause = () => { paused.current = true; };
   const resume = () => { paused.current = false; };
@@ -289,10 +314,12 @@ function SitesTab({ sites }) {
       <div className="banner">
         <div className="bannerTrack" ref={track} onScroll={onScroll}
           onTouchStart={pause} onTouchEnd={resume} onMouseEnter={pause} onMouseLeave={resume}>
-          {sites.map((s) => {
+          {slides.map((s, i) => {
             const Icon = SITE_ICONS[s.icon] || Globe;
+            const clone = offset && (i === 0 || i === slides.length - 1);
             return (
-              <a key={s.url} className={"slide " + (s.icon || "")} href={s.url} target="_blank" rel="noreferrer">
+              <a key={i + s.url} className={"slide " + (s.icon || "")} href={s.url} target="_blank" rel="noreferrer"
+                aria-hidden={clone ? "true" : undefined} tabIndex={clone ? -1 : undefined}>
                 <span className="slideArt" aria-hidden="true"><Icon size={46} strokeWidth={1.6} /></span>
                 {s.image && <SlideImage src={s.image} />}
                 <span className="slideTop"><SiteBadge site={s} light /></span>
