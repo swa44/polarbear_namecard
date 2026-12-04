@@ -240,10 +240,10 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 .price { font-size: 15px; font-weight: 800; color: var(--ink); }
 
 /* 사이트 탭 전체 배경 (물결) */
-/* 가운데 800px 폭만 물결, 그 바깥(PC 넓은 화면)은 흰색 */
+/* 가운데 600px 폭만 물결, 그 바깥(PC 넓은 화면)은 흰색 */
 .waveBg { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: #fff; }
 .waveBg svg {
-  display: block; width: 100%; max-width: 800px; height: 100%; margin: 0 auto;
+  display: block; width: 100%; max-width: 600px; height: 100%; margin: 0 auto;
   background: linear-gradient(#f7f5fc, var(--bg) 70%);
 }
 .panel { position: relative; z-index: 1; }
