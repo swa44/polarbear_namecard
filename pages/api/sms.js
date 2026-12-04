@@ -1,4 +1,4 @@
-import { cardUrl } from "../../lib/cards";
+import { cardUrlDisplay } from "../../lib/cards";
 import { checkRequest, tooSoon } from "../../lib/receive";
 
 // 문자로 명함 받기 — 비즈고(인포뱅크) 커뮤니케이션 API v2
@@ -9,18 +9,14 @@ import { checkRequest, tooSoon } from "../../lib/receive";
 //   BIZGO_BASE_URL (선택) 기본 https://mars.ibapi.kr
 // 전화번호는 저장하지 않고 발송에만 씀.
 
-// 문자 길이는 EUC-KR 기준 바이트: 한글 2, 영문·숫자·줄바꿈 1. SMS 90byte 넘으면 LMS
-const bytes = (t) => [...t].reduce((n, ch) => n + (ch.charCodeAt(0) > 127 ? 2 : 1), 0);
-
+// 장문(LMS)으로 발송, 주소는 한글로 (https://정태영.폴라베어.kr)
 export function buildMessage(card) {
   const who = [card.name, card.title].filter(Boolean).join(" ");
-  const url = cardUrl(card.slug); // 퓨니코드 주소: 문자 앱에서 링크로 잘 인식됨
-  const short = "[폴라베어] " + who + " 명함\n" + url;
-  if (bytes(short) <= 90) return { sms: { text: short } };
+  const url = "https://" + cardUrlDisplay(card.slug);
   return {
     mms: {
       title: "[폴라베어] " + who + " 명함",
-      text: who + " 명함입니다.\n" + url + "\n링크에서 연락처를 저장할 수 있어요.",
+      text: "[폴라베어] " + who + " 명함\n" + url + "\n\n링크에서 연락처를 저장할 수 있어요.",
     },
   };
 }
@@ -35,8 +31,7 @@ export default async function handler(req, res) {
   if (tooSoon("sms:" + r.phone)) return res.status(429).json({ error: "too_many" });
 
   const msg = buildMessage(r.card);
-  const kind = msg.sms ? "sms" : "mms";
-  msg[kind].from = from;
+  msg.mms.from = from;
 
   try {
     const base = process.env.BIZGO_BASE_URL || "https://mars.ibapi.kr";
