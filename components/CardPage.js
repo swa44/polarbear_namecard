@@ -31,10 +31,6 @@ function Brand() {
   );
 }
 
-function SectionTitle({ children }) {
-  return <h2 className="sec">{children}</h2>;
-}
-
 function NotFound() {
   return (
     <main className="wrap">
@@ -203,7 +199,6 @@ function CardTab({ card, url, qrSvg }) {
 function ProductsTab({ products }) {
   return (
     <section className="sheet panel">
-      <SectionTitle>제품보기</SectionTitle>
       {products.length === 0 ? (
         <div className="soon">
           <Package size={28} strokeWidth={1.25} />
