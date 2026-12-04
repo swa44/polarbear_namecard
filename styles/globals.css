@@ -82,7 +82,7 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 .intro { position: relative; margin: 18px 0 0; font-size: 14px; line-height: 1.6; color: var(--ink2); }
 
 /* 버튼 3개 */
-.actions { display: flex; gap: 8px; padding: 24px 0 4px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 24px 0 4px; }
 .act {
   flex: 1 1 0; min-width: 0;
   display: flex; align-items: center; justify-content: center; gap: 8px;
@@ -101,6 +101,43 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 .act.primary { border-color: var(--navy); background: var(--navy); color: #fff; }
 .act.primary svg { color: #fff; }
 .act:active { transform: scale(.98); }
+/* 카카오톡으로 받기: 카카오 노란색, 한 줄 전체 */
+.act.kakao { flex-basis: 100%; border-color: #fee500; background: #fee500; color: rgba(0, 0, 0, .85); font-family: inherit; cursor: pointer; }
+.act.kakao svg { color: #191919; }
+
+/* 카카오톡 받기 창 (아래에서 올라오는 시트) */
+.sheetLayer {
+  position: fixed; inset: 0; z-index: 40;
+  display: flex; align-items: flex-end; justify-content: center;
+  background: rgba(20, 18, 14, .4); animation: fadeIn .18s ease;
+}
+.kSheet {
+  width: 100%; max-width: 480px;
+  padding: 24px 20px calc(20px + env(safe-area-inset-bottom));
+  border-radius: 22px 22px 0 0; background: #fff;
+  animation: sheetUp .22s ease;
+}
+@keyframes fadeIn { from { opacity: 0; } }
+@keyframes sheetUp { from { transform: translateY(24px); opacity: 0; } }
+.kSheet h2 { margin: 0; font-size: 19px; font-weight: 800; }
+.kSub { margin: 6px 0 16px; font-size: 14px; color: var(--muted); line-height: 1.5; }
+.kInput {
+  width: 100%; height: 52px; padding: 0 14px;
+  border: 1px solid var(--line); border-radius: 10px; background: #fff;
+  font-size: 18px; letter-spacing: .02em;
+}
+.kInput:focus { border-color: var(--ink); }
+.kAgree { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 14px; }
+.kAgree input { width: 20px; height: 20px; margin: 0; accent-color: var(--navy); }
+.kAgree span { flex: 1; }
+.kTermsBtn { border: 0; background: none; padding: 4px; font-size: 13px; color: var(--muted); text-decoration: underline; cursor: pointer; }
+.kTerms { margin-top: 8px; padding: 12px 14px; border-radius: 10px; background: var(--ice); font-size: 12.5px; line-height: 1.7; color: var(--ink2); }
+.kError { margin: 10px 0 0; font-size: 13px; color: #c0392b; }
+.kBtns { display: flex; gap: 8px; margin-top: 18px; }
+.kBtns button { height: 52px; border: 0; border-radius: 10px; font-size: 16px; font-weight: 700; cursor: pointer; }
+.kCancel { flex: 1; background: var(--ice); color: var(--ink); }
+.kSend { flex: 2; background: #fee500; color: rgba(0, 0, 0, .85); }
+.kSend:disabled { opacity: .6; }
 
 /* 오른쪽 위 공유하기 */
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 8px; }

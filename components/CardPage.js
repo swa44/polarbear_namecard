@@ -46,11 +46,93 @@ function NotFound() {
   );
 }
 
+// 카카오 말풍선 심볼
+function KakaoSymbol() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="currentColor" d="M12 3.5C6.75 3.5 2.5 6.86 2.5 11c0 2.66 1.76 5 4.4 6.33l-.9 3.3c-.08.3.26.54.52.37l3.93-2.6c.5.06 1.02.1 1.55.1 5.25 0 9.5-3.36 9.5-7.5S17.25 3.5 12 3.5Z" />
+    </svg>
+  );
+}
+
+// 카카오톡(알림톡)으로 명함 받기: 휴대폰 번호 + 개인정보 동의 → /api/kakao
+function KakaoSheet({ card, onClose, onDone }) {
+  const [phone, setPhone] = useState("");
+  const [agree, setAgree] = useState(false);
+  const [showTerms, setShowTerms] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
+  const digits = phone.replace(/[^0-9]/g, "");
+  const valid = /^01[016789][0-9]{7,8}$/.test(digits);
+
+  // 입력하면서 010-1234-5678 모양으로
+  const format = (v) => {
+    const d = v.replace(/[^0-9]/g, "").slice(0, 11);
+    if (d.length < 4) return d;
+    if (d.length < 8) return d.slice(0, 3) + "-" + d.slice(3);
+    return d.slice(0, 3) + "-" + d.slice(3, d.length - 4) + "-" + d.slice(-4);
+  };
+
+  async function submit(e) {
+    e.preventDefault();
+    if (!valid) return setError("휴대폰 번호를 확인해 주세요.");
+    if (!agree) return setError("개인정보 수집·이용에 동의해 주세요.");
+    setError("");
+    setSending(true);
+    try {
+      const r = await fetch("/api/kakao", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ u: card.slug, phone: digits }),
+      });
+      const data = await r.json().catch(() => ({}));
+      if (r.ok) return onDone("카카오톡으로 명함을 보냈어요");
+      if (data.error === "not_configured") return onDone("카카오톡 받기는 준비 중이에요");
+      if (data.error === "too_many") return setError("잠시 후 다시 시도해 주세요.");
+      setError("보내지 못했어요. 잠시 후 다시 시도해 주세요.");
+    } catch {
+      setError("인터넷 연결을 확인해 주세요.");
+    } finally {
+      setSending(false);
+    }
+  }
+
+  return (
+    <div className="sheetLayer" onClick={onClose}>
+      <form className="kSheet" onClick={(e) => e.stopPropagation()} onSubmit={submit}>
+        <h2>카카오톡으로 명함 받기</h2>
+        <p className="kSub">휴대폰 번호를 넣으면 {card.name} {card.title}님의 명함을 카카오톡으로 보내드려요.</p>
+        <input className="kInput" type="tel" inputMode="numeric" autoComplete="tel" placeholder="010-0000-0000"
+          value={phone} onChange={(e) => setPhone(format(e.target.value))} aria-label="휴대폰 번호" />
+        <label className="kAgree">
+          <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
+          <span>[필수] 개인정보 수집·이용 동의</span>
+          <button type="button" className="kTermsBtn" onClick={() => setShowTerms((v) => !v)}>{showTerms ? "닫기" : "보기"}</button>
+        </label>
+        {showTerms && (
+          <div className="kTerms">
+            수집 항목: 휴대폰 번호<br />
+            이용 목적: 요청하신 명함을 카카오톡(알림톡)으로 발송<br />
+            보유 기간: 발송 후 즉시 파기<br />
+            동의하지 않으셔도 되며, 이 경우 카카오톡으로 받기를 이용할 수 없어요.
+          </div>
+        )}
+        {error && <p className="kError" role="alert">{error}</p>}
+        <div className="kBtns">
+          <button type="button" className="kCancel" onClick={onClose}>닫기</button>
+          <button type="submit" className="kSend" disabled={sending}>{sending ? "보내는 중…" : "받기"}</button>
+        </div>
+      </form>
+    </div>
+  );
+}
+
 function CardTab({ card, url, qrSvg }) {
   const [shareOpen, setShareOpen] = useState(false);
   const [showQr, setShowQr] = useState(false);
   const [copied, setCopied] = useState(false);
   const [toast, setToast] = useState("");
+  const [kakaoOpen, setKakaoOpen] = useState(false);
   const toastTimer = useRef(null);
   const tel = card.phone ? card.phone.replace(/[^0-9+]/g, "") : "";
 
@@ -188,8 +270,17 @@ function CardTab({ card, url, qrSvg }) {
             <UserPlus size={20} strokeWidth={STROKE} />
             <span>연락처 저장</span>
           </a>
+          <button type="button" className="act kakao" onClick={() => setKakaoOpen(true)}>
+            <KakaoSymbol />
+            <span>카카오톡으로 받기</span>
+          </button>
         </nav>
       </div>
+
+      {kakaoOpen && (
+        <KakaoSheet card={card} onClose={() => setKakaoOpen(false)}
+          onDone={(msg) => { setKakaoOpen(false); showToast(msg, 2500); }} />
+      )}
 
       {toast && <div className="toast" role="status">{toast}</div>}
     </article>
