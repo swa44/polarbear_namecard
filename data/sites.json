@@ -5,7 +5,8 @@
     "url": "https://polarbearmarket.com",
     "icon": "mall",
     "badge": "베스트",
-    "cta": "자사몰 바로가기"
+    "cta": "자사몰 바로가기",
+    "image": "/sites/mall.webp"
   },
   {
     "name": "네이버 스마트스토어",
@@ -13,7 +14,8 @@
     "url": "https://smartstore.naver.com/ahnsshop",
     "icon": "store",
     "badge": "빠른결제",
-    "cta": "스토어 주문하기"
+    "cta": "스토어 주문하기",
+    "image": "/sites/store.webp"
   },
   {
     "name": "유튜브 폴라베어 전실장",
@@ -21,7 +23,8 @@
     "url": "https://www.youtube.com/@polarbearjeon",
     "icon": "youtube",
     "badge": "꿀팁",
-    "cta": "영상 보러가기"
+    "cta": "영상 보러가기",
+    "image": "/sites/youtube.webp"
   },
   {
     "name": "폴라베어 자동계산기",
@@ -29,6 +32,7 @@
     "url": "https://xn--989a00a691b.xn--oi2bn1hh5i3lp.kr/",
     "icon": "calc",
     "badge": "추천",
-    "cta": "지금 계산하기"
+    "cta": "지금 계산하기",
+    "image": "/sites/calc.webp"
   }
 ]

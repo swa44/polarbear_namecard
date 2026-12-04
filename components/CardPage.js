@@ -239,6 +239,22 @@ function ProductsTab({ products }) {
 }
 
 // 사이트 탭: 사이트마다 브랜드 색 카드 + 펜던트 조명 불빛 (조명 회사)
+// 배경 이미지: 실제로 불러와졌을 때만 보임. 파일이 없으면 색 배경과 아이콘이 그대로 남음
+function SlideImage({ src }) {
+  const [ok, setOk] = useState(false);
+  const ref = useRef(null);
+  useEffect(() => {
+    const img = ref.current;
+    if (img && img.complete && img.naturalWidth > 0) setOk(true);
+  }, []);
+  return (
+    <>
+      <img ref={ref} className={"slideImg" + (ok ? " ok" : "")} src={src} alt="" onLoad={() => setOk(true)} />
+      {ok && <span className="slideShade" aria-hidden="true" />}
+    </>
+  );
+}
+
 function SitesTab({ sites }) {
   const [active, setActive] = useState(0);
   const track = useRef(null);
@@ -277,11 +293,9 @@ function SitesTab({ sites }) {
             const Icon = SITE_ICONS[s.icon] || Globe;
             return (
               <a key={s.url} className={"slide " + (s.icon || "")} href={s.url} target="_blank" rel="noreferrer">
-                <span className="slideTop">
-                  <span className="sBadge pick"><Star size={12} strokeWidth={2.2} />추천</span>
-                  {s.badge !== "추천" && <SiteBadge site={s} light />}
-                </span>
                 <span className="slideArt" aria-hidden="true"><Icon size={46} strokeWidth={1.6} /></span>
+                {s.image && <SlideImage src={s.image} />}
+                <span className="slideTop"><SiteBadge site={s} light /></span>
                 <strong className="slideName">{s.name}</strong>
                 {s.desc && <span className="slideDesc">{s.desc}</span>}
                 <span className="slideGo">{s.cta || "바로가기"} <ArrowRight size={16} strokeWidth={2} /></span>
