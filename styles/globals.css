@@ -202,32 +202,74 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 .pdesc { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
 .price { font-size: 15px; font-weight: 800; color: var(--ink); }
 
-.sites { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.sites a {
-  display: flex; align-items: center; gap: 14px;
-  padding: 16px;
-  border: 1px solid var(--line); border-radius: 12px; background: #fff;
+/* 사이트 탭 — 대표(자사몰): 남색 카드 + 펜던트 조명 불빛 */
+.siteHero {
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; align-items: flex-start;
+  min-height: 196px; margin-bottom: 16px; padding: 22px 22px 20px;
+  border-radius: 24px;
+  background: var(--navy); color: #fff;
+  box-shadow: 0 8px 20px rgba(30, 58, 92, .16);
   transition: transform .12s ease;
 }
-.sites a:active { transform: scale(.98); }
-.sicon {
-  flex: none; width: 46px; height: 46px;
-  display: flex; align-items: center; justify-content: center;
-  border-radius: 10px; background: var(--ice); color: var(--ink);
+.siteHero:active { transform: scale(.985); }
+/* 오른쪽 위에서 내려오는 조명: 줄 + 갓 + 아래로 퍼지는 빛 */
+.heroLamp { position: absolute; top: 0; right: 58px; width: 1px; height: 30px; background: rgba(255, 255, 255, .35); }
+.heroLamp::before {
+  content: ""; position: absolute; top: 30px; left: -13px;
+  width: 27px; height: 13px; border-radius: 14px 14px 2px 2px;
+  background: #f4ead2;
 }
-.stext { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.sname { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; }
+.heroLamp::after {
+  content: ""; position: absolute; top: 38px; left: -120px;
+  width: 241px; height: 200px;
+  /* 갓 아래로 퍼지는 원뿔 모양 빛: 옆 가장자리·아래쪽 모두 부드럽게 사라짐 */
+  background: conic-gradient(from 0deg at 50% 0%,
+    rgba(255, 236, 196, 0) 148deg, rgba(255, 236, 196, .30) 166deg,
+    rgba(255, 236, 196, .30) 194deg, rgba(255, 236, 196, 0) 212deg);
+  -webkit-mask-image: linear-gradient(#000 10%, transparent 90%);
+  mask-image: linear-gradient(#000 10%, transparent 90%);
+  pointer-events: none;
+}
+.heroIcon {
+  display: flex; align-items: center; justify-content: center;
+  width: 42px; height: 42px; border-radius: 50%;
+  background: rgba(255, 255, 255, .12);
+}
+.heroName { position: relative; margin-top: 18px; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+.heroDesc { position: relative; margin: 6px 0 20px; font-size: 14px; color: rgba(255, 255, 255, .72); }
+.heroGo {
+  position: relative; margin-top: auto;
+  display: inline-flex; align-items: center; gap: 4px;
+  height: 36px; padding: 0 14px; border-radius: 999px;
+  background: #fff; color: var(--navy);
+  font-size: 13.5px; font-weight: 700;
+}
+
+/* 나머지 사이트: 명함처럼 한 카드 안 목록 */
+.siteList {
+  list-style: none; margin: 0; padding: 4px 0;
+  border: 1px solid rgba(60, 50, 30, .06); border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(60, 50, 30, .04), 0 12px 32px rgba(60, 50, 30, .06);
+}
+.siteList li + li { border-top: 1px solid rgba(60, 50, 30, .07); margin: 0 18px; }
+.siteList li + li a { padding-left: 0; padding-right: 0; }
+.siteList a { display: flex; align-items: center; gap: 14px; padding: 16px 18px; }
+.siteList a:active { background: rgba(60, 50, 30, .03); }
+.sicon {
+  flex: none; width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; background: var(--ice); color: var(--ink);
+}
+.stext { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.sname { font-size: 15.5px; font-weight: 700; }
 .sdesc { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sicon.mall { background: #e8f0fe; color: #1a5fd8; }
 .sicon.store { background: #e6f8ee; color: #03a94d; }
 .sicon.youtube { background: #fdeaea; color: #e62117; }
 .sicon.calc { background: #f1ebfd; color: #7a4fd6; }
-.sgo {
-  flex: none; width: 30px; height: 30px;
-  display: flex; align-items: center; justify-content: center;
-  border: 1px solid var(--line); border-radius: 50%;
-  color: var(--ink2); background: #fff;
-}
+.sgo { flex: none; color: #b5b0a7; }
 
 /* 하단 탭 */
 .tabbar {
