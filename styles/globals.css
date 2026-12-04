@@ -213,7 +213,7 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 .slide {
   position: relative; overflow: hidden; flex: 0 0 100%; scroll-snap-align: start;
   display: flex; flex-direction: column; align-items: flex-start;
-  min-height: 210px; padding: 18px 20px 20px;
+  min-height: 196px; padding: 24px 20px 22px;
   background: radial-gradient(120% 90% at 100% 0%, #2f5d8f 0%, var(--navy) 55%, #15293f 100%);
   color: #fff;
 }
@@ -236,7 +236,7 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
   box-shadow: 0 14px 30px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255, 255, 255, .35);
   transform: rotate(-8deg);
 }
-.slideName { position: relative; margin-top: 30px; max-width: calc(100% - 110px); font-size: 22px; font-weight: 800; line-height: 1.25; letter-spacing: -0.03em; }
+.slideName { position: relative; margin-top: 10px; max-width: calc(100% - 110px); font-size: 22px; font-weight: 800; line-height: 1.25; letter-spacing: -0.03em; }
 .slideDesc { position: relative; margin: 6px 0 18px; max-width: calc(100% - 110px); font-size: 13.5px; color: rgba(255, 255, 255, .82); }
 .slideGo {
   position: relative; margin-top: auto;
