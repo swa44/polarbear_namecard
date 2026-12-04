@@ -239,6 +239,11 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 .pdesc { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
 .price { font-size: 15px; font-weight: 800; color: var(--ink); }
 
+/* 사이트 탭 전체 배경 (물결) */
+.waveBg { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(#f7f5fc, var(--bg) 70%); }
+.waveBg svg { display: block; width: 100%; height: 100%; }
+.panel { position: relative; z-index: 1; }
+
 /* 사이트 탭: 이미지 다 불러올 때까지 스피너, 다 되면 한 번에 표시 */
 .sheet.waiting { visibility: hidden; }
 .sheet.revealed { animation: reveal .25s ease; }
