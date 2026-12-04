@@ -1,5 +1,5 @@
 import Head from "next/head";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight, Calculator, Check, CirclePlay, Crown, Globe, IdCard, Lightbulb, Link2, Mail, MapPin, Package,
   Phone, Printer, QrCode, Share2, ShoppingBag, Smartphone, Star, Store, ThumbsUp, UserPlus, Zap,
@@ -335,7 +335,7 @@ function SlideImage({ src }) {
   }, []);
   return (
     <>
-      <img ref={ref} className={"slideImg" + (ok ? " ok" : "")} src={src} alt="" onLoad={() => setOk(true)} />
+      <img ref={ref} className={"slideImg" + (ok ? " ok" : "")} src={src} alt="" draggable={false} onLoad={() => setOk(true)} />
       {ok && <span className="slideShade" aria-hidden="true" />}
     </>
   );
@@ -365,69 +365,82 @@ function SitesTab({ sites }) {
   const imagesDone = useSiteImages(sites);
   const n = sites.length;
   const loop = n > 1;
-  const [active, setActive] = useState(0);
-  const [ready, setReady] = useState(false); // 화면에 뜬 뒤에 앞뒤 복제 묶음을 붙임
-  const track = useRef(null);
+  // 무한 루프 배너: 스크롤이 아니라 transform 으로 직접 움직임.
+  // [마지막 복제, 1..n, 첫번째 복제] 에서 복제에 도착하면 애니메이션이 끝나는 즉시(또는 다음 터치 순간) 진짜 위치로 바꿔치기 → 끝이 없음
+  const slides = loop ? [sites[n - 1], ...sites, sites[0]] : sites;
+  const [idx, setIdx] = useState(loop ? 1 : 0);
+  const [animate, setAnimate] = useState(false);
+  const [dragX, setDragX] = useState(0);
+  const idxRef = useRef(idx);
+  const drag = useRef(null); // { x, y, dx, horizontal }
+  const moved = useRef(false);
   const paused = useRef(false);
-  const touching = useRef(false);
-  const settle = useRef(null);
+  idxRef.current = idx;
 
-  // 무한 넘김: 같은 묶음을 3벌 [복제 | 진짜 | 복제] 이어 붙이고, 넘김이 멈추면 가운데 묶음의 같은 슬라이드로 순간 이동.
-  // 앞뒤로 4장씩 여유가 있어서 연달아 빠르게 넘겨도 끝(흰 화면)에 닿지 않음
-  const slides = loop && ready ? [...sites, ...sites, ...sites] : sites;
-  const offset = loop && ready ? n : 0;
+  const active = loop ? (idx - 1 + n) % n : idx;
 
-  useEffect(() => { if (loop) setReady(true); }, [loop]);
-  useLayoutEffect(() => {
-    const el = track.current;
-    if (el && ready) el.scrollLeft = n * el.clientWidth; // 가운데 묶음 첫 슬라이드에서 시작
-  }, [ready]);
-
-  const posOf = (el) => Math.round(el.scrollLeft / el.clientWidth);
-  const scrollToPos = (pos) => {
-    const el = track.current;
-    if (el) el.scrollTo({ left: pos * el.clientWidth, behavior: "smooth" });
+  // 복제 위치면 같은 슬라이드의 진짜 위치로 (애니메이션 없이)
+  const normalize = () => {
+    const i = idxRef.current;
+    if (!loop) return i;
+    const fixed = i <= 0 ? n : i >= n + 1 ? 1 : i;
+    if (fixed !== i) { setAnimate(false); setIdx(fixed); idxRef.current = fixed; }
+    return fixed;
   };
-  const goTo = (i) => {
-    const el = track.current;
-    if (!el) return;
-    const p = posOf(el);
-    scrollToPos(p - (((p % n) + n) % n) + i); // 지금 있는 묶음 안에서 i번째로
+  const settleTimer = useRef(null);
+  const moveTo = (i) => {
+    setAnimate(true); setIdx(i); idxRef.current = i;
+    // 애니메이션 끝 신호를 놓쳐도(탭 전환 등) 정리되도록 예비 타이머
+    clearTimeout(settleTimer.current);
+    settleTimer.current = setTimeout(normalize, 450);
   };
 
-  // 가운데 묶음 밖이면 같은 슬라이드의 가운데 묶음 위치로 (손가락을 대고 있을 땐 안 함)
-  const recenter = () => {
-    const el = track.current;
-    if (!el || !offset || touching.current) return;
-    const p = posOf(el);
-    if (p < n || p >= 2 * n) el.scrollLeft = (n + (p % n)) * el.clientWidth;
+  const onDown = (e) => {
+    if (!loop || (e.pointerType === "mouse" && e.button !== 0)) return;
+    normalize();
+    setAnimate(false);
+    drag.current = { x: e.clientX, y: e.clientY, dx: 0, horizontal: null, id: e.pointerId };
+    moved.current = false;
+    paused.current = true;
   };
-
-  const onScroll = () => {
-    const el = track.current;
-    if (!el) return;
-    setActive(((posOf(el) - offset) % n + n) % n);
-    if (!offset) return;
-    clearTimeout(settle.current);
-    settle.current = setTimeout(recenter, 150);
+  const onMove = (e) => {
+    const d = drag.current;
+    if (!d) return;
+    const dx = e.clientX - d.x, dy = e.clientY - d.y;
+    if (d.horizontal === null && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
+      d.horizontal = Math.abs(dx) > Math.abs(dy);
+      if (d.horizontal) e.currentTarget.setPointerCapture?.(d.id);
+    }
+    if (d.horizontal) { d.dx = dx; moved.current = true; setDragX(dx); }
   };
+  const onUp = (e) => {
+    const d = drag.current;
+    drag.current = null;
+    paused.current = false;
+    if (!d || !d.horizontal) { setDragX(0); return; }
+    const w = e.currentTarget.clientWidth;
+    const step = Math.abs(d.dx) > Math.min(60, w * 0.18) ? (d.dx < 0 ? 1 : -1) : 0;
+    setDragX(0);
+    moveTo(idxRef.current + step);
+  };
+  // 애니메이션 끝: 복제 위치면 바꿔치기
+  const onTransitionEnd = (e) => { if (e.target === e.currentTarget) normalize(); };
+  // 넘긴 직후 손을 떼면서 생기는 클릭(링크 이동)은 막기
+  const onClickCapture = (e) => { if (moved.current) { e.preventDefault(); e.stopPropagation(); moved.current = false; } };
 
-  // 배너 자동 넘김 (손대는 중이거나 '동작 줄이기' 설정이면 멈춤)
+  const goTo = (i) => { normalize(); requestAnimationFrame(() => moveTo(i + (loop ? 1 : 0))); };
+
+  // 자동 넘김 (만지는 중 / 마우스 올림 / '동작 줄이기' 설정이면 멈춤)
   useEffect(() => {
     if (!loop || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = setInterval(() => {
-      if (paused.current || !track.current) return;
-      scrollToPos(posOf(track.current) + 1);
+      if (paused.current || document.hidden) return;
+      const i = normalize();
+      requestAnimationFrame(() => moveTo(i + 1));
     }, 4500);
-    return () => { clearInterval(t); clearTimeout(settle.current); };
+    return () => { clearInterval(t); clearTimeout(settleTimer.current); };
   }, [loop]);
 
-  const touchStart = () => { touching.current = true; paused.current = true; };
-  const touchEnd = () => {
-    touching.current = false; paused.current = false;
-    clearTimeout(settle.current);
-    settle.current = setTimeout(recenter, 150);
-  };
   const pause = () => { paused.current = true; };
   const resume = () => { paused.current = false; };
 
@@ -435,15 +448,20 @@ function SitesTab({ sites }) {
     <>
     {!imagesDone && <div className="pageSpinner" role="status" aria-label="불러오는 중"><span /></div>}
     <section className={"sheet panel" + (imagesDone ? " revealed" : " waiting")}>
-      <div className="banner">
-        <div className="bannerTrack" ref={track} onScroll={onScroll}
-          onTouchStart={touchStart} onTouchEnd={touchEnd} onTouchCancel={touchEnd} onMouseEnter={pause} onMouseLeave={resume}>
+      <div className="banner" onMouseEnter={pause} onMouseLeave={resume}>
+        <div className="bannerTrack"
+          style={{
+            transform: "translateX(calc(" + (-idx * 100) + "% + " + dragX + "px))",
+            transition: animate ? "transform .38s cubic-bezier(.22, .8, .3, 1)" : "none",
+          }}
+          onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
+          onTransitionEnd={onTransitionEnd} onClickCapture={onClickCapture}>
           {slides.map((s, i) => {
             const Icon = SITE_ICONS[s.icon] || Globe;
-            const clone = offset && (i < n || i >= 2 * n);
+            const clone = loop && (i === 0 || i === slides.length - 1);
             return (
               <a key={i + s.url} className={"slide " + (s.icon || "")} href={s.url} target="_blank" rel="noreferrer"
-                aria-hidden={clone ? "true" : undefined} tabIndex={clone ? -1 : undefined}>
+                draggable={false} aria-hidden={clone ? "true" : undefined} tabIndex={clone ? -1 : undefined}>
                 <span className="slideArt" aria-hidden="true"><Icon size={46} strokeWidth={1.6} /></span>
                 {s.image && <SlideImage src={s.image} />}
                 <span className="slideTop"><SiteBadge site={s} light /></span>
