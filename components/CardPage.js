@@ -500,6 +500,13 @@ export default function CardPage(props) {
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <meta name="theme-color" content="#fcfbf7" />
         <meta name="robots" content="noindex, nofollow" />
+        {/* 홈 화면에 설치(PWA) */}
+        <link rel="manifest" href={"/api/manifest?u=" + encodeURIComponent(card.slug)} />
+        <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+        <meta name="apple-mobile-web-app-title" content={card.name} />
         <meta property="og:title" content={card.name + " " + (card.title || "") + " 명함"} />
         <meta property="og:description" content={desc} />
         <meta property="og:url" content={url} />
