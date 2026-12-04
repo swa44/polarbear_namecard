@@ -1,5 +1,5 @@
 import Head from "next/head";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight, Calculator, Check, CirclePlay, Crown, Globe, IdCard, Lightbulb, Link2, Mail, MapPin, Package,
   Phone, Printer, QrCode, Share2, ShoppingBag, Smartphone, Star, Store, ThumbsUp, UserPlus, Zap,
@@ -344,7 +344,7 @@ function SlideImage({ src }) {
 // 사이트 탭 배경 이미지를 모두 불러올 때까지 기다림 (실패해도 넘어가고, 최대 6초)
 let sitesImagesReady = false; // 한 번 불러오면 탭을 다시 열 때는 바로 보여줌
 function useSiteImages(sites) {
-  const srcs = [...new Set(sites.flatMap((s) => [s.image, s.cardImage]).filter(Boolean))];
+  const srcs = [...new Set(sites.map((s) => s.image).filter(Boolean))];
   const [done, setDone] = useState(sitesImagesReady || srcs.length === 0);
   useEffect(() => {
     if (done) return;
@@ -389,115 +389,26 @@ function WaveBackground() {
 
 function SitesTab({ sites }) {
   const imagesDone = useSiteImages(sites);
-  const n = sites.length;
-  const loop = n > 1;
-  const [active, setActive] = useState(0);
-  const [ready, setReady] = useState(false); // 화면에 뜬 뒤에 앞뒤 복제 슬라이드를 붙임
-  const track = useRef(null);
-  const paused = useRef(false);
-  const settle = useRef(null);
-
-  // 무한 넘김: [마지막 복제, 1, 2, 3, 4, 첫번째 복제] — 복제에 닿으면 진짜 슬라이드로 순간 이동
-  const slides = loop && ready ? [sites[n - 1], ...sites, sites[0]] : sites;
-  const offset = loop && ready ? 1 : 0;
-
-  useEffect(() => { if (loop) setReady(true); }, [loop]);
-  useLayoutEffect(() => {
-    const el = track.current;
-    if (el && ready) el.scrollLeft = el.clientWidth; // 첫 슬라이드(진짜) 위치에서 시작
-  }, [ready]);
-
-  const scrollToPos = (pos) => {
-    const el = track.current;
-    if (el) el.scrollTo({ left: pos * el.clientWidth, behavior: "smooth" });
-  };
-  const goTo = (i) => scrollToPos(i + offset);
-
-  const onScroll = () => {
-    const el = track.current;
-    if (!el) return;
-    const pos = Math.round(el.scrollLeft / el.clientWidth);
-    setActive(((pos - offset) % n + n) % n);
-    if (!offset) return;
-    // 넘김이 멈추면 복제 위치인지 확인
-    clearTimeout(settle.current);
-    settle.current = setTimeout(() => {
-      const p = Math.round(el.scrollLeft / el.clientWidth);
-      if (p === 0) el.scrollLeft = n * el.clientWidth;
-      else if (p === n + 1) el.scrollLeft = el.clientWidth;
-    }, 120);
-  };
-
-  // 배너 자동 넘김 (손대는 중이거나 '동작 줄이기' 설정이면 멈춤)
-  useEffect(() => {
-    if (!loop || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setInterval(() => {
-      if (paused.current || !track.current) return;
-      const el = track.current;
-      scrollToPos(Math.round(el.scrollLeft / el.clientWidth) + 1);
-    }, 4500);
-    return () => { clearInterval(t); clearTimeout(settle.current); };
-  }, [loop]);
-
-  const pause = () => { paused.current = true; };
-  const resume = () => { paused.current = false; };
-
   return (
     <>
     <WaveBackground />
     {!imagesDone && <div className="pageSpinner" role="status" aria-label="불러오는 중"><span /></div>}
     <section className={"sheet panel" + (imagesDone ? " revealed" : " waiting")}>
-      <div className="banner">
-        <div className="bannerTrack" ref={track} onScroll={onScroll}
-          onTouchStart={pause} onTouchEnd={resume} onMouseEnter={pause} onMouseLeave={resume}>
-          {slides.map((s, i) => {
-            const Icon = SITE_ICONS[s.icon] || Globe;
-            const clone = offset && (i === 0 || i === slides.length - 1);
-            return (
-              <a key={i + s.url} className={"slide " + (s.icon || "")} href={s.url} target="_blank" rel="noreferrer"
-                aria-hidden={clone ? "true" : undefined} tabIndex={clone ? -1 : undefined}>
-                <span className="slideArt" aria-hidden="true"><Icon size={46} strokeWidth={1.6} /></span>
-                {s.image && <SlideImage src={s.image} />}
-                <span className="slideTop"><SiteBadge site={s} light /></span>
-                <strong className="slideName">{s.name}</strong>
-                {s.desc && <span className="slideDesc">{s.desc}</span>}
-                <span className="slideGo">{s.cta || "바로가기"} <ArrowRight size={16} strokeWidth={2} /></span>
-              </a>
-            );
-          })}
-        </div>
-        {sites.length > 1 && (
-          <div className="dots">
-            {sites.map((s, i) => (
-              <button key={s.url} type="button" className={i === active ? "on" : ""}
-                aria-label={s.name + " 보기"} onClick={() => goTo(i)} />
-            ))}
-          </div>
-        )}
-      </div>
-
-      <h2 className="sec svcTitle">전체 서비스</h2>
-      {/* 큰 카드(첫번째) + 왼쪽 세로 카드(두번째) + 오른쪽 가로 카드 2개 — 카드 배경은 통째 이미지 */}
-      <ul className="svcGrid">
-        {sites.map((s, i) => {
+      <div className="slideList">
+        {sites.map((s) => {
           const Icon = SITE_ICONS[s.icon] || Globe;
-          const pos = ["main", "tall", "wide", "wide"][i] || "wide";
           return (
-            <li key={s.url} className={pos}>
-              <a className={"svc " + pos + " " + (s.icon || "")} href={s.url} target="_blank" rel="noreferrer"
-                style={s.cardImage ? { backgroundImage: "url(" + s.cardImage + ")" } : undefined}>
-                {pos === "main" && <SiteBadge site={s} />}
-                <span className="svcHead">
-                  <span className="svcIcon"><Icon size={pos === "main" ? 20 : 17} strokeWidth={1.7} /></span>
-                  <strong className="svcName">{s.name}</strong>
-                </span>
-                {s.desc && <span className="svcDesc">{s.desc}</span>}
-                <span className="svcGo">{s.cta || "바로가기"} <ArrowRight size={14} strokeWidth={2.2} /></span>
-              </a>
-            </li>
+            <a key={s.url} className={"slide " + (s.icon || "")} href={s.url} target="_blank" rel="noreferrer">
+              <span className="slideArt" aria-hidden="true"><Icon size={46} strokeWidth={1.6} /></span>
+              {s.image && <SlideImage src={s.image} />}
+              <span className="slideTop"><SiteBadge site={s} light /></span>
+              <strong className="slideName">{s.name}</strong>
+              {s.desc && <span className="slideDesc">{s.desc}</span>}
+              <span className="slideGo">{s.cta || "바로가기"} <ArrowRight size={16} strokeWidth={2} /></span>
+            </a>
           );
         })}
-      </ul>
+      </div>
     </section>
     </>
   );
