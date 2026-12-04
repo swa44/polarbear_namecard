@@ -203,7 +203,7 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 .price { font-size: 15px; font-weight: 800; color: var(--ink); }
 
 /* 사이트 탭 — 위: 넘겨보는 배너 / 아래: 전체 서비스 2열 카드 */
-.banner { margin: 0 -2px 26px; }
+.banner { position: relative; margin: 0 -2px 26px; }
 .bannerTrack {
   display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
   border-radius: 24px; scrollbar-width: none;
@@ -248,12 +248,15 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 .slide.store .slideGo { color: #145a3a; }
 .slide.youtube .slideGo { color: #7d1f1f; }
 .slide.calc .slideGo { color: #45307d; }
-.dots { display: flex; justify-content: center; gap: 6px; margin-top: 12px; }
+/* 슬라이드 점: 배너 안 오른쪽 위 (뱃지와 같은 높이) */
+.dots { position: absolute; top: 32px; right: 22px; display: flex; gap: 6px; }
 .dots button {
+  position: relative;
   width: 6px; height: 6px; padding: 0; border: 0; border-radius: 999px;
-  background: #d9d4ca; cursor: pointer; transition: width .2s ease, background .2s ease;
+  background: rgba(255, 255, 255, .4); cursor: pointer; transition: width .2s ease, background .2s ease;
 }
-.dots button.on { width: 18px; background: var(--navy); }
+.dots button::after { content: ""; position: absolute; inset: -8px -3px; } /* 누르기 쉽게 */
+.dots button.on { width: 18px; background: #fff; }
 
 /* 작은 꼬리표: 추천 / 베스트 / 빠른 주문 … */
 .sBadge {
