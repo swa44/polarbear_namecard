@@ -101,6 +101,8 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 .act.primary { border-color: var(--navy); background: var(--navy); color: #fff; }
 .act.primary svg { color: #fff; }
 .act:active { transform: scale(.98); }
+/* 문자로 명함 받기: 한 줄 전체, 연한 바탕 */
+.act.sms { flex-basis: 100%; border-color: var(--ice2); background: var(--ice); color: var(--ink); font-family: inherit; cursor: pointer; }
 /* 카카오톡으로 받기: 카카오 노란색, 한 줄 전체 */
 .act.kakao { flex-basis: 100%; border-color: #fee500; background: #fee500; color: rgba(0, 0, 0, .85); font-family: inherit; cursor: pointer; }
 .act.kakao svg { color: #191919; }
@@ -137,6 +139,7 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 .kBtns button { height: 52px; border: 0; border-radius: 10px; font-size: 16px; font-weight: 700; cursor: pointer; }
 .kCancel { flex: 1; background: var(--ice); color: var(--ink); }
 .kSend { flex: 2; background: #fee500; color: rgba(0, 0, 0, .85); }
+.kSend.sms { background: var(--navy); color: #fff; }
 .kSend:disabled { opacity: .6; }
 
 /* 오른쪽 위 공유하기 */

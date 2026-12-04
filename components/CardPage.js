@@ -1,7 +1,7 @@
 import Head from "next/head";
 import { useEffect, useRef, useState } from "react";
 import {
-  ArrowRight, Calculator, Check, CirclePlay, Crown, Globe, IdCard, Lightbulb, Link2, Mail, MapPin, Package,
+  ArrowRight, Calculator, Check, CirclePlay, Crown, Globe, IdCard, Lightbulb, Link2, Mail, MapPin, MessageSquareText, Package,
   Phone, Printer, QrCode, Share2, ShoppingBag, Smartphone, Star, Store, ThumbsUp, UserPlus, Zap,
 } from "lucide-react";
 
@@ -55,8 +55,13 @@ function KakaoSymbol() {
   );
 }
 
-// 카카오톡(알림톡)으로 명함 받기: 휴대폰 번호 + 개인정보 동의 → /api/kakao
-function KakaoSheet({ card, onClose, onDone }) {
+// 명함 받기 창: 휴대폰 번호 + 개인정보 동의 → 문자(/api/sms) 또는 카카오톡 알림톡(/api/kakao)
+const RECEIVE = {
+  sms: { title: "문자로 명함 받기", via: "문자로", api: "/api/sms", done: "문자로 명함을 보냈어요", purpose: "문자(SMS)로" },
+  kakao: { title: "카카오톡으로 명함 받기", via: "카카오톡으로", api: "/api/kakao", done: "카카오톡으로 명함을 보냈어요", purpose: "카카오톡(알림톡)으로" },
+};
+function ReceiveSheet({ card, channel, onClose, onDone }) {
+  const cfg = RECEIVE[channel];
   const [phone, setPhone] = useState("");
   const [agree, setAgree] = useState(false);
   const [showTerms, setShowTerms] = useState(false);
@@ -80,14 +85,14 @@ function KakaoSheet({ card, onClose, onDone }) {
     setError("");
     setSending(true);
     try {
-      const r = await fetch("/api/kakao", {
+      const r = await fetch(cfg.api, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ u: card.slug, phone: digits }),
       });
       const data = await r.json().catch(() => ({}));
-      if (r.ok) return onDone("카카오톡으로 명함을 보냈어요");
-      if (data.error === "not_configured") return onDone("카카오톡 받기는 준비 중이에요");
+      if (r.ok) return onDone(cfg.done);
+      if (data.error === "not_configured") return onDone(cfg.title.replace(" 명함", "") + "는 준비 중이에요");
       if (data.error === "too_many") return setError("잠시 후 다시 시도해 주세요.");
       setError("보내지 못했어요. 잠시 후 다시 시도해 주세요.");
     } catch {
@@ -100,8 +105,8 @@ function KakaoSheet({ card, onClose, onDone }) {
   return (
     <div className="sheetLayer" onClick={onClose}>
       <form className="kSheet" onClick={(e) => e.stopPropagation()} onSubmit={submit}>
-        <h2>카카오톡으로 명함 받기</h2>
-        <p className="kSub">휴대폰 번호를 넣으면 {card.name} {card.title}님의 명함을 카카오톡으로 보내드려요.</p>
+        <h2>{cfg.title}</h2>
+        <p className="kSub">휴대폰 번호를 넣으면 {card.name} {card.title}님의 명함을 {cfg.via} 보내드려요.</p>
         <input className="kInput" type="tel" inputMode="numeric" autoComplete="tel" placeholder="010-0000-0000"
           value={phone} onChange={(e) => setPhone(format(e.target.value))} aria-label="휴대폰 번호" />
         <label className="kAgree">
@@ -112,15 +117,15 @@ function KakaoSheet({ card, onClose, onDone }) {
         {showTerms && (
           <div className="kTerms">
             수집 항목: 휴대폰 번호<br />
-            이용 목적: 요청하신 명함을 카카오톡(알림톡)으로 발송<br />
+            이용 목적: 요청하신 명함을 {cfg.purpose} 발송<br />
             보유 기간: 발송 후 즉시 파기<br />
-            동의하지 않으셔도 되며, 이 경우 카카오톡으로 받기를 이용할 수 없어요.
+            동의하지 않으셔도 되며, 이 경우 {cfg.title.replace(" 명함", "")}를 이용할 수 없어요.
           </div>
         )}
         {error && <p className="kError" role="alert">{error}</p>}
         <div className="kBtns">
           <button type="button" className="kCancel" onClick={onClose}>닫기</button>
-          <button type="submit" className="kSend" disabled={sending}>{sending ? "보내는 중…" : "받기"}</button>
+          <button type="submit" className={"kSend " + channel} disabled={sending}>{sending ? "보내는 중…" : "받기"}</button>
         </div>
       </form>
     </div>
@@ -132,7 +137,7 @@ function CardTab({ card, url, qrSvg }) {
   const [showQr, setShowQr] = useState(false);
   const [copied, setCopied] = useState(false);
   const [toast, setToast] = useState("");
-  const [kakaoOpen, setKakaoOpen] = useState(false);
+  const [receive, setReceive] = useState(null); // "sms" | "kakao"
   const toastTimer = useRef(null);
   const tel = card.phone ? card.phone.replace(/[^0-9+]/g, "") : "";
 
@@ -270,16 +275,20 @@ function CardTab({ card, url, qrSvg }) {
             <UserPlus size={20} strokeWidth={STROKE} />
             <span>연락처 저장</span>
           </a>
-          <button type="button" className="act kakao" onClick={() => setKakaoOpen(true)}>
+          <button type="button" className="act sms" onClick={() => setReceive("sms")}>
+            <MessageSquareText size={20} strokeWidth={STROKE} />
+            <span>문자로 명함 받기</span>
+          </button>
+          <button type="button" className="act kakao" onClick={() => setReceive("kakao")}>
             <KakaoSymbol />
             <span>카카오톡으로 받기</span>
           </button>
         </nav>
       </div>
 
-      {kakaoOpen && (
-        <KakaoSheet card={card} onClose={() => setKakaoOpen(false)}
-          onDone={(msg) => { setKakaoOpen(false); showToast(msg, 2500); }} />
+      {receive && (
+        <ReceiveSheet card={card} channel={receive} onClose={() => setReceive(null)}
+          onDone={(msg) => { setReceive(null); showToast(msg, 2500); }} />
       )}
 
       {toast && <div className="toast" role="status">{toast}</div>}
