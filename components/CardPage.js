@@ -137,9 +137,18 @@ let introShown = false;
 
 function CardTab({ card, url, qrSvg }) {
   const [intro, setIntro] = useState(!introShown);
+  const [introGo, setIntroGo] = useState(false);
   useEffect(() => {
     introShown = true;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setIntro(false);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return setIntro(false);
+    // 글꼴(Pretendard)이 다 받아진 뒤에 뒤집기 시작 → 뒤집힌 다음 글꼴이 바뀌며 카드 높이가 변해 들썩이는 것 방지
+    // (로고는 최소 0.35초 보여주고, 글꼴이 늦어도 1.5초면 시작)
+    let alive = true;
+    const minShow = new Promise((r) => setTimeout(r, 350));
+    const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
+    const cap = new Promise((r) => setTimeout(r, 1500));
+    Promise.all([minShow, Promise.race([fonts, cap])]).then(() => { if (alive) setIntroGo(true); });
+    return () => { alive = false; };
   }, []);
   const [shareOpen, setShareOpen] = useState(false);
   const [showQr, setShowQr] = useState(false);
@@ -222,7 +231,7 @@ function CardTab({ card, url, qrSvg }) {
 
   return (
     <article className="sheet">
-      <div className={"flip" + (intro ? " intro" : "")}
+      <div className={"flip" + (intro ? " flipping" : "") + (intro && introGo ? " go" : "")}
         onAnimationEnd={(e) => { if (e.target === e.currentTarget) setIntro(false); }}>
       {intro && (
         <div className="flipFront" aria-hidden="true" onClick={() => setIntro(false)}>

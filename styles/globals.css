@@ -63,10 +63,16 @@ button, input, textarea, select { font: inherit; color: inherit; }
 
 /* 첫 화면 인트로: 로고 면이 잠깐 보이다가 카드가 뒤집히며 명함 내용 */
 .flip { position: relative; }
-.flip.intro { transform-style: preserve-3d; animation: cardFlip .55s linear .45s both; }
-.flip.intro .bizCard { transform: rotateY(180deg); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.flip.flipping { transform-style: preserve-3d; animation: cardFlip .55s linear 3s both; } /* 스크립트가 안 돌 때 대비: 3초 뒤 자동 */
+.flip.flipping.go { animation: cardFlipGo .55s linear both; } /* 글꼴 준비되면 바로 시작 (이름이 달라 처음부터 새로 재생) */
+.flip.flipping .bizCard { transform: rotateY(180deg); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 /* 원근을 약하게 + 중간에 살짝 줄여서, 돌 때 카드가 튀어나왔다 들어가는 느낌 없이 제자리에서 뒤집힘 */
 @keyframes cardFlip {
+  from { transform: perspective(2600px) rotateY(0deg) scale(1); animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
+  50% { transform: perspective(2600px) rotateY(90deg) scale(.92); animation-timing-function: cubic-bezier(.1, .5, .5, 1); }
+  to { transform: perspective(2600px) rotateY(180deg) scale(1); }
+}
+@keyframes cardFlipGo {
   from { transform: perspective(2600px) rotateY(0deg) scale(1); animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
   50% { transform: perspective(2600px) rotateY(90deg) scale(.92); animation-timing-function: cubic-bezier(.1, .5, .5, 1); }
   to { transform: perspective(2600px) rotateY(180deg) scale(1); }
