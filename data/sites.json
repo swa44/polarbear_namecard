@@ -1,38 +1,38 @@
 [
   {
     "name": "폴라베어 자사몰",
-    "desc": "전 제품 구매, 사업자 전용가 혜택",
+    "desc": "전 제품을 합리적으로,\n사업자 전용가 혜택 누리세요",
     "url": "https://polarbearmarket.com",
     "icon": "mall",
     "badge": "베스트",
     "cta": "자사몰 바로가기",
-    "image": "/sites/mall.webp"
+    "image": "/sites/polarbear_600x338.webp"
   },
   {
     "name": "네이버 스마트스토어",
-    "desc": "네이버페이로 간편하게 주문",
+    "desc": "네이버에서 간편하게 주문하고\n빠르게 받아보세요.",
     "url": "https://smartstore.naver.com/ahnsshop",
     "icon": "store",
     "badge": "빠른결제",
     "cta": "스토어 주문하기",
-    "image": "/sites/store.webp"
+    "image": "/sites/smartstore_600x338.webp"
   },
   {
-    "name": "유튜브 폴라베어 전실장",
-    "desc": "제품 소개와 사용 꿀팁 영상",
+    "name": "폴라베어 유튜브",
+    "desc": "제품 소개 및 설치,\n활용 노하우까지!",
     "url": "https://www.youtube.com/@polarbearjeon",
     "icon": "youtube",
     "badge": "꿀팁",
     "cta": "영상 보러가기",
-    "image": "/sites/youtube.webp"
+    "image": "/sites/youtube_600x338.webp"
   },
   {
     "name": "폴라베어 자동계산기",
-    "desc": "필요한 조명수량을 바로 계산해요",
+    "desc": "필요수량과 예상비용을\n한번에 체크하고 주문하세요",
     "url": "https://xn--989a00a691b.xn--oi2bn1hh5i3lp.kr/",
     "icon": "calc",
     "badge": "추천",
     "cta": "지금 계산하기",
-    "image": "/sites/calc.webp"
+    "image": "/sites/calculator_600x338.webp"
   }
 ]

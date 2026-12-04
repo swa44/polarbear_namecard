@@ -280,7 +280,11 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 .slideImg.ok { opacity: 1; }
 .slideImg.ok ~ .slideName, .slideImg.ok ~ .slideDesc { text-shadow: 0 1px 8px rgba(0, 0, 0, .35); }
 /* 글씨가 읽히도록 왼쪽을 어둡게 */
-.slideShade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, .68) 0%, rgba(0, 0, 0, .38) 55%, rgba(0, 0, 0, .08) 100%); }
+.slideShade { --sh: 30, 24, 100; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(var(--sh), .62) 0%, rgba(var(--sh), .32) 55%, rgba(var(--sh), 0) 90%); }
+/* 카드 색에 맞춘 그늘 (검정 대신 → 밝은 이미지가 탁해지지 않게) */
+.slide.store .slideShade { --sh: 8, 60, 110; }
+.slide.youtube .slideShade { --sh: 90, 20, 80; }
+.slide.calc .slideShade { --sh: 40, 30, 120; }
 /* 오른쪽 그림 자리: 유리처럼 비치는 기울어진 아이콘 타일 */
 .slideArt {
   position: absolute; right: 22px; top: 36px;
@@ -292,10 +296,10 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
   transform: rotate(-8deg);
 }
 .slideName { position: relative; margin-top: 10px; max-width: 72%; word-break: keep-all; font-size: 22px; font-weight: 800; line-height: 1.25; letter-spacing: -0.03em; }
-.slideDesc { position: relative; margin: 6px 0 18px; max-width: 72%; word-break: keep-all; font-size: 13.5px; color: rgba(255, 255, 255, .82); }
+.slideDesc { position: relative; margin: 6px 0 14px; max-width: 72%; word-break: keep-all; white-space: pre-line; line-height: 1.45; font-size: 13.5px; color: rgba(255, 255, 255, .82); }
 .slide > * { flex-shrink: 0; }
 .slideGo {
-  position: relative; margin-top: auto;
+  position: relative; margin-top: 0;
   display: inline-flex; align-items: center; gap: 6px;
   height: 40px; padding: 0 16px; border-radius: 999px;
   background: #fff; color: var(--navy);
