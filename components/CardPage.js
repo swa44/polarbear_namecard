@@ -231,42 +231,25 @@ function ProductsTab({ products }) {
   );
 }
 
-// 사이트 탭: featured(자사몰)는 남색 큰 카드에 조명 불빛, 나머지는 한 카드 안 목록
+// 사이트 탭: 사이트마다 브랜드 색 카드 + 펜던트 조명 불빛 (조명 회사)
 function SitesTab({ sites }) {
-  const hero = sites.find((s) => s.featured);
-  const rest = sites.filter((s) => s !== hero);
-  const HeroIcon = hero ? SITE_ICONS[hero.icon] || Globe : null;
   return (
     <section className="sheet panel">
       <SectionTitle>사이트</SectionTitle>
-      {hero && (
-        <a className="siteHero" href={hero.url} target="_blank" rel="noreferrer">
-          <span className="heroLamp" aria-hidden="true" />
-          <span className="heroIcon"><HeroIcon size={22} strokeWidth={STROKE} /></span>
-          <strong className="heroName">{hero.name}</strong>
-          {hero.desc && <span className="heroDesc">{hero.desc}</span>}
-          <span className="heroGo">바로가기 <ArrowUpRight size={15} strokeWidth={2} /></span>
-        </a>
-      )}
-      {rest.length > 0 && (
-        <ul className="siteList">
-          {rest.map((s) => {
-            const Icon = SITE_ICONS[s.icon] || Globe;
-            return (
-              <li key={s.url}>
-                <a href={s.url} target="_blank" rel="noreferrer">
-                  <span className={"sicon " + (s.icon || "")}><Icon size={20} strokeWidth={STROKE} /></span>
-                  <span className="stext">
-                    <span className="sname">{s.name}</span>
-                    {s.desc && <span className="sdesc">{s.desc}</span>}
-                  </span>
-                  <ChevronRight className="sgo" size={18} strokeWidth={1.75} />
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      )}
+      <div className="siteHeroes">
+        {sites.map((s) => {
+          const Icon = SITE_ICONS[s.icon] || Globe;
+          return (
+            <a key={s.url} className={"siteHero " + (s.icon || "")} href={s.url} target="_blank" rel="noreferrer">
+              <span className="heroLamp" aria-hidden="true" />
+              <span className="heroIcon"><Icon size={22} strokeWidth={STROKE} /></span>
+              <strong className="heroName">{s.name}</strong>
+              {s.desc && <span className="heroDesc">{s.desc}</span>}
+              <span className="heroGo">바로가기 <ArrowUpRight size={15} strokeWidth={2} /></span>
+            </a>
+          );
+        })}
+      </div>
     </section>
   );
 }

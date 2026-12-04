@@ -206,13 +206,21 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 .siteHero {
   position: relative; overflow: hidden;
   display: flex; flex-direction: column; align-items: flex-start;
-  min-height: 196px; margin-bottom: 16px; padding: 22px 22px 20px;
+  min-height: 188px; padding: 22px 22px 20px;
   border-radius: 24px;
   background: var(--navy); color: #fff;
   box-shadow: 0 8px 20px rgba(30, 58, 92, .16);
   transition: transform .12s ease;
 }
 .siteHero:active { transform: scale(.985); }
+.siteHeroes { display: grid; gap: 14px; }
+/* 사이트별 카드 색: 각 브랜드 색을 어둡게 눌러 남색 카드와 같은 무게로 */
+.siteHero.store { background: #145a3a; box-shadow: 0 8px 20px rgba(20, 90, 58, .16); }
+.siteHero.youtube { background: #7d1f1f; box-shadow: 0 8px 20px rgba(125, 31, 31, .16); }
+.siteHero.calc { background: #45307d; box-shadow: 0 8px 20px rgba(69, 48, 125, .16); }
+.siteHero.store .heroGo { color: #145a3a; }
+.siteHero.youtube .heroGo { color: #7d1f1f; }
+.siteHero.calc .heroGo { color: #45307d; }
 /* 오른쪽 위에서 내려오는 조명: 줄 + 갓 + 아래로 퍼지는 빛 */
 .heroLamp { position: absolute; top: 0; right: 58px; width: 1px; height: 30px; background: rgba(255, 255, 255, .35); }
 .heroLamp::before {
@@ -246,17 +254,6 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
   font-size: 13.5px; font-weight: 700;
 }
 
-/* 나머지 사이트: 명함처럼 한 카드 안 목록 */
-.siteList {
-  list-style: none; margin: 0; padding: 4px 0;
-  border: 1px solid rgba(60, 50, 30, .06); border-radius: 24px;
-  background: #fff;
-  box-shadow: 0 1px 2px rgba(60, 50, 30, .04), 0 12px 32px rgba(60, 50, 30, .06);
-}
-.siteList li + li { border-top: 1px solid rgba(60, 50, 30, .07); margin: 0 18px; }
-.siteList li + li a { padding-left: 0; padding-right: 0; }
-.siteList a { display: flex; align-items: center; gap: 14px; padding: 16px 18px; }
-.siteList a:active { background: rgba(60, 50, 30, .03); }
 .sicon {
   flex: none; width: 40px; height: 40px;
   display: flex; align-items: center; justify-content: center;
