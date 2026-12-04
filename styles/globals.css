@@ -260,18 +260,21 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
   .sheet.revealed { animation: none; }
 }
 
-/* 사이트 탭 — 사이트 카드 4장 세로 나열 (카드 비율 = 배경 이미지 600×338) */
-.slideList { display: grid; gap: 14px; }
+/* 사이트 탭 — 상단 넘겨보는 배너 (슬라이드 비율 = 배경 이미지 600×338) */
+.banner { position: relative; margin: 0 -2px 26px; }
+.bannerTrack {
+  display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+  border-radius: 24px; scrollbar-width: none;
+  box-shadow: 0 10px 24px rgba(30, 58, 92, .16);
+}
+.bannerTrack::-webkit-scrollbar { display: none; }
 .slide {
-  position: relative; overflow: hidden;
+  position: relative; overflow: hidden; flex: 0 0 100%; scroll-snap-align: start;
   display: flex; flex-direction: column; align-items: flex-start;
   aspect-ratio: 600 / 338; padding: 24px 20px 22px;
-  border-radius: 24px; box-shadow: 0 10px 24px rgba(30, 58, 92, .14);
-  transition: transform .12s ease;
   background: radial-gradient(120% 90% at 100% 0%, #2f5d8f 0%, var(--navy) 55%, #15293f 100%);
   color: #fff;
 }
-.slide:active { transform: scale(.985); }
 .slide.store { background: radial-gradient(120% 90% at 100% 0%, #1f7a52 0%, #145a3a 55%, #0d3d27 100%); }
 .slide.youtube { background: radial-gradient(120% 90% at 100% 0%, #a3302c 0%, #7d1f1f 55%, #561414 100%); }
 .slide.calc { background: radial-gradient(120% 90% at 100% 0%, #5e44a3 0%, #45307d 55%, #2f2058 100%); }
@@ -312,6 +315,16 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 .slide.store .slideGo { color: #145a3a; }
 .slide.youtube .slideGo { color: #7d1f1f; }
 .slide.calc .slideGo { color: #45307d; }
+/* 슬라이드 점: 배너 안 오른쪽 아래 */
+.dots { position: absolute; bottom: 18px; right: 22px; display: flex; gap: 6px; }
+.dots button {
+  position: relative;
+  width: 6px; height: 6px; padding: 0; border: 0; border-radius: 999px;
+  background: rgba(255, 255, 255, .4); cursor: pointer; transition: width .2s ease, background .2s ease;
+}
+.dots button::after { content: ""; position: absolute; inset: -8px -3px; } /* 누르기 쉽게 */
+.dots button.on { width: 18px; background: #fff; }
+
 /* 작은 꼬리표: 추천 / 베스트 / 빠른 주문 … */
 .sBadge {
   display: inline-flex; align-items: center; gap: 3px;
