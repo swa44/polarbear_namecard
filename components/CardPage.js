@@ -1,8 +1,8 @@
 import Head from "next/head";
 import { useEffect, useRef, useState } from "react";
 import {
-  ArrowRight, Calculator, Check, CirclePlay, Crown, Globe, IdCard, Link2, Mail, MapPin, Package,
-  Phone, Play, Printer, QrCode, Share2, ShoppingBag, Smartphone, Star, Store, ThumbsUp, UserPlus, Zap,
+  ArrowRight, Calculator, Check, CirclePlay, Crown, Globe, IdCard, Lightbulb, Link2, Mail, MapPin, Package,
+  Phone, Printer, QrCode, Share2, ShoppingBag, Smartphone, Star, Store, ThumbsUp, UserPlus, Zap,
 } from "lucide-react";
 
 const STROKE = 1.5;
@@ -14,7 +14,7 @@ const TABS = [
 ];
 
 const SITE_ICONS = { mall: ShoppingBag, store: Store, youtube: CirclePlay, calc: Calculator };
-const BADGE_ICONS = { mall: Crown, store: Zap, youtube: Play, calc: ThumbsUp };
+const BADGE_ICONS = { mall: Crown, store: Zap, youtube: Lightbulb, calc: ThumbsUp };
 
 function SiteBadge({ site, light }) {
   if (!site.badge) return null;
