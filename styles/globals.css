@@ -38,7 +38,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 /* 명함 탭: 카드를 화면 세로 가운데에 (아래 탭바 자리는 빼고) */
 .wrap.center { min-height: 100dvh; align-items: center; }
 .sheet {
-  width: 100%;
+  width: 100%; min-width: 0;
   max-width: 440px;
 }
 .sheet.empty {
@@ -202,71 +202,98 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 .pdesc { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
 .price { font-size: 15px; font-weight: 800; color: var(--ink); }
 
-/* 사이트 탭 — 대표(자사몰): 남색 카드 + 펜던트 조명 불빛 */
-.siteHero {
-  position: relative; overflow: hidden;
+/* 사이트 탭 — 위: 넘겨보는 배너 / 아래: 전체 서비스 2열 카드 */
+.banner { margin: 0 -2px 26px; }
+.bannerTrack {
+  display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+  border-radius: 24px; scrollbar-width: none;
+  box-shadow: 0 10px 24px rgba(30, 58, 92, .16);
+}
+.bannerTrack::-webkit-scrollbar { display: none; }
+.slide {
+  position: relative; overflow: hidden; flex: 0 0 100%; scroll-snap-align: start;
   display: flex; flex-direction: column; align-items: flex-start;
-  min-height: 188px; padding: 22px 22px 20px;
-  border-radius: 24px;
-  background: var(--navy); color: #fff;
-  box-shadow: 0 8px 20px rgba(30, 58, 92, .16);
+  min-height: 210px; padding: 18px 20px 20px;
+  background: radial-gradient(120% 90% at 100% 0%, #2f5d8f 0%, var(--navy) 55%, #15293f 100%);
+  color: #fff;
+}
+.slide.store { background: radial-gradient(120% 90% at 100% 0%, #1f7a52 0%, #145a3a 55%, #0d3d27 100%); }
+.slide.youtube { background: radial-gradient(120% 90% at 100% 0%, #a3302c 0%, #7d1f1f 55%, #561414 100%); }
+.slide.calc { background: radial-gradient(120% 90% at 100% 0%, #5e44a3 0%, #45307d 55%, #2f2058 100%); }
+.slideTop { position: relative; z-index: 1; display: flex; justify-content: space-between; align-self: stretch; }
+/* 오른쪽 그림 자리: 유리처럼 비치는 기울어진 아이콘 타일 */
+.slideArt {
+  position: absolute; right: 20px; top: 54px;
+  display: flex; align-items: center; justify-content: center;
+  width: 92px; height: 92px; border-radius: 26px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, .30), rgba(255, 255, 255, .08));
+  border: 1px solid rgba(255, 255, 255, .28);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255, 255, 255, .35);
+  transform: rotate(-8deg);
+}
+.slideName { position: relative; margin-top: 30px; max-width: calc(100% - 110px); font-size: 22px; font-weight: 800; line-height: 1.25; letter-spacing: -0.03em; }
+.slideDesc { position: relative; margin: 6px 0 18px; max-width: calc(100% - 110px); font-size: 13.5px; color: rgba(255, 255, 255, .75); }
+.slideGo {
+  position: relative; margin-top: auto;
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 40px; padding: 0 16px; border-radius: 999px;
+  background: #fff; color: var(--navy);
+  font-size: 14px; font-weight: 700;
+}
+.slide.store .slideGo { color: #145a3a; }
+.slide.youtube .slideGo { color: #7d1f1f; }
+.slide.calc .slideGo { color: #45307d; }
+.dots { display: flex; justify-content: center; gap: 6px; margin-top: 12px; }
+.dots button {
+  width: 6px; height: 6px; padding: 0; border: 0; border-radius: 999px;
+  background: #d9d4ca; cursor: pointer; transition: width .2s ease, background .2s ease;
+}
+.dots button.on { width: 18px; background: var(--navy); }
+
+/* 작은 꼬리표: 추천 / 베스트 / 빠른 주문 … */
+.sBadge {
+  display: inline-flex; align-items: center; gap: 3px;
+  height: 22px; padding: 0 8px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 700; white-space: nowrap;
+  background: #fff; color: var(--ink2);
+}
+.sBadge.pick { color: var(--navy); }
+.sBadge.light { background: rgba(255, 255, 255, .16); color: #fff; }
+
+.svcTitle { margin-bottom: 12px; font-size: 18px; }
+.svcGrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.svc {
+  display: flex; flex-direction: column; height: 100%;
+  padding: 14px 12px 12px; border-radius: 18px;
+  background: #fff; border: 1px solid rgba(60, 50, 30, .06);
+  box-shadow: 0 1px 2px rgba(60, 50, 30, .04), 0 8px 22px rgba(60, 50, 30, .06);
   transition: transform .12s ease;
 }
-.siteHero:active { transform: scale(.985); }
-.siteHeroes { display: grid; gap: 14px; }
-/* 사이트별 카드 색: 각 브랜드 색을 어둡게 눌러 남색 카드와 같은 무게로 */
-.siteHero.store { background: #145a3a; box-shadow: 0 8px 20px rgba(20, 90, 58, .16); }
-.siteHero.youtube { background: #7d1f1f; box-shadow: 0 8px 20px rgba(125, 31, 31, .16); }
-.siteHero.calc { background: #45307d; box-shadow: 0 8px 20px rgba(69, 48, 125, .16); }
-.siteHero.store .heroGo { color: #145a3a; }
-.siteHero.youtube .heroGo { color: #7d1f1f; }
-.siteHero.calc .heroGo { color: #45307d; }
-/* 오른쪽 위에서 내려오는 조명: 줄 + 갓 + 아래로 퍼지는 빛 */
-.heroLamp { position: absolute; top: 0; right: 58px; width: 1px; height: 30px; background: rgba(255, 255, 255, .35); }
-.heroLamp::before {
-  content: ""; position: absolute; top: 30px; left: -13px;
-  width: 27px; height: 13px; border-radius: 14px 14px 2px 2px;
-  background: #f4ead2;
+.svc:active { transform: scale(.98); }
+.svcTop { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+.svcIcon {
+  flex: none; display: flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; border-radius: 50%;
 }
-.heroLamp::after {
-  content: ""; position: absolute; top: 38px; left: -120px;
-  width: 241px; height: 200px;
-  /* 갓 아래로 퍼지는 원뿔 모양 빛: 옆 가장자리·아래쪽 모두 부드럽게 사라짐 */
-  background: conic-gradient(from 0deg at 50% 0%,
-    rgba(255, 236, 196, 0) 148deg, rgba(255, 236, 196, .30) 166deg,
-    rgba(255, 236, 196, .30) 194deg, rgba(255, 236, 196, 0) 212deg);
-  -webkit-mask-image: linear-gradient(#000 10%, transparent 90%);
-  mask-image: linear-gradient(#000 10%, transparent 90%);
-  pointer-events: none;
+.svcName { margin-top: 12px; font-size: 15px; font-weight: 800; line-height: 1.3; letter-spacing: -0.03em; }
+.svcDesc { margin: 4px 0 12px; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+.svcGo {
+  margin-top: auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 4px;
+  height: 36px; padding: 0 10px 0 12px; border-radius: 10px;
+  background: var(--navy); color: #fff;
+  font-size: 12.5px; font-weight: 700;
 }
-.heroIcon {
-  display: flex; align-items: center; justify-content: center;
-  width: 42px; height: 42px; border-radius: 50%;
-  background: rgba(255, 255, 255, .12);
-}
-.heroName { position: relative; margin-top: 18px; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
-.heroDesc { position: relative; margin: 6px 0 20px; font-size: 14px; color: rgba(255, 255, 255, .72); }
-.heroGo {
-  position: relative; margin-top: auto;
-  display: inline-flex; align-items: center; gap: 4px;
-  height: 36px; padding: 0 14px; border-radius: 999px;
-  background: #fff; color: var(--navy);
-  font-size: 13.5px; font-weight: 700;
-}
-
-.sicon {
-  flex: none; width: 40px; height: 40px;
-  display: flex; align-items: center; justify-content: center;
-  border-radius: 50%; background: var(--ice); color: var(--ink);
-}
-.stext { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-.sname { font-size: 15.5px; font-weight: 700; }
-.sdesc { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sicon.mall { background: #e8f0fe; color: #1a5fd8; }
-.sicon.store { background: #e6f8ee; color: #03a94d; }
-.sicon.youtube { background: #fdeaea; color: #e62117; }
-.sicon.calc { background: #f1ebfd; color: #7a4fd6; }
-.sgo { flex: none; color: #b5b0a7; }
+.svcGo span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 사이트별 연한 색: 아이콘 동그라미 + 꼬리표 */
+.svc.mall .svcIcon, .svc.mall .sBadge { background: #e8eff8; color: var(--navy); }
+.svc.store .svcIcon, .svc.store .sBadge { background: #e4f4ea; color: #145a3a; }
+.svc.youtube .svcIcon, .svc.youtube .sBadge { background: #fbe9e7; color: #7d1f1f; }
+.svc.calc .svcIcon, .svc.calc .sBadge { background: #eeeafa; color: #45307d; }
+.svc.mall { background: linear-gradient(160deg, #fff 55%, #f1f5fb); }
+.svc.store { background: linear-gradient(160deg, #fff 55%, #eef8f2); }
+.svc.youtube { background: linear-gradient(160deg, #fff 55%, #fcf1ef); }
+.svc.calc { background: linear-gradient(160deg, #fff 55%, #f4f1fc); }
 
 /* 하단 탭 */
 .tabbar {

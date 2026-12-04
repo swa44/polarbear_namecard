@@ -1,8 +1,8 @@
 import Head from "next/head";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
-  ArrowUpRight, Calculator, Check, ChevronRight, CirclePlay, Globe, Link2, IdCard, Mail, MapPin, Package,
-  Phone, Printer, QrCode, Share2, ShoppingBag, Smartphone, Store, UserPlus,
+  ArrowRight, Calculator, Check, CirclePlay, Crown, Globe, IdCard, Lightbulb, Link2, Mail, MapPin, Package,
+  Phone, Printer, QrCode, Share2, ShoppingBag, Smartphone, Sparkles, Star, Store, UserPlus, Zap,
 } from "lucide-react";
 
 const STROKE = 1.5;
@@ -14,6 +14,13 @@ const TABS = [
 ];
 
 const SITE_ICONS = { mall: ShoppingBag, store: Store, youtube: CirclePlay, calc: Calculator };
+const BADGE_ICONS = { mall: Crown, store: Zap, youtube: Lightbulb, calc: Sparkles };
+
+function SiteBadge({ site, light }) {
+  if (!site.badge) return null;
+  const Icon = BADGE_ICONS[site.icon] || Star;
+  return <span className={"sBadge" + (light ? " light" : "")}><Icon size={12} strokeWidth={2.2} />{site.badge}</span>;
+}
 
 function Brand() {
   return (
@@ -233,23 +240,84 @@ function ProductsTab({ products }) {
 
 // 사이트 탭: 사이트마다 브랜드 색 카드 + 펜던트 조명 불빛 (조명 회사)
 function SitesTab({ sites }) {
+  const [active, setActive] = useState(0);
+  const track = useRef(null);
+  const paused = useRef(false);
+
+  const goTo = (i) => {
+    const el = track.current;
+    if (el) el.scrollTo({ left: i * el.clientWidth, behavior: "smooth" });
+  };
+  const onScroll = () => {
+    const el = track.current;
+    if (el) setActive(Math.round(el.scrollLeft / el.clientWidth));
+  };
+
+  // 배너 자동 넘김 (손대는 중이거나 '동작 줄이기' 설정이면 멈춤)
+  useEffect(() => {
+    if (sites.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setInterval(() => {
+      if (paused.current || !track.current) return;
+      const el = track.current;
+      const cur = Math.round(el.scrollLeft / el.clientWidth);
+      goTo((cur + 1) % sites.length);
+    }, 4500);
+    return () => clearInterval(t);
+  }, [sites.length]);
+
+  const pause = () => { paused.current = true; };
+  const resume = () => { paused.current = false; };
+
   return (
     <section className="sheet panel">
-      <SectionTitle>사이트</SectionTitle>
-      <div className="siteHeroes">
+      <div className="banner">
+        <div className="bannerTrack" ref={track} onScroll={onScroll}
+          onTouchStart={pause} onTouchEnd={resume} onMouseEnter={pause} onMouseLeave={resume}>
+          {sites.map((s) => {
+            const Icon = SITE_ICONS[s.icon] || Globe;
+            return (
+              <a key={s.url} className={"slide " + (s.icon || "")} href={s.url} target="_blank" rel="noreferrer">
+                <span className="slideTop">
+                  <span className="sBadge pick"><Star size={12} strokeWidth={2.2} />추천</span>
+                  <SiteBadge site={s} light />
+                </span>
+                <span className="slideArt" aria-hidden="true"><Icon size={46} strokeWidth={1.6} /></span>
+                <strong className="slideName">{s.name}</strong>
+                {s.desc && <span className="slideDesc">{s.desc}</span>}
+                <span className="slideGo">{s.cta || "바로가기"} <ArrowRight size={16} strokeWidth={2} /></span>
+              </a>
+            );
+          })}
+        </div>
+        {sites.length > 1 && (
+          <div className="dots">
+            {sites.map((s, i) => (
+              <button key={s.url} type="button" className={i === active ? "on" : ""}
+                aria-label={s.name + " 보기"} onClick={() => goTo(i)} />
+            ))}
+          </div>
+        )}
+      </div>
+
+      <h2 className="sec svcTitle">전체 서비스</h2>
+      <ul className="svcGrid">
         {sites.map((s) => {
           const Icon = SITE_ICONS[s.icon] || Globe;
           return (
-            <a key={s.url} className={"siteHero " + (s.icon || "")} href={s.url} target="_blank" rel="noreferrer">
-              <span className="heroLamp" aria-hidden="true" />
-              <span className="heroIcon"><Icon size={22} strokeWidth={STROKE} /></span>
-              <strong className="heroName">{s.name}</strong>
-              {s.desc && <span className="heroDesc">{s.desc}</span>}
-              <span className="heroGo">바로가기 <ArrowUpRight size={15} strokeWidth={2} /></span>
-            </a>
+            <li key={s.url}>
+              <a className={"svc " + (s.icon || "")} href={s.url} target="_blank" rel="noreferrer">
+                <span className="svcTop">
+                  <span className="svcIcon"><Icon size={20} strokeWidth={1.7} /></span>
+                  <SiteBadge site={s} />
+                </span>
+                <strong className="svcName">{s.name}</strong>
+                {s.desc && <span className="svcDesc">{s.desc}</span>}
+                <span className="svcGo"><span>{s.cta || "바로가기"}</span><ArrowRight size={15} strokeWidth={2} /></span>
+              </a>
+            </li>
           );
         })}
-      </div>
+      </ul>
     </section>
   );
 }
