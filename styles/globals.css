@@ -275,8 +275,7 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
   flex: none; display: flex; align-items: center; justify-content: center;
   width: 38px; height: 38px; border-radius: 50%;
 }
-.svcName { margin-top: 12px; font-size: 15px; font-weight: 800; line-height: 1.3; letter-spacing: -0.03em; }
-.svcDesc { margin: 4px 0 12px; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+.svcName { margin: 12px 0 14px; font-size: 15px; font-weight: 800; line-height: 1.3; letter-spacing: -0.03em; }
 .svcGo {
   margin-top: auto;
   display: flex; align-items: center; justify-content: space-between; gap: 4px;

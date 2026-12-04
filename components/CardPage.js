@@ -1,8 +1,8 @@
 import Head from "next/head";
 import { useEffect, useRef, useState } from "react";
 import {
-  ArrowRight, Calculator, Check, CirclePlay, Crown, Globe, IdCard, Lightbulb, Link2, Mail, MapPin, Package,
-  Phone, Printer, QrCode, Share2, ShoppingBag, Smartphone, Sparkles, Star, Store, UserPlus, Zap,
+  ArrowRight, Calculator, Check, CirclePlay, Crown, Globe, IdCard, Link2, Mail, MapPin, Package,
+  Phone, Play, Printer, QrCode, Share2, ShoppingBag, Smartphone, Star, Store, ThumbsUp, UserPlus, Zap,
 } from "lucide-react";
 
 const STROKE = 1.5;
@@ -14,7 +14,7 @@ const TABS = [
 ];
 
 const SITE_ICONS = { mall: ShoppingBag, store: Store, youtube: CirclePlay, calc: Calculator };
-const BADGE_ICONS = { mall: Crown, store: Zap, youtube: Lightbulb, calc: Sparkles };
+const BADGE_ICONS = { mall: Crown, store: Zap, youtube: Play, calc: ThumbsUp };
 
 function SiteBadge({ site, light }) {
   if (!site.badge) return null;
@@ -279,7 +279,7 @@ function SitesTab({ sites }) {
               <a key={s.url} className={"slide " + (s.icon || "")} href={s.url} target="_blank" rel="noreferrer">
                 <span className="slideTop">
                   <span className="sBadge pick"><Star size={12} strokeWidth={2.2} />추천</span>
-                  <SiteBadge site={s} light />
+                  {s.badge !== "추천" && <SiteBadge site={s} light />}
                 </span>
                 <span className="slideArt" aria-hidden="true"><Icon size={46} strokeWidth={1.6} /></span>
                 <strong className="slideName">{s.name}</strong>
@@ -311,7 +311,6 @@ function SitesTab({ sites }) {
                   <SiteBadge site={s} />
                 </span>
                 <strong className="svcName">{s.name}</strong>
-                {s.desc && <span className="svcDesc">{s.desc}</span>}
                 <span className="svcGo"><span>{s.cta || "바로가기"}</span><ArrowRight size={15} strokeWidth={2} /></span>
               </a>
             </li>
