@@ -361,37 +361,10 @@ function useSiteImages(sites) {
   return done;
 }
 
-// 사이트 탭 전체 배경: 연한 보랏빛 그라데이션 + 부드러운 물결 곡선
-function WaveBackground() {
-  return (
-    <div className="waveBg" aria-hidden="true">
-      <svg viewBox="0 0 400 800" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="wv1" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#e9e4fb" />
-            <stop offset="1" stopColor="#e3ecfa" />
-          </linearGradient>
-          <linearGradient id="wv2" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#f1edfc" />
-            <stop offset="1" stopColor="#eef3fc" />
-          </linearGradient>
-        </defs>
-        <path d="M0 0H400V150C330 190 270 120 190 150C110 180 60 230 0 200Z" fill="url(#wv2)" />
-        <path d="M0 0H400V95C340 130 280 70 200 100C120 130 60 160 0 135Z" fill="url(#wv1)" opacity=".7" />
-        <path d="M0 230C70 260 120 200 200 215C290 232 330 290 400 250" fill="none" stroke="#d9d1f5" strokeWidth="1.2" />
-        <path d="M0 255C80 280 130 225 210 240C300 257 340 310 400 275" fill="none" stroke="#e4dff8" strokeWidth="1" />
-        <path d="M0 640C90 600 150 680 240 650C320 625 360 600 400 615V800H0Z" fill="url(#wv2)" opacity=".8" />
-        <path d="M0 610C80 575 150 650 240 620C320 595 360 575 400 590" fill="none" stroke="#e1dbf7" strokeWidth="1" />
-      </svg>
-    </div>
-  );
-}
-
 function SitesTab({ sites }) {
   const imagesDone = useSiteImages(sites);
   return (
     <>
-    <WaveBackground />
     {!imagesDone && <div className="pageSpinner" role="status" aria-label="불러오는 중"><span /></div>}
     <section className={"sheet panel" + (imagesDone ? " revealed" : " waiting")}>
       <div className="slideList">
