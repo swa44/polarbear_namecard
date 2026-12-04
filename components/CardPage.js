@@ -106,16 +106,17 @@ function CardTab({ card, url, qrSvg }) {
   }
 
   const rows = [
-    card.phone && { Icon: Smartphone, label: "휴대폰", text: card.phone, onClick: () => copyAndToast(card.phone) },
-    card.email && { Icon: Mail, label: "이메일", text: card.email, onClick: () => copyAndToast(card.email) },
-    card.address && { Icon: MapPin, label: "주소", text: card.address, onClick: () => copyAndToast(card.address) },
+    card.phone && { Icon: Smartphone, label: "휴대폰", tag: "PHONE", text: card.phone, onClick: () => copyAndToast(card.phone) },
+    card.email && { Icon: Mail, label: "이메일", tag: "EMAIL", text: card.email, onClick: () => copyAndToast(card.email) },
+    card.address && { Icon: MapPin, label: "주소", tag: "ADDRESS", text: card.address, onClick: () => copyAndToast(card.address) },
     // 팩스는 data/cards.json 의 fax 를 채우면 나옴
-    card.fax && { Icon: Printer, label: "팩스", text: card.fax, onClick: () => copyAndToast(card.fax) },
+    card.fax && { Icon: Printer, label: "팩스", tag: "FAX", text: card.fax, onClick: () => copyAndToast(card.fax) },
   ].filter(Boolean);
-  const renderRows = (list) => list.map(({ Icon, label, text, onClick, cls }) => (
+  // 아이콘 대신 PHONE·EMAIL 같은 작은 영문 라벨 + 그 아래 값 (아이콘 버전은 git 태그 icon-style)
+  const renderRows = (list) => list.map(({ label, tag, text, onClick, cls }) => (
     <li key={label}>
-      <button type="button" className={"infoBtn" + (cls ? " " + cls : "")} onClick={onClick}>
-        {Icon && <Icon size={18} strokeWidth={STROKE} />}
+      <button type="button" className={"infoBtn labeled" + (cls ? " " + cls : "")} onClick={onClick}>
+        <span className="rowTag">{tag}</span>
         <span className="val">{text}</span>
       </button>
     </li>
