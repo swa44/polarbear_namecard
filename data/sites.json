@@ -1,21 +1,25 @@
 [
   {
     "name": "폴라베어 자사몰",
+    "desc": "폴라베어 전 제품을 한곳에서",
     "url": "https://polarbearmarket.com",
     "icon": "mall"
   },
   {
     "name": "네이버 스마트스토어",
+    "desc": "네이버페이로 간편하게 주문",
     "url": "https://smartstore.naver.com/ahnsshop",
     "icon": "store"
   },
   {
     "name": "유튜브 채널 폴라베어 전실장",
+    "desc": "제품 소개와 사용 꿀팁 영상",
     "url": "https://www.youtube.com/@polarbearjeon",
     "icon": "youtube"
   },
   {
     "name": "폴라베어 자동계산기",
+    "desc": "필요한 조명수량을 바로 계산해요",
     "url": "https://xn--989a00a691b.xn--oi2bn1hh5i3lp.kr/",
     "icon": "calc"
   }

@@ -214,6 +214,7 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 }
 .stext { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .sname { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; }
+.sdesc { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sicon.mall { background: #e8f0fe; color: #1a5fd8; }
 .sicon.store { background: #e6f8ee; color: #03a94d; }
 .sicon.youtube { background: #fdeaea; color: #e62117; }

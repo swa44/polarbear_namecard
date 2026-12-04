@@ -258,6 +258,7 @@ function SitesTab({ sites }) {
                 <span className={"sicon " + (s.icon || "")}><Icon size={22} strokeWidth={STROKE} /></span>
                 <span className="stext">
                   <span className="sname">{s.name}</span>
+                  {s.desc && <span className="sdesc">{s.desc}</span>}
                 </span>
                 <span className="sgo"><ChevronRight size={16} strokeWidth={1.75} /></span>
               </a>
