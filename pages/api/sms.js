@@ -16,7 +16,11 @@ export function buildMessage(card) {
   return {
     mms: {
       title: "[폴라베어] " + who + " 명함",
-      text: "[폴라베어] " + who + " 명함\n" + url + "\n\n링크에서 연락처를 저장할 수 있어요.",
+      text:
+        "안녕하세요 주식회사 폴라베어입니다\n" +
+        "요청하신 " + who + "의 명함 보내드립니다.\n\n" +
+        url + "\n\n" +
+        "링크에서 연락처를 저장할 수 있습니다",
     },
   };
 }
