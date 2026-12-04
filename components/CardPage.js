@@ -79,45 +79,30 @@ function CardTab({ card, url, qrSvg }) {
   }
 
   // 전화번호·이메일은 누르면 복사 + "복사되었습니다." 안내
+  function showToast(msg, ms = 1800) {
+    setToast(msg);
+    clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToast(""), ms);
+  }
+
   async function copyAndToast(text) {
-    if (await copyText(text)) {
-      setToast("복사되었습니다.");
-      clearTimeout(toastTimer.current);
-      toastTimer.current = setTimeout(() => setToast(""), 1800);
-    }
+    if (await copyText(text)) showToast("복사되었습니다.");
   }
 
   const vcardPath = "/api/vcard?u=" + encodeURIComponent(card.slug);
 
-  // 안드로이드(갤럭시): 파일 다운로드 없이 연락처 앱의 "새 연락처" 화면을 정보가 채워진 채로 바로 엶
-  //   (ContactsContract.Intents.Insert. 크롬·삼성인터넷·카톡 인앱 모두 intent: 주소 지원)
-  //   연락처 앱을 못 열면 browser_fallback_url 로 .vcf 를 받음
-  function androidContactIntent() {
-    const extras = [
-      ["name", card.name],
-      ["phone", tel],
-      ["company", card.company],
-      ["job_title", card.title],
-      ["email", card.email],
-      ["postal", card.address],
-    ].filter(([, v]) => v).map(([k, v]) => "S." + k + "=" + encodeURIComponent(v));
-    extras.push("i.phone_type=2"); // 휴대폰
-    extras.push("S.browser_fallback_url=" + encodeURIComponent(location.origin + vcardPath));
-    return "intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/raw_contact;" +
-      extras.join(";") + ";end";
-  }
-
-  // 아이폰: .vcf 를 inline 으로 열면 "새로운 연락처" 화면이 바로 뜸 (다운로드 아님)
-  //   카톡 인앱 브라우저는 .vcf 를 못 열어서 사파리로 넘김
+  // 아이폰: .vcf 를 inline 으로 열면 "새로운 연락처" 화면이 바로 뜸
+  // 갤럭시: 크롬·삼성 인터넷은 웹에서 연락처 저장 화면을 직접 열 수 없게 막혀 있음
+  //   → .vcf 를 내려받게 하고, 받은 파일을 누르면 연락처 앱이 열린다고 안내
+  // 카톡 인앱 브라우저는 .vcf 를 못 열어서 기본 브라우저로 넘김
   function saveContact(e) {
     const ua = navigator.userAgent;
-    if (/Android/i.test(ua)) {
-      e.preventDefault();
-      location.href = androidContactIntent();
-    } else if (/KAKAOTALK/i.test(ua)) {
+    if (/KAKAOTALK/i.test(ua)) {
       e.preventDefault();
       location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(location.origin + vcardPath);
+      return;
     }
+    if (/Android/i.test(ua)) showToast("다운로드된 파일을 누르면 연락처에 저장돼요", 5000);
   }
 
   const rows = [
