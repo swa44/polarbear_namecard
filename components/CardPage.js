@@ -255,7 +255,28 @@ function SlideImage({ src }) {
   );
 }
 
+// 사이트 탭 배경 이미지를 모두 불러올 때까지 기다림 (실패해도 넘어가고, 최대 6초)
+let sitesImagesReady = false; // 한 번 불러오면 탭을 다시 열 때는 바로 보여줌
+function useSiteImages(sites) {
+  const srcs = [...new Set(sites.map((s) => s.image).filter(Boolean))];
+  const [done, setDone] = useState(sitesImagesReady || srcs.length === 0);
+  useEffect(() => {
+    if (done) return;
+    let alive = true;
+    const finish = () => { if (alive) { sitesImagesReady = true; setDone(true); } };
+    const timer = setTimeout(finish, 6000);
+    Promise.all(srcs.map((src) => new Promise((res) => {
+      const img = new Image();
+      img.onload = img.onerror = res;
+      img.src = src;
+    }))).then(finish);
+    return () => { alive = false; clearTimeout(timer); };
+  }, []);
+  return done;
+}
+
 function SitesTab({ sites }) {
+  const imagesDone = useSiteImages(sites);
   const n = sites.length;
   const loop = n > 1;
   const [active, setActive] = useState(0);
@@ -310,7 +331,9 @@ function SitesTab({ sites }) {
   const resume = () => { paused.current = false; };
 
   return (
-    <section className="sheet panel">
+    <>
+    {!imagesDone && <div className="pageSpinner" role="status" aria-label="불러오는 중"><span /></div>}
+    <section className={"sheet panel" + (imagesDone ? " revealed" : " waiting")}>
       <div className="banner">
         <div className="bannerTrack" ref={track} onScroll={onScroll}
           onTouchStart={pause} onTouchEnd={resume} onMouseEnter={pause} onMouseLeave={resume}>
@@ -359,6 +382,7 @@ function SitesTab({ sites }) {
         })}
       </ul>
     </section>
+    </>
   );
 }
 
