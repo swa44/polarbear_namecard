@@ -23,7 +23,7 @@ html, body { margin: 0; padding: 0; overflow-x: clip; }
 html, body, * { scrollbar-width: none; -ms-overflow-style: none; }
 html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { display: none; width: 0; height: 0; background: transparent; }
 body {
-  min-height: 100dvh;
+  min-height: 100vh; min-height: 100svh;
   background: var(--bg);
   color: var(--ink);
   font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
@@ -39,7 +39,9 @@ button, input, textarea, select { font: inherit; color: inherit; }
   padding: 20px 16px calc(104px + env(safe-area-inset-bottom));
 }
 /* 명함 탭: 카드를 화면 세로 가운데에 (아래 탭바 자리는 빼고) */
-.wrap.center { min-height: 100dvh; align-items: center; }
+/* 높이는 svh(주소창·툴바가 다 보일 때의 작은 화면 높이, 고정값) 기준.
+   dvh 는 카톡 인앱 브라우저에서 로딩 직후 툴바가 들어가거나 나오며 값이 바뀌어, 가운데 정렬된 카드가 덜컥 내려왔음 */
+.wrap.center { min-height: 100vh; min-height: 100svh; align-items: center; }
 .sheet {
   width: 100%; min-width: 0;
   max-width: 440px;
