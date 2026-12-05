@@ -20,5 +20,17 @@
     "fax": "",
     "intro": "",
     "photo": ""
+  },
+  "전찬수": {
+    "name": "전찬수",
+    "title": "실장",
+    "company": "주식회사 폴라베어",
+    "phone": "010-2599-7777",
+    "email": "movalid@hanmail.net",
+    "address": "대전 유성구 학하로98 오투크리닉빌딩 304호",
+    "fax": "",
+    "intro": "",
+    "photo": "",
+    "parking": "건물 주차장 이용"
   }
 }

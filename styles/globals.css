@@ -19,6 +19,9 @@
 a, button, input, textarea, [role="button"] { -webkit-tap-highlight-color: transparent; }
 :focus, :focus-visible { outline: none; }
 html, body { margin: 0; padding: 0; overflow-x: clip; }
+/* 스크롤바 숨김: 페이지·창 안 스크롤 모두 (안드로이드 크롬·삼성인터넷, 아이폰 사파리·카톡, PC) */
+html, body, * { scrollbar-width: none; -ms-overflow-style: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { display: none; width: 0; height: 0; background: transparent; }
 body {
   min-height: 100dvh;
   background: var(--bg);
@@ -225,6 +228,25 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 .rowTag { font-size: 11px; font-weight: 800; letter-spacing: .14em; color: #aaa59c; line-height: 1; }
 .copyHint { margin: 10px 2px 0; text-align: right; font-size: 12px; color: #aaa59c; }
 .infoBtn { width: 100%; border: 0; background: none; text-align: left; cursor: pointer; }
+/* 구분선 아래 줄: 오른쪽 복사 안내(원래 자리) · 왼쪽 "주차안내 ›" 글자 링크는 줄 높이에 영향 없게 띄워서 배치 */
+.underInfo { position: relative; margin-top: 10px; }
+.underInfo .copyHint { margin: 0 2px 0 0; }
+.underInfo.withBtn .copyHint { padding-left: 110px; }
+.sideLink {
+  /* 복사 안내와 같은 높이·글자 크기 → 글줄이 정확히 맞음 */
+  position: absolute; left: 14px; top: 0; bottom: 0;
+  display: flex; align-items: center; gap: 1px;
+  padding: 0; border: 0; background: none;
+  color: #8f8a81; font-size: 12px; font-weight: 600; font-family: inherit; line-height: inherit; white-space: nowrap;
+  cursor: pointer;
+}
+.sideLink svg { width: 13px; height: 13px; color: currentColor; }
+/* 보이는 크기는 작게, 누르는 영역은 넉넉히 */
+.sideLink::after { content: ""; position: absolute; inset: -8px -6px; }
+.sideLink:active { opacity: .6; }
+.parkImg { display: block; width: 100%; max-height: 50vh; object-fit: contain; border-radius: 12px; background: var(--ice); }
+.parkText { margin: 12px 0 0; padding: 14px 16px; border-radius: 12px; background: var(--ice); font-size: 15px; line-height: 1.65; color: var(--ink2); white-space: pre-line; }
+.parkMap { display: flex; align-items: center; justify-content: center; text-decoration: none; background: var(--navy); color: #fff; }
 .toast {
   position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%);
   padding: 10px 18px; border-radius: 999px;

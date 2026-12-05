@@ -2,7 +2,7 @@ import Head from "next/head";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight, Calculator, Check, CirclePlay, Crown, Globe, IdCard, Lightbulb, Link2, Mail, MapPin, MessageSquareText, Package,
-  Phone, Printer, QrCode, Share2, ShoppingBag, Smartphone, Star, Store, ThumbsUp, UserPlus, Zap,
+  ChevronRight, Phone, Printer, QrCode, Share2, ShoppingBag, Smartphone, Star, Store, ThumbsUp, UserPlus, Zap,
 } from "lucide-react";
 
 const STROKE = 1.5;
@@ -132,6 +132,28 @@ function ReceiveSheet({ card, channel, onClose, onDone }) {
   );
 }
 
+// 주차안내 창: data/cards.json 의 parking
+//   "parking": "건물 뒤편 주차장 이용 (2시간 무료)"            ← 글만
+//   "parking": { "text": "...", "image": "/parking/전찬수.jpg" } ← 글 + 사진(public/parking/)
+function ParkingSheet({ card, onClose }) {
+  const p = typeof card.parking === "string" ? { text: card.parking } : card.parking;
+  const map = "https://map.naver.com/p/search/" + encodeURIComponent(card.address || "");
+  return (
+    <div className="sheetLayer" onClick={onClose}>
+      <div className="kSheet" role="dialog" aria-label="주차안내" onClick={(e) => e.stopPropagation()}>
+        <h2>주차안내</h2>
+        {card.address && <p className="kSub">{card.address}</p>}
+        {p.image && <img className="parkImg" src={p.image} alt="주차 위치" />}
+        {p.text && <p className="parkText">{p.text}</p>}
+        <div className="kBtns">
+          <button type="button" className="kCancel" onClick={onClose}>닫기</button>
+          {card.address && <a className="kSend parkMap" href={map} target="_blank" rel="noreferrer">지도 보기</a>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // 처음 들어올 때 한 번만: 로고 면 → 뒤집히며 명함 (탭을 오갈 때는 다시 안 함)
 let introShown = false;
 
@@ -155,6 +177,7 @@ function CardTab({ card, url, qrSvg }) {
   const [copied, setCopied] = useState(false);
   const [toast, setToast] = useState("");
   const [receive, setReceive] = useState(null); // "sms" | "kakao"
+  const [parkingOpen, setParkingOpen] = useState(false);
   const toastTimer = useRef(null);
   const tel = card.phone ? card.phone.replace(/[^0-9+]/g, "") : "";
 
@@ -285,7 +308,17 @@ function CardTab({ card, url, qrSvg }) {
           </div>
           {card.intro && <p className="intro">{card.intro}</p>}
           {rows.length > 0 && <ul className="info personal">{renderRows(rows)}</ul>}
-          {rows.length > 0 && <p className="copyHint">번호 · 이메일 · 주소를 누르면 복사돼요</p>}
+          {/* 구분선 아래 줄: 왼쪽 "주차안내 ›"(parking 이 있을 때만) · 오른쪽 복사 안내 */}
+          {rows.length > 0 && (
+            <div className={"underInfo" + (card.parking ? " withBtn" : "")}>
+              {card.parking && (
+                <button type="button" className="sideLink" onClick={() => setParkingOpen(true)}>
+                  주차안내<ChevronRight size={14} strokeWidth={2} />
+                </button>
+              )}
+              <p className="copyHint">번호 · 이메일 · 주소를 누르면 복사돼요</p>
+            </div>
+          )}
         </header>
 
         <nav className="actions">
@@ -315,6 +348,8 @@ function CardTab({ card, url, qrSvg }) {
         <ReceiveSheet card={card} channel={receive} onClose={() => setReceive(null)}
           onDone={(msg) => { setReceive(null); showToast(msg, 2500); }} />
       )}
+
+      {parkingOpen && <ParkingSheet card={card} onClose={() => setParkingOpen(false)} />}
 
       {toast && <div className="toast" role="status">{toast}</div>}
     </article>
