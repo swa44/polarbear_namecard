@@ -33,7 +33,7 @@ export function buildAlimtalk(card, senderKey) {
 
   return {
     alimtalk: {
-      msgType: "AT",
+      msgType: "AI", // NAMECARD 는 이미지형 템플릿 (AT 로 보내면 63030 강조유형 불일치)
       senderKey,
       templateCode: TEMPLATE_CODE,
       text,
