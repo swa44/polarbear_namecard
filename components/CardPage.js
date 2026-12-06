@@ -2,7 +2,7 @@ import Head from "next/head";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight, Calculator, Check, CirclePlay, Crown, Globe, IdCard, Lightbulb, Link2, Mail, MapPin, MessageSquareText, Package,
-  ChevronRight, Phone, Printer, QrCode, Share2, ShoppingBag, Smartphone, Star, Store, ThumbsUp, UserPlus, Zap,
+  ChevronRight, Copy, Phone, Printer, QrCode, Share2, ShoppingBag, Smartphone, Star, Store, ThumbsUp, UserPlus, Zap,
 } from "lucide-react";
 
 const STROKE = 1.5;
@@ -136,9 +136,12 @@ function ReceiveSheet({ card, channel, onClose, onDone }) {
 //   "parking": "건물 뒤편 주차장 이용 (2시간 무료)"            ← 글만
 //   "parking": { "text": "...", "image": "/parking/전찬수.jpg" } ← 글 + 사진(public/parking/)
 //   "parking": { "text": "...", "video": "/parking/a.mp4", "poster": "/parking/a.jpg" } ← 글 + 영상(소리 없이 자동 반복, 누르면 멈춤/재생)
-function ParkingSheet({ card, onClose }) {
+//   "address": "..." 를 넣으면 주차장 주소 + 복사 버튼, 지도 보기도 그 주소로
+function ParkingSheet({ card, onClose, onCopy }) {
   const p = typeof card.parking === "string" ? { text: card.parking } : card.parking;
-  const map = "https://map.naver.com/p/search/" + encodeURIComponent(card.address || "");
+  // 지도 보기: 주차장 주소(parking.address)가 있으면 그 주소로, 없으면 명함 주소로
+  const mapAddr = p.address || card.address || "";
+  const map = "https://map.naver.com/p/search/" + encodeURIComponent(mapAddr);
   return (
     <div className="sheetLayer" onClick={onClose}>
       <div className="kSheet" role="dialog" aria-label="주차안내" onClick={(e) => e.stopPropagation()}>
@@ -148,10 +151,21 @@ function ParkingSheet({ card, onClose }) {
             aria-label="주차장 가는 길 영상"
             onClick={(e) => { const v = e.currentTarget; v.paused ? v.play() : v.pause(); }} />
         ) : p.image && <img className="parkImg" src={p.image} alt="주차 위치" />}
+        {p.address && (
+          <div className="parkAddr">
+            <div className="parkAddrText">
+              <span className="rowTag">주차장 주소</span>
+              <strong>{p.address}</strong>
+            </div>
+            <button type="button" className="parkCopy" onClick={() => onCopy(p.address)}>
+              <Copy size={14} strokeWidth={1.9} />복사
+            </button>
+          </div>
+        )}
         {p.text && <p className="parkText">{p.text}</p>}
         <div className="kBtns">
           <button type="button" className="kCancel" onClick={onClose}>닫기</button>
-          {card.address && <a className="kSend parkMap" href={map} target="_blank" rel="noreferrer">지도 보기</a>}
+          {mapAddr && <a className="kSend parkMap" href={map} target="_blank" rel="noreferrer">지도 보기</a>}
         </div>
       </div>
     </div>
@@ -353,7 +367,7 @@ function CardTab({ card, url, qrSvg }) {
           onDone={(msg) => { setReceive(null); showToast(msg, 2500); }} />
       )}
 
-      {parkingOpen && <ParkingSheet card={card} onClose={() => setParkingOpen(false)} />}
+      {parkingOpen && <ParkingSheet card={card} onClose={() => setParkingOpen(false)} onCopy={copyAndToast} />}
 
       {toast && <div className="toast" role="status">{toast}</div>}
     </article>
