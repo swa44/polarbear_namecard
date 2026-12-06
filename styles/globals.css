@@ -54,7 +54,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .brand span { font-size: 13px; font-weight: 800; letter-spacing: .2em; color: var(--ink); }
 
 /* 상단 사진 */
-.topLogo { display: block; height: 44px; width: auto; margin: 0 0 16px 2px; mix-blend-mode: multiply; }
+.topLogo { display: block; height: 34px; width: auto; margin: 0 0 16px 2px; mix-blend-mode: multiply; }
 /* 명함 카드: 로고·사진·이름·연락처·버튼을 한 카드에 */
 .bizCard {
   padding: 30px 20px 28px;
@@ -87,7 +87,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
   box-shadow: 0 1px 2px rgba(60, 50, 30, .04), 0 18px 48px rgba(60, 50, 30, .08);
   -webkit-backface-visibility: hidden; backface-visibility: hidden;
 }
-.flipFront img { width: 62%; max-width: 240px; mix-blend-mode: multiply; animation: logoIn .3s ease-out both; }
+.flipFront img { width: 57%; max-width: 220px; mix-blend-mode: multiply; animation: logoIn .3s ease-out both; }
 @keyframes logoIn { from { opacity: 0; transform: scale(.92); } }
 /* 사진은 카드 좌우 끝까지 */
 .cover { margin: 0 -20px 22px; overflow: hidden; background: var(--ice); aspect-ratio: 2 / 1; }
@@ -173,7 +173,7 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 
 /* 오른쪽 위 공유하기 */
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 8px; }
-.topbar .topLogo { flex: none; margin: 0 0 0 2px; }
+.topbar .topLogo { flex: none; margin: 0 0 0 2px; opacity: .85; }
 .shareWrap { position: relative; }
 .shareBtn {
   display: flex; align-items: center; gap: 5px;

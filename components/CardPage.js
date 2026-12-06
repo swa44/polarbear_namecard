@@ -283,12 +283,12 @@ function CardTab({ card, url, qrSvg }) {
         onAnimationEnd={(e) => { if (e.target === e.currentTarget) setIntro(false); }}>
       {intro && (
         <div className="flipFront" aria-hidden="true" onClick={() => setIntro(false)}>
-          <img src="/polarbear-logofull.webp" alt="" />
+          <img src="/polarbear-logofull2.webp" alt="" />
         </div>
       )}
       <div className="bizCard">
         <div className="topbar">
-          <img className="topLogo" src="/polarbear-logofull.webp" alt="(주) 폴라베어" width="921" height="300" />
+          <img className="topLogo" src="/polarbear-logofull2.webp" alt="(주) 폴라베어" width="892" height="251" />
           <div className="shareWrap">
             <button type="button" className="shareBtn" aria-expanded={shareOpen}
               onClick={() => { setShareOpen(!shareOpen); setShowQr(false); }}>
