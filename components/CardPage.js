@@ -605,8 +605,11 @@ export default function CardPage(props) {
         <meta property="og:description" content={desc} />
         <meta property="og:url" content={url} />
         <meta property="og:type" content="profile" />
-        <meta property="og:image" content={url + "polarbear-logo.png"} />
-        <meta name="twitter:card" content="summary" />
+        {/* 공유 미리보기 이미지 (카톡·문자 등): 1200×630, public/namecard-kakao.jpg */}
+        <meta property="og:image" content={url + "namecard-kakao.jpg"} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
       </Head>
 
       <main className={"wrap" + (tab === "card" ? " center" : "")}>
