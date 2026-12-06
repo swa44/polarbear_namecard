@@ -2,7 +2,7 @@ import Head from "next/head";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight, Calculator, Check, CirclePlay, Crown, Globe, IdCard, Lightbulb, Link2, Mail, MapPin, MessageSquareText, Package,
-  ChevronRight, Copy, Phone, Printer, QrCode, Share2, ShoppingBag, Smartphone, Star, Store, ThumbsUp, UserPlus, Zap,
+  BadgeCheck, ChevronRight, Copy, Phone, Printer, QrCode, Share2, ShoppingBag, Smartphone, Star, Store, ThumbsUp, UserPlus, Zap,
 } from "lucide-react";
 
 const STROKE = 1.5;
@@ -136,6 +136,7 @@ function ReceiveSheet({ card, channel, onClose, onDone }) {
 //   "parking": "건물 뒤편 주차장 이용 (2시간 무료)"            ← 글만
 //   "parking": { "text": "...", "image": "/parking/전찬수.jpg" } ← 글 + 사진(public/parking/)
 //   "parking": { "text": "...", "video": "/parking/a.mp4", "poster": "/parking/a.jpg" } ← 글 + 영상(소리 없이 자동 반복, 누르면 멈춤/재생)
+//   "notice": "..." 를 넣으면 안내 상자 안에 체크 아이콘 + 강조 한 줄
 //   "address": "..." 를 넣으면 주차장 주소 + 복사 버튼, 지도 보기도 그 주소로
 function ParkingSheet({ card, onClose, onCopy }) {
   const p = typeof card.parking === "string" ? { text: card.parking } : card.parking;
@@ -162,7 +163,13 @@ function ParkingSheet({ card, onClose, onCopy }) {
             </button>
           </div>
         )}
-        {p.text && <p className="parkText">{p.text}</p>}
+        {(p.text || p.notice) && (
+          <div className="parkText">
+            {p.text && <p>{p.text}</p>}
+            {/* notice: 꼭 알아야 할 한 줄 (예: 무료주차 등록) → 체크 아이콘 + 강조 */}
+            {p.notice && <p className="parkNotice"><BadgeCheck size={17} strokeWidth={2} />{p.notice}</p>}
+          </div>
+        )}
         <div className="kBtns">
           <button type="button" className="kCancel" onClick={onClose}>닫기</button>
           {mapAddr && <a className="kSend parkMap" href={map} target="_blank" rel="noreferrer">지도 보기</a>}

@@ -165,7 +165,7 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 .kTerms { margin-top: 8px; padding: 12px 14px; border-radius: 10px; background: var(--ice); font-size: 12.5px; line-height: 1.7; color: var(--ink2); }
 .kError { margin: 10px 0 0; font-size: 13px; color: #c0392b; }
 .kBtns { display: flex; gap: 8px; margin-top: 18px; }
-.kBtns button { height: 52px; border: 0; border-radius: 10px; font-size: 16px; font-weight: 700; cursor: pointer; }
+.kBtns button, .kBtns a { height: 52px; border: 0; border-radius: 10px; font-size: 16px; font-weight: 700; cursor: pointer; }
 .kCancel { flex: 1; background: var(--ice); color: var(--ink); }
 .kSend { flex: 2; background: #fee500; color: rgba(0, 0, 0, .85); }
 .kSend.sms { background: var(--navy); color: #fff; }
@@ -257,7 +257,11 @@ video.parkImg { aspect-ratio: 16 / 9; object-fit: cover; cursor: pointer; } /* ë
   background: var(--ice); color: var(--ink); font-size: 13.5px; font-weight: 700; font-family: inherit; cursor: pointer;
 }
 .parkCopy:active { transform: scale(.97); }
-.parkText { margin: 12px 0 0; padding: 14px 16px; border-radius: 12px; background: var(--ice); font-size: 15px; line-height: 1.65; color: var(--ink2); white-space: pre-line; }
+.parkText { margin: 12px 0 0; padding: 14px 16px; border-radius: 12px; background: var(--ice); font-size: 15px; line-height: 1.65; color: var(--ink2); }
+.parkText p { margin: 0; white-space: pre-line; }
+.parkNotice { display: flex; align-items: center; gap: 6px; color: var(--navy); font-weight: 700; }
+.parkText p + .parkNotice { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--ice2); }
+.parkNotice svg { flex: none; }
 .parkMap { display: flex; align-items: center; justify-content: center; text-decoration: none; background: var(--navy); color: #fff; }
 .toast {
   position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%);
