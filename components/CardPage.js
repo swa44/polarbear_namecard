@@ -359,11 +359,11 @@ function CardTab({ card, url, qrSvg }) {
           </a>
           <button type="button" className="act sms" onClick={() => setReceive("sms")}>
             <MessageSquareText size={20} strokeWidth={STROKE} />
-            <span>문자로 명함 받기</span>
+            <span>문자로 받기</span>
           </button>
           <button type="button" className="act kakao" onClick={() => setReceive("kakao")}>
             <KakaoSymbol />
-            <span>카카오톡으로 받기</span>
+            <span>카톡으로 받기</span>
           </button>
         </nav>
       </div>

@@ -113,7 +113,7 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 /* 버튼 3개 */
 .actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 24px 0 4px; }
 .act {
-  flex: 1 1 0; min-width: 0;
+  flex: 1 1 calc(50% - 4px); min-width: 0; /* 2×2: 전화걸기·연락처 저장 / 문자로 받기·카톡으로 받기 */
   display: flex; align-items: center; justify-content: center; gap: 8px;
   height: 52px;
   border: 1px solid var(--line);
@@ -127,13 +127,14 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 }
 .act svg { color: var(--ink); }
 .act:not(.primary) { border-color: var(--ink); color: var(--ink); }
-.act.primary { border-color: var(--navy); background: var(--navy); color: #fff; }
+/* 전화걸기: 남색(--navy #1e3a5c)에 흰색 15% 섞어 톤 다운 */
+.act.primary { border-color: #2a4462; background: #405874; color: #fff; }
 .act.primary svg { color: #fff; }
 .act:active { transform: scale(.98); }
-/* 문자로 명함 받기: 한 줄 전체, 연한 바탕 */
-.act.sms { flex-basis: 100%; border-color: var(--ice2); background: var(--ice); color: var(--ink); font-family: inherit; cursor: pointer; }
-/* 카카오톡으로 받기: 카카오 노란색, 한 줄 전체 */
-.act.kakao { flex-basis: 100%; border-color: #fee500; background: #fee500; color: rgba(0, 0, 0, .85); font-family: inherit; cursor: pointer; }
+/* 문자로 받기·카톡으로 받기: 둘째 줄에 반반 */
+.act.sms { border-color: #cdc6b6; background: var(--ice); color: var(--ink); font-family: inherit; cursor: pointer; }
+/* 카톡으로 받기: 카톡 노랑(#fee500)을 흰색과 50:50 으로 섞어 연하게 */
+.act.kakao { border-color: #e8cf00; background: #fff280; color: var(--ink); font-family: inherit; cursor: pointer; }
 .act.kakao svg { color: #191919; }
 
 /* 카카오톡 받기 창 (아래에서 올라오는 시트) */
