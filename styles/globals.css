@@ -173,7 +173,7 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 
 /* 오른쪽 위 공유하기 */
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 8px; }
-.topbar .topLogo { flex: none; margin: 0 0 0 2px; opacity: .85; }
+.topbar .topLogo { flex: none; margin: 0 0 0 12px; opacity: .85; }
 .shareWrap { position: relative; }
 .shareBtn {
   display: flex; align-items: center; gap: 5px;
