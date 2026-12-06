@@ -142,8 +142,7 @@ function ParkingSheet({ card, onClose }) {
   return (
     <div className="sheetLayer" onClick={onClose}>
       <div className="kSheet" role="dialog" aria-label="주차안내" onClick={(e) => e.stopPropagation()}>
-        <h2>주차안내</h2>
-        {card.address && <p className="kSub">{card.address}</p>}
+        <h2 className="parkTitle">주차안내</h2>
         {p.video ? (
           <video className="parkImg" src={p.video} poster={p.poster} autoPlay muted loop playsInline preload="auto"
             aria-label="주차장 가는 길 영상"
