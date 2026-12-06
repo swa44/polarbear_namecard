@@ -31,6 +31,10 @@
     "fax": "",
     "intro": "",
     "photo": "",
-    "parking": "건물 주차장 이용"
+    "parking": {
+      "text": "건물 외부 주차장 이용",
+      "video": "/parking/park-info.mp4",
+      "poster": "/parking/park-info.jpg"
+    }
   }
 }

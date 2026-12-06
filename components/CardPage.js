@@ -135,6 +135,7 @@ function ReceiveSheet({ card, channel, onClose, onDone }) {
 // 주차안내 창: data/cards.json 의 parking
 //   "parking": "건물 뒤편 주차장 이용 (2시간 무료)"            ← 글만
 //   "parking": { "text": "...", "image": "/parking/전찬수.jpg" } ← 글 + 사진(public/parking/)
+//   "parking": { "text": "...", "video": "/parking/a.mp4", "poster": "/parking/a.jpg" } ← 글 + 영상(소리 없이 자동 반복, 누르면 멈춤/재생)
 function ParkingSheet({ card, onClose }) {
   const p = typeof card.parking === "string" ? { text: card.parking } : card.parking;
   const map = "https://map.naver.com/p/search/" + encodeURIComponent(card.address || "");
@@ -143,7 +144,11 @@ function ParkingSheet({ card, onClose }) {
       <div className="kSheet" role="dialog" aria-label="주차안내" onClick={(e) => e.stopPropagation()}>
         <h2>주차안내</h2>
         {card.address && <p className="kSub">{card.address}</p>}
-        {p.image && <img className="parkImg" src={p.image} alt="주차 위치" />}
+        {p.video ? (
+          <video className="parkImg" src={p.video} poster={p.poster} autoPlay muted loop playsInline preload="auto"
+            aria-label="주차장 가는 길 영상"
+            onClick={(e) => { const v = e.currentTarget; v.paused ? v.play() : v.pause(); }} />
+        ) : p.image && <img className="parkImg" src={p.image} alt="주차 위치" />}
         {p.text && <p className="parkText">{p.text}</p>}
         <div className="kBtns">
           <button type="button" className="kCancel" onClick={onClose}>닫기</button>

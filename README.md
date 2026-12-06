@@ -11,6 +11,7 @@
 - `data/cards.json`의 `parking`을 채우면 연락처 목록 아래(구분선 밑) 왼쪽에 "주차안내 ›" 글자 링크가 생깁니다. 누르면 아래에서 안내 창이 올라오고, "지도 보기"로 네이버 지도를 엽니다.
 - 글만: `"parking": "건물 뒤편 주차장 이용 (2시간 무료)"` — 줄바꿈은 `\n`
 - 글 + 사진: `"parking": { "text": "...", "image": "/parking/전찬수.jpg" }` — 사진은 `public/parking/`에 넣습니다.
+- 글 + 영상: `"parking": { "text": "...", "video": "/parking/park-info.mp4", "poster": "/parking/park-info.jpg" }` — 소리 없이 자동 반복 재생, 누르면 멈춤/재생. `poster`는 불러오기 전 보이는 첫 장면. 영상은 가로 960px·몇 MB 이하로 줄여서 넣습니다.
 - 비워두면(`""`) 버튼이 나오지 않습니다.
 
 ## 제품보기·사이트 탭
