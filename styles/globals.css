@@ -127,8 +127,8 @@ h1 { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; column-ga
 }
 .act svg { color: var(--ink); }
 .act:not(.primary) { border-color: var(--ink); color: var(--ink); }
-/* 전화걸기: 남색(--navy #1e3a5c)에 흰색 15% 섞어 톤 다운 */
-.act.primary { border-color: #2a4462; background: #405874; color: #fff; }
+/* 전화걸기: 남색(--navy #1e3a5c)에 흰색 7% 정도 섞어 살짝 톤 다운 */
+.act.primary { border-color: #1e3a5c; background: #304a68; color: #fff; }
 .act.primary svg { color: #fff; }
 .act:active { transform: scale(.98); }
 /* 문자로 받기·카톡으로 받기: 둘째 줄에 반반 */
