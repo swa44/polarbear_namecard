@@ -419,126 +419,24 @@ function useSiteImages(sites) {
 
 function SitesTab({ sites }) {
   const imagesDone = useSiteImages(sites);
-  const n = sites.length;
-  const loop = n > 1;
-  // 무한 루프 배너: 스크롤이 아니라 transform 으로 직접 움직임.
-  // [마지막 복제, 1..n, 첫번째 복제] 에서 복제에 도착하면 애니메이션이 끝나는 즉시(또는 다음 터치 순간) 진짜 위치로 바꿔치기 → 끝이 없음
-  const slides = loop ? [sites[n - 1], ...sites, sites[0]] : sites;
-  const [idx, setIdx] = useState(loop ? 1 : 0);
-  const [animate, setAnimate] = useState(false);
-  const [dragX, setDragX] = useState(0);
-  const idxRef = useRef(idx);
-  const drag = useRef(null); // { x, y, dx, horizontal }
-  const moved = useRef(false);
-  const paused = useRef(false);
-  idxRef.current = idx;
-
-  const active = loop ? (idx - 1 + n) % n : idx;
-
-  // 복제 위치면 같은 슬라이드의 진짜 위치로 (애니메이션 없이)
-  const normalize = () => {
-    const i = idxRef.current;
-    if (!loop) return i;
-    const fixed = i <= 0 ? n : i >= n + 1 ? 1 : i;
-    if (fixed !== i) { setAnimate(false); setIdx(fixed); idxRef.current = fixed; }
-    return fixed;
-  };
-  const settleTimer = useRef(null);
-  const moveTo = (i) => {
-    setAnimate(true); setIdx(i); idxRef.current = i;
-    // 애니메이션 끝 신호를 놓쳐도(탭 전환 등) 정리되도록 예비 타이머
-    clearTimeout(settleTimer.current);
-    settleTimer.current = setTimeout(normalize, 450);
-  };
-
-  const onDown = (e) => {
-    if (!loop || (e.pointerType === "mouse" && e.button !== 0)) return;
-    normalize();
-    setAnimate(false);
-    drag.current = { x: e.clientX, y: e.clientY, dx: 0, horizontal: null, id: e.pointerId };
-    moved.current = false;
-    paused.current = true;
-  };
-  const onMove = (e) => {
-    const d = drag.current;
-    if (!d) return;
-    const dx = e.clientX - d.x, dy = e.clientY - d.y;
-    if (d.horizontal === null && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
-      d.horizontal = Math.abs(dx) > Math.abs(dy);
-      if (d.horizontal) e.currentTarget.setPointerCapture?.(d.id);
-    }
-    if (d.horizontal) { d.dx = dx; moved.current = true; setDragX(dx); }
-  };
-  const onUp = (e) => {
-    const d = drag.current;
-    drag.current = null;
-    paused.current = false;
-    if (!d || !d.horizontal) { setDragX(0); return; }
-    const w = e.currentTarget.clientWidth;
-    const step = Math.abs(d.dx) > Math.min(60, w * 0.18) ? (d.dx < 0 ? 1 : -1) : 0;
-    setDragX(0);
-    moveTo(idxRef.current + step);
-  };
-  // 애니메이션 끝: 복제 위치면 바꿔치기
-  const onTransitionEnd = (e) => { if (e.target === e.currentTarget) normalize(); };
-  // 넘긴 직후 손을 떼면서 생기는 클릭(링크 이동)은 막기
-  const onClickCapture = (e) => { if (moved.current) { e.preventDefault(); e.stopPropagation(); moved.current = false; } };
-
-  const goTo = (i) => { normalize(); requestAnimationFrame(() => moveTo(i + (loop ? 1 : 0))); };
-
-  // 자동 넘김 (만지는 중 / 마우스 올림 / '동작 줄이기' 설정이면 멈춤)
-  useEffect(() => {
-    if (!loop || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setInterval(() => {
-      if (paused.current || document.hidden) return;
-      const i = normalize();
-      requestAnimationFrame(() => moveTo(i + 1));
-    }, 4500);
-    return () => { clearInterval(t); clearTimeout(settleTimer.current); };
-  }, [loop]);
-
-  const pause = () => { paused.current = true; };
-  const resume = () => { paused.current = false; };
-
   return (
     <>
-    {!imagesDone && <div className="pageSpinner" role="status" aria-label="불러오는 중"><span /></div>}
-    <section className={"sheet panel" + (imagesDone ? " revealed" : " waiting")}>
-      <div className="banner" onMouseEnter={pause} onMouseLeave={resume}>
-        <div className="bannerTrack"
-          style={{
-            transform: "translateX(calc(" + (-idx * 100) + "% + " + dragX + "px))",
-            transition: animate ? "transform .38s cubic-bezier(.22, .8, .3, 1)" : "none",
-          }}
-          onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
-          onTransitionEnd={onTransitionEnd} onClickCapture={onClickCapture}>
-          {slides.map((s, i) => {
-            const Icon = SITE_ICONS[s.icon] || Globe;
-            const clone = loop && (i === 0 || i === slides.length - 1);
-            return (
-              <a key={i + s.url} className={"slide " + (s.icon || "")} href={s.url} target="_blank" rel="noreferrer"
-                draggable={false} aria-hidden={clone ? "true" : undefined} tabIndex={clone ? -1 : undefined}>
-                <span className="slideArt" aria-hidden="true"><Icon size={46} strokeWidth={1.6} /></span>
-                {s.image && <SlideImage src={s.image} />}
-                <span className="slideTop"><SiteBadge site={s} light /></span>
-                <strong className="slideName">{s.name}</strong>
-                {s.desc && <span className="slideDesc">{s.desc}</span>}
-                <span className="slideGo">{s.cta || "바로가기"} <ArrowRight size={16} strokeWidth={2} /></span>
-              </a>
-            );
-          })}
-        </div>
-        {sites.length > 1 && (
-          <div className="dots">
-            {sites.map((s, i) => (
-              <button key={s.url} type="button" className={i === active ? "on" : ""}
-                aria-label={s.name + " 보기"} onClick={() => goTo(i)} />
-            ))}
-          </div>
-        )}
-      </div>
-
-    </section>
+      {!imagesDone && <div className="pageSpinner" role="status" aria-label="불러오는 중"><span /></div>}
+      <section className={"sheet panel siteList" + (imagesDone ? " revealed" : " waiting")}>
+        {sites.map((s) => {
+          const Icon = SITE_ICONS[s.icon] || Globe;
+          return (
+            <a key={s.url} className={"slide " + (s.icon || "")} href={s.url} target="_blank" rel="noreferrer">
+              <span className="slideArt" aria-hidden="true"><Icon size={46} strokeWidth={1.6} /></span>
+              {s.image && <SlideImage src={s.image} />}
+              <span className="slideTop"><SiteBadge site={s} light /></span>
+              <strong className="slideName">{s.name}</strong>
+              {s.desc && <span className="slideDesc">{s.desc}</span>}
+              <span className="slideGo">{s.cta || "바로가기"} <ArrowRight size={16} strokeWidth={2} /></span>
+            </a>
+          );
+        })}
+      </section>
     </>
   );
 }
