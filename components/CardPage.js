@@ -1,7 +1,7 @@
 import Head from "next/head";
 import { useEffect, useRef, useState } from "react";
 import {
-  ArrowRight, Calculator, Check, CirclePlay, Crown, Globe, IdCard, Lightbulb, Link2, Mail, MapPin, MessageSquareText, Package,
+  ArrowRight, Calculator, Check, CirclePlay, Crown, Globe, IdCard, Lightbulb, Link2, Mail, MapPin, MessageSquareText,
   BadgeCheck, ChevronRight, Copy, Phone, Printer, QrCode, Share2, ShoppingBag, Smartphone, Star, Store, ThumbsUp, UserPlus, Zap,
 } from "lucide-react";
 
@@ -9,7 +9,6 @@ const STROKE = 1.5;
 
 const TABS = [
   { id: "card", label: "명함", Icon: IdCard },
-  { id: "products", label: "제품보기", Icon: Package },
   { id: "sites", label: "사이트", Icon: Globe },
 ];
 
@@ -381,43 +380,6 @@ function CardTab({ card, url, qrSvg }) {
   );
 }
 
-function ProductsTab({ products }) {
-  return (
-    <section className="sheet panel">
-      {products.length === 0 ? (
-        <div className="soon">
-          <Package size={28} strokeWidth={1.25} />
-          <p>판매 상품을 준비하고 있어요.</p>
-        </div>
-      ) : (
-        <ul className="products">
-          {products.map((p) => {
-            const body = (
-              <>
-                {p.image ? (
-                  <img src={p.image} alt="" />
-                ) : (
-                  <div className="noimg"><Package size={28} strokeWidth={1.25} /></div>
-                )}
-                <div className="pinfo">
-                  <strong>{p.name}</strong>
-                  {p.desc && <span className="pdesc">{p.desc}</span>}
-                  {p.price && <span className="price">{p.price}</span>}
-                </div>
-              </>
-            );
-            return (
-              <li key={p.name}>
-                {p.url ? <a href={p.url} target="_blank" rel="noreferrer">{body}</a> : <div>{body}</div>}
-              </li>
-            );
-          })}
-        </ul>
-      )}
-    </section>
-  );
-}
-
 // 사이트 탭: 사이트마다 브랜드 색 카드 + 펜던트 조명 불빛 (조명 회사)
 // 배경 이미지: 실제로 불러와졌을 때만 보임. 파일이 없으면 색 배경과 아이콘이 그대로 남음
 function SlideImage({ src }) {
@@ -614,7 +576,6 @@ export default function CardPage(props) {
 
       <main className={"wrap" + (tab === "card" ? " center" : "")}>
         {tab === "card" && <CardTab {...props} />}
-        {tab === "products" && <ProductsTab products={props.products || []} />}
         {tab === "sites" && <SitesTab sites={props.sites || []} />}
       </main>
 
